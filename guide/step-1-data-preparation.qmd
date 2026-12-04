@@ -1,5 +1,5 @@
 ---
-title: "Step 1 — Data Preparation"
+title: "Step 1: Data Preparation"
 ---
 
 ## 7. Introduction
@@ -11,7 +11,7 @@ They may represent geographic features differently, use incompatible coordinate 
 The objective of Step 1 is to transform heterogeneous source datasets into a consistent, analysis-ready geographic database.
 
 ::: {.callout-note}
-## Learning objectives
+## Learning Objectives
 
 By the end of Step 1, you should understand how to:
 
@@ -22,7 +22,7 @@ By the end of Step 1, you should understand how to:
 - Preserve the geographic coverage required for subsequent analysis.
 :::
 
-## 7.1 Integrating heterogeneous geographic data
+## 7.1 Integrating Heterogeneous Geographic Data
 
 The acquisition stage may produce Shapefiles, GeoJSON files, compressed CSV files, Overpass JSON responses and other data formats.
 
@@ -30,7 +30,7 @@ These are converted into standardized geographic layers.
 
 The original source files remain preserved separately so that processing can be reproduced or revised without reacquiring the data.
 
-## 7.2 Geometry preparation
+## 7.2 Geometry Preparation
 
 Geographic features must be represented in a form suitable for spatial analysis.
 
@@ -40,7 +40,11 @@ For OpenStreetMap, this includes correctly handling features represented through
 
 Any significant geometry repair or removal of source features should be documented.
 
-## 7.3 Coordinate reference systems
+Territorial layers also need to be reconciled with each other. Where a reserve lies inside a municipal polygon, its land is cut out of the municipal polygon and its buildings are counted once, in the community's own unit, so that the reserve stays out of the municipal tasks.
+
+Census figures carry their own quality flags. Statistics Canada flags the data quality of several small Northern Affairs communities, so their counts should be treated as indicative only.
+
+## 7.3 Coordinate Reference Systems
 
 Geographic datasets must be brought into compatible coordinate reference systems before they can be compared.
 
@@ -52,7 +56,9 @@ Area calculations, local distance measurements, web imagery and geographic expor
 
 The methodology therefore distinguishes between data storage, analytical measurement and final geographic representation.
 
-## 7.4 Preparing the correct geographic extent
+In Parkland, all maps were drawn in the same equal-area projection (Canada Albers), while the files shared with mappers use longitude and latitude (EPSG:4326), which QGIS, JOSM and the mapping platforms read directly.
+
+## 7.4 Preparing the Correct Geographic Extent
 
 The prepared datasets must cover the complete territories identified for assessment, together with any margins required by subsequent spatial operations.
 
@@ -62,7 +68,7 @@ For example, identifying land located more than one kilometre from the nearest b
 
 Premature clipping could remove those buildings and produce an incorrect result.
 
-## 7.5 Organizing the analytical database
+## 7.5 Organizing the Analytical Database
 
 Prepared datasets are stored in a GeoPackage.
 
@@ -91,7 +97,7 @@ layers.gpkg
 
 These names illustrate the proposed conceptual organization; the implemented data contracts define the actual layer names and schemas.
 
-## Step 1 — Expected result
+## Step 1: Expected Result
 
 At the end of Step 1, the geographic datasets are standardized, validated and organized for spatial analysis.
 

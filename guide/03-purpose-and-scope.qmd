@@ -1,5 +1,5 @@
 ---
-title: "3. Purpose and scope of the methodology"
+title: "3. Purpose and Scope of the Methodology"
 ---
 
 This methodology provides a systematic approach for designing humanitarian building-mapping projects in Canada.
@@ -14,7 +14,7 @@ The framework does not assume that every region or humanitarian intervention req
 
 Instead, it provides a common processing structure through which appropriate regional and operational requirements can be applied.
 
-## What this methodology produces
+## What This Methodology Produces
 
 The primary outputs are proposed geographic projects for:
 

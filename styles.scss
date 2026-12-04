@@ -45,3 +45,14 @@ main h2 {
   padding-bottom: .3rem;
   border-bottom: 1px solid #e5e9f0;
 }
+
+/* Note boxes (Learning Objectives, Parkland examples, Try It): no blue lines */
+.callout.callout-note,
+.callout.callout-note.callout-style-default,
+.callout.callout-note.callout-titled {
+  border: 1px solid #d8dee8 !important;
+  border-left: 1px solid #d8dee8 !important;
+}
+.callout.callout-note .callout-header {
+  border-bottom: 0;
+}

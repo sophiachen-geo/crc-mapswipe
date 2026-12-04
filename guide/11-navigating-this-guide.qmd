@@ -1,5 +1,5 @@
 ---
-title: "11. Navigating this guide"
+title: "11. Navigating This Guide"
 ---
 
 Each methodological step is presented in a dedicated chapter containing the conceptual explanations, required inputs, geographic operations, implementation instructions, expected outputs, limitations and validation considerations associated with that step.

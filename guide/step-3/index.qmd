@@ -1,5 +1,5 @@
 ---
-title: "Step 3 — Mapping Project Design"
+title: "Step 3: Mapping Project Design"
 ---
 
 ## 9. Introduction
@@ -20,7 +20,7 @@ These steps can be understood through three complementary phases.
 | Mapping strategy and geographic refinement | B–G | Determine appropriate mapping activities and operational areas |
 | Imagery assessment and project configuration | H–I | Organize the activities into individual projects |
 
-## 9.1 Understanding geographic boundaries
+## 9.1 Understanding Geographic Boundaries
 
 Throughout project design, several distinct geographic representations are used.
 
@@ -36,3 +36,23 @@ Throughout project design, several distinct geographic representations are used.
 These boundaries represent different stages of the decision-making process.
 
 They should not be treated as interchangeable.
+
+## 9.2 Boundary Criteria and Planning Factors
+
+Two different kinds of information inform the decision.
+
+1. **Boundary criteria** are rules that decide whether an area belongs in this project, a separate project, or an offer requiring community agreement:
+    1. a recent flood or wildfire record;
+    2. the OSM data gap;
+    3. settlement, or where human activity is concentrated;
+    4. the river system or other natural system, where the river or the fire might go next;
+    5. consent, or where mapping is allowed.
+2. **Planning factors** help decide what to map first, which tools to use and how difficult the work will be, after the project area has been chosen:
+    1. exposure and need, or who is most at risk and least able to recover;
+    2. the settlement pattern, or whether buildings stand in towns or are spread across farmland;
+    3. land use, or what covers the ground around the buildings;
+    4. access to services, or how far people live from a hospital and how many roads lead there;
+    5. hazard history, or earlier floods and the wildfire that may come next;
+    6. imagery, or how recent and how clear the images are that volunteers will trace from.
+
+The two lists draw on the same data. One dataset often serves twice: it first helps decide whether a unit belongs in the project, and then, once the boundary is set, how the work inside it is organized. The boundary criteria are applied in [Step A](a-territorial-assessment.qmd) and [Step C](c-community-consent.qmd); the planning factors shape Steps B and D to I.

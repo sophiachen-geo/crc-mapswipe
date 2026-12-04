@@ -1,5 +1,5 @@
 ---
-title: "2. Understanding the mapping platforms"
+title: "2. Understanding the Mapping Platforms"
 ---
 
 ## 2.1 OpenStreetMap
@@ -46,6 +46,15 @@ Find Features and Check Completeness address different questions.
 | Identifies locations of interest | Evaluates existing mapping coverage |
 | Useful where building locations are uncertain | Useful where mapping coverage requires verification |
 
+### Other MapSwipe Project Types
+
+Two further project types are used in Canadian Red Cross projects.
+
+- **Validate Footprints** checks outlines already in OSM, such as an old import, so that volunteers do not trace beside data that may be wrong.
+- **Compare Dates** shows what changed between two images, such as new construction or damage after a disaster.
+
+For roads, **View Streets** can check road conditions where street-level photos exist.
+
 ## 2.3 HOT Tasking Manager
 
 The HOT Tasking Manager organizes collaborative mapping activities by dividing geographic areas into smaller tasks.
@@ -78,3 +87,23 @@ Not every area needs to pass through MapSwipe.
 In a clearly defined settlement where building locations are already sufficiently identifiable, direct mapping through the Tasking Manager may be more appropriate.
 
 Selecting the appropriate workflow is one of the objectives of project design.
+
+## 2.4 Other Mapping Tools
+
+Each tool suits a different kind of task.
+
+| Tool | Suited to |
+|---|---|
+| MapSwipe | Showing many volunteers small pieces of imagery: checking, sampling, and finding where something is |
+| HOT Tasking Manager | Dividing an area into tasks and organizing tracing and validation in OSM editors such as iD, Rapid and JOSM |
+| MapRoulette | Sending volunteers to single points that each need one fix, such as a road crossing with no bridge or culvert tag |
+| Field and community tools (Field-TM with ODK, the Sketch Map Tool) | Adding what imagery cannot show, such as building use, names and local knowledge |
+
+To choose among them, ask four questions of each gap.
+
+- Can the feature be seen on the imagery?
+- Is it spread across the whole area, or gathered in a few places?
+- Does fixing it need local knowledge or a community's agreement?
+- How many volunteers, at what skill level, can we count on?
+
+The steps are then put in order. Checking comes before tracing, so that volunteers do not trace beside data that may be wrong. Remote mapping comes before field work, so that field teams arrive with a map to complete.

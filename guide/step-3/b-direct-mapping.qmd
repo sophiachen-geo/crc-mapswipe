@@ -1,6 +1,6 @@
 ---
-title: "Step B — Direct Mapping"
-subtitle: "Which areas can proceed directly to the HOT Tasking Manager?"
+title: "Step B: Direct Mapping"
+subtitle: "Which Areas Can Proceed Directly to the HOT Tasking Manager?"
 ---
 
 Not all mapping activities require a preliminary MapSwipe Find Features project.
@@ -12,3 +12,21 @@ Step B identifies these areas and assigns them to the appropriate mapping workfl
 An area removed from the Find Features workflow is not necessarily excluded from the humanitarian intervention. It may instead be assigned to another mapping activity.
 
 All direct-mapping candidates remain subject to applicable authorization and subsequent suitability requirements.
+
+## When the Reference Already Shows the Buildings
+
+Find Features exists to locate buildings where we do not know where they are. Where the reference footprints from [Step 2](../step-2-mapping-gap-analysis.qmd) already show where the missing buildings are, there is nothing left for MapSwipe to find, and volunteers can trace directly in the HOT Tasking Manager. These parts are removed from the MapSwipe polygons.
+
+The same logic applies at a smaller scale. Single fixes scattered over a large area, such as a road crossing with no bridge or culvert tag, go to MapRoulette one point at a time rather than to a tracing project.
+
+## Mapping by Hand
+
+Some buildings cannot be traced from imagery, because they are too new to appear on it or are hidden under trees. When plans exist, such as a municipality's plans for a new development of chalets, staff can digitize them from paper, with the municipality's permission, so that the new lots and roads are on the map before the imagery catches up. These areas are set aside for direct mapping by trained staff.
+
+::: {.callout-note collapse="true"}
+## Parkland Example: Townsites First
+
+In Parkland, the 12 units that need tracing hold 17,535 missing buildings. About 3,750 of them stand in townsites, 1,588 in the Town of Swan River alone, and the other 13,800 or so are farmsteads and yards spread over farmland.
+
+Townsites have clear boundaries, and the footprints show where their missing buildings are, so they can go straight to the Tasking Manager. They also hold far more people per building: about 150 people for every 100 buildings, against 44 to 64 on farmland, so an hour of tracing in town maps about 53 people, against 15 to 22 in the country. This is why the towns come first.
+:::

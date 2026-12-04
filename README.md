@@ -9,7 +9,7 @@ or on their own computer.
 
 **Site:** https://sophiachen-geo.github.io/crc-mapswipe/ (live once Pages is switched on, see [Publishing](#publishing))
 
-## What's in the repo
+## What's in the Repo
 
 ```
 _quarto.yml                    site settings and sidebar (= reading order)
@@ -24,33 +24,34 @@ requirements.txt               packages the notebooks need (used by Binder and l
 .github/workflows/publish.yml  builds the site and deploys it to GitHub Pages
 ```
 
-## Editing a chapter
+## Editing a Chapter
 
 Each chapter is a `.qmd` file: ordinary Markdown with a short header.
 
 ```
 ---
-title: "Step F — Empty Land"
-subtitle: "Where would mapping activities be unlikely to identify relevant features?"
+title: "Step F: Empty Land"
+subtitle: "Where Would Mapping Activities Be Unlikely to Identify Relevant Features?"
 ---
 ```
 
 - `##` headings become entries in the page's "On this page" menu.
+- Titles and headings use title case, with a colon (not a dash) between a step number and its name, e.g. `Step F: Empty Land`.
 - Boxes: `::: {.callout-note}` … `:::` (also `callout-tip`, `callout-warning`). The first `##` line inside sets the box title.
 - Link to another chapter by its file, e.g. `[Step 2](../step-2-mapping-gap-analysis.qmd)`. Quarto turns it into the right web link.
 - A new chapter must also be added to the sidebar in `_quarto.yml`.
 
-## Adding a runnable notebook
+## Adding a Runnable Notebook
 
 1. Create a notebook in `tutorials/`, for example `tutorials/03-completeness.ipynb`.
 2. Make the **first cell a Raw cell** with the page title and summary:
    ```
    ---
-   title: "Example 3 · Measuring estimated completeness"
+   title: "Example 3: Measuring Estimated Completeness"
    description: "One sentence on what the reader will do."
    ---
    ```
-3. Write it as steps: a Markdown cell with a `## Step N — …` heading and a short explanation,
+3. Write it as steps: a Markdown cell with a `## Step N: …` heading and a short explanation,
    then the code.
 4. Make the notebook **runnable on its own**. Colab and Binder open one notebook at a time,
    so load data from a URL or recreate it in the notebook. Don't rely on another notebook's variables.
@@ -63,7 +64,7 @@ subtitle: "Where would mapping activities be unlikely to identify relevant featu
 The Colab, Binder and Download buttons appear on every notebook page automatically.
 A chapter can link to a notebook the same way it links to another chapter, e.g. `[Example 1](../tutorials/01-tile-grid.ipynb)`.
 
-### Optional cell settings
+### Optional Cell Settings
 
 Put these comment lines at the very top of a code cell:
 
@@ -75,7 +76,7 @@ Put these comment lines at the very top of a code cell:
 | `#\| echo: false` | Shows only the output, not the code |
 | `#\| fig-alt: "…"` | Alt text for a chart, read by screen readers |
 
-## Previewing locally
+## Previewing Locally
 
 Install [Quarto](https://quarto.org/docs/get-started/), then from the repo folder run:
 

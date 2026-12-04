@@ -1,5 +1,5 @@
 ---
-title: "How to run the code"
+title: "How to Run the Code"
 description: "Three ways to run the worked examples: Colab, Binder, or your own computer."
 ---
 
@@ -27,7 +27,7 @@ If Colab warns that the notebook "was not authored by Google", choose **Run anyw
 - The first launch after the examples change can take a few minutes while Binder builds. Later launches are faster.
 - Sessions shut down after a short period of inactivity, and **nothing is saved**. Use **File → Download** to keep your notebook.
 
-## Your own computer
+## Your Own Computer
 
 You need Python 3.10 or newer and Git.
 

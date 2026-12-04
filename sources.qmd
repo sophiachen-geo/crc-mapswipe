@@ -1,0 +1,49 @@
+---
+title: "Data Sources"
+description: "Public data services, documentation and guidelines used in the Parkland example."
+---
+
+## Boundaries, Census and Land
+
+- [Statistics Canada 2021 cartographic boundary files](https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer), the [population ecumene](https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Population_ecumene_boundary_files/MapServer) and the [agricultural ecumene](https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Agricultural_ecumene_boundary_files/MapServer)
+- [Statistics Canada 2021 Census Profile (SDMX API)](https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/data/STC_CP)
+- Manitoba [municipalities and Northern Affairs communities](https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/MUNICIPALITY/FeatureServer/0), [watershed districts](https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/Watershed_Districts/FeatureServer/0), [watershed subdistricts](https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/Watershed_Subdistricts/FeatureServer/0), [provincial forests](https://services.arcgis.com/mMUesHYPkXjaFGfS/ArcGIS/rest/services/Manitoba_Provincial_Forests___Version_6/FeatureServer/1) and [parks](https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/Manitoba_Parks/FeatureServer/0)
+- [CIRNAC Aboriginal Lands, via NRCan CLSS administrative boundaries](https://proxyinternet.nrcan-rncan.gc.ca/arcgis/rest/services/CLSS-SATC/CLSS_Administrative_Boundaries/MapServer/0)
+- [Riding Mountain National Park, OSM relation 14488240](https://www.openstreetmap.org/relation/14488240)
+- [AAFC Annual Crop Inventory 2025](https://agriculture.canada.ca/imagery-images/rest/services/annual_crop_inventory/2025/ImageServer) and [AAFC Land Use 2020](https://agriculture.canada.ca/imagery-images/rest/services/landuse_30m/2020/ImageServer), with its [classification table](https://agriculture.canada.ca/atlas/data_donnees/landuse/supportdocument_documentdesupport/aafc_landuse_classification_aac_classification_de_utilisation_des_terres.csv)
+- [Terrain Tiles on AWS Open Data](https://registry.opendata.aws/terrain-tiles/) and the [Atlas of Canada drainage areas, via CanWIN](https://canwinmap.ad.umanitoba.ca/layers/geonode:canadfda_p)
+- [Kontur Population: Canada (HDX)](https://data.humdata.org/dataset/kontur-population-canada)
+
+## Buildings, Roads and OpenStreetMap
+
+- [Microsoft Global ML Building Footprints](https://github.com/microsoft/GlobalMLBuildingFootprints)
+- [Statistics Canada Open Database of Buildings, metadata and sources](https://www.statcan.gc.ca/eng/open-building-data/metadata) and [Google Open Buildings coverage](https://sites.research.google/open-buildings/)
+- Geofabrik extracts of [Manitoba](https://download.geofabrik.de/north-america/canada/manitoba.html) and [Saskatchewan](https://download.geofabrik.de/north-america/canada/saskatchewan.html), and the [ohsome API](https://api.ohsome.org/v1) for OSM history
+- [National Road Network (NRN), GeoBase Series](https://open.canada.ca/data/en/dataset/3d282116-e556-400c-9306-ca1a3cada77f)
+- OSM wiki: [Manitoba Lands Initiative Buildings Import](https://wiki.openstreetmap.org/wiki/Manitoba_Lands_Initiative_Buildings_Import) and [CanVec](https://wiki.openstreetmap.org/wiki/CanVec)
+
+## Hazards
+
+- [Manitoba Flood Recovery Program](https://www.gov.mb.ca/mfrp/index.html), the [Manitoba flood alerts report of July 3, 2026](https://www.manitoba.ca/floodinfo/floodoutlook/forecast_centre/daily_reports/2026/20260703-Flood%20Alerts%20Report.pdf) and [Manitoba EMO Disaster Financial Assistance programs](https://www.manitoba.ca/emo/funding/dfa/programs.html)
+- [NRCan Emergency Geomatics Service flood products](https://maps-cartes.services.geo.ca/egs_sgu/rest/services/Flood_Inondation) and the [EGS flood product archive](https://maps-cartes.services.geo.ca/egs_sgu/rest/services/Flood_Inondation/EGS_Flood_Product_Archive_en/MapServer)
+- [NRCan Historical Flood Events](https://open.canada.ca/data/en/dataset/fe83a604-aa5a-4e46-903c-685f8b0cc33c) and the [Canadian Geographical Names Database](https://geogratis.gc.ca/services/geoname/en/geonames)
+- [CWFIS burned areas and fire perimeters](https://cwfis.cfs.nrcan.gc.ca/geoserver/public/wfs)
+- [ECCC hydrometric stations](https://api.weather.gc.ca/collections/hydrometric-stations)
+
+## Imagery
+
+- [Esri World Imagery Wayback](https://livingatlas.arcgis.com/wayback/)
+- [Mapillary coverage viewer](https://www.mapillary.com/app/?lat=51.75&lng=-100.45&z=7.6)
+
+## Mapping Platforms and Tools
+
+- [MapSwipe project export with boundaries](https://backend.mapswipe.org/media/global/asset/projects_geom.geojson) and the [MapSwipe data exports](https://mapswipe-workers.readthedocs.io/en/dev/data.html)
+- [MapSwipe documentation](https://docs.mapswipe.org/): [Find Features](https://docs.mapswipe.org/project_types/find_features/), [Validate Footprints](https://docs.mapswipe.org/project_types/validate_footprints/), [Check Completeness](https://docs.mapswipe.org/project_types/check_completeness/), [Compare Dates](https://docs.mapswipe.org/project_types/compare_dates/) and [View Streets](https://docs.mapswipe.org/project_types/view_streets/)
+- [HOT Tasking Manager API, Canadian Red Cross organisation](https://tasking-manager-production-api.hotosm.org/api/v2/organisations/58/statistics/), the [Tasking Manager](https://wiki.openstreetmap.org/wiki/Tasking_Manager) and [Tasking Manager project administration](https://iriman.github.io/en/coordination/tasking-manager3-project-admin)
+- [Rapid](https://wiki.openstreetmap.org/wiki/Rapid), [MapRoulette challenges](https://learn.maproulette.org/en-US/documentation/creating-a-challenge/), [OSMCha](https://github.com/OSMCha/osmcha-frontend/blob/master/ABOUT.md) and the [HOT Export Tool](https://wiki.openstreetmap.org/wiki/HOT_Exports)
+- [Field-TM](https://github.com/hotosm/field-tm), the [Sketch Map Tool](https://heigit.org/sketch-map-tool/) and [IFRC Kobo](https://www.ifrc.org/ifrc-kobo)
+
+## Guidelines and Licences
+
+- [OSMF Organised Editing Guidelines](https://osmfoundation.org/wiki/Organised_Editing_Guidelines), the [OSM Import Guidelines](https://wiki.openstreetmap.org/wiki/Import/Guidelines) and the [talk-ca mailing list](https://lists.openstreetmap.org/listinfo/talk-ca)
+- [OSMF licence compatibility](https://osmfoundation.org/wiki/Licence/Licence_Compatibility) and [OGL Canada and local variants](https://osmfoundation.org/wiki/OGL_Canada_and_local_variants)

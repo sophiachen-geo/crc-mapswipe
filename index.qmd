@@ -1,6 +1,6 @@
 ---
 title: "Designing Humanitarian Mapping Projects in Canada"
-subtitle: "A methodological and technical guide to creating MapSwipe and HOT Tasking Manager projects"
+subtitle: "A Methodological and Technical Guide to Creating MapSwipe and HOT Tasking Manager Projects"
 toc: false
 ---
 

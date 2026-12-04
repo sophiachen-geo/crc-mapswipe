@@ -1,6 +1,6 @@
 ---
-title: "Step I — Project Division and Configuration"
-subtitle: "How should the mapping activities be organized into individual projects?"
+title: "Step I: Project Division and Configuration"
+subtitle: "How Should the Mapping Activities Be Organized into Individual Projects?"
 ---
 
 The preceding methodological steps establish where mapping is relevant, what type of mapping is appropriate and what imagery can support the activities.
@@ -16,3 +16,58 @@ The resulting products may include:
 - HOT Tasking Manager project boundaries and task grids.
 
 Each proposed project should be accompanied by documentation explaining its geographic scope, purpose, imagery configuration and relevant methodological decisions.
+
+## Dividing the Territory into Project Regions
+
+The governing units of [Step A](a-territorial-assessment.qmd) make the statistics easy, but they are not project boundaries. A project region can join several units, and a single unit can be split into parts that go into different projects, such as a town inside a rural municipality or a lake shore at the edge of farmland. Watershed districts, flood extents, evacuation areas, agreement areas and the outlines of existing MapSwipe projects can draw the lines too. Three things usually decide where they go.
+
+1. **One workflow per region.** Each region follows the same tools in the same order from start to finish, so a change of treatment means a change of region. One region may need MapSwipe Validate Footprints first and then MapRoulette or the Tasking Manager to fix what volunteers flagged; another may go straight to the Tasking Manager; a third may start with Check Completeness, and a fourth with Find Features, before tracing.
+2. **No land with nothing to map** ([Steps D](d-parks-forests-water.qmd) and [F](f-empty-land.qmd)).
+3. **One imagery source per region** ([Step H](h-imagery-assessment.qmd)).
+
+Existing projects must be accounted for. Outlines already covered by a MapSwipe project, including paused ones, are removed from new MapSwipe designs, since a second project over the same ground would only duplicate the first.
+
+## Cutting Tasks by Building Count
+
+Inside each region, cut tasks by the number of buildings they hold rather than by area, so that each task takes a volunteer about the same time. Splitting map tiles until each holds a set maximum of buildings keeps rural tasks from being empty and town tasks from being too large.
+
+## Estimating the Workload
+
+Workload follows from the number of buildings to trace and an assumed tracing rate. At 25 to 50 buildings per mapper-hour, every 1,000 buildings take 20 to 40 mapper-hours, and reviewing every task adds up to a third more. Both rates are assumptions to check at the first mapathon.
+
+## Setting the Order of the Work
+
+The planning factors of [9.2](index.qmd#boundary-criteria-and-planning-factors) decide what comes first. Ordering the work by completeness alone does not necessarily reach the people most at risk ([Step 2](../step-2-mapping-gap-analysis.qmd#reading-the-pattern-of-the-gap)), so exposure and need are written into the task order on purpose, for example as priority areas in the Tasking Manager.
+
+## Recording What Remote Mapping Leaves for Later
+
+The plan also records what remote mapping cannot do, so that the next kind of mapping knows where to start.
+
+- **Direct mapping by staff** covers what exists only on paper or in plans, such as new developments, and the road names and civic addresses that municipalities can share.
+- **Field mapping** covers what only people on the ground can see, such as building use, flood damage and the condition of crossings. If an opportunity comes up later, for example when search and rescue volunteers or local firefighters reach out, or when the work continues under another Canadian Red Cross program, this list tells them what to collect first.
+
+::: {.callout-note collapse="true"}
+## Parkland Example: Regions, Tasks and Order
+
+**Regions.** Along its river systems, the project area splits into three tracing regions: the Swan River valley, the Valley, Vermilion and Wilson rivers, and the east and north shores of Dauphin Lake. The City of Dauphin, which needs attributes only, and the consent communities, which decide for themselves, are handled apart.
+
+| Region | Buildings to trace | Old outlines with no footprint | Mapper-hours at 25 to 50 buildings an hour |
+|---|---:|---:|---:|
+| Swan River valley | 9,486 | 144 | 190–379 |
+| Valley, Vermilion and Wilson rivers | 4,705 | 3,909 | 94–188 |
+| Dauphin Lake east and north | 3,345 | 3,762 | 67–134 |
+| City of Dauphin | 306 | 1,564 | 6–12 |
+| **Project area, counted once** | **17,872** | **9,379** | **351–701** for the 17,535 in the units that need tracing |
+| Assiniboine follow-on | 9,077 | 334 | 182–363 |
+
+**Tasks.** Splitting map tiles until each held 50 buildings or fewer gave 997 tasks with a median of 16 buildings, so most can be finished in a single session.
+
+**Order.**
+
+- 751 missing buildings, home to about 450 people, stand both near the 2026 flood water or a river and in an area of high need, mostly in Gilbert Plains, Mossey River, Minitonas-Bowsman, Swan Valley West and the RM of Dauphin. Half of them fall in 28 tasks, which become priority areas in the Tasking Manager.
+- About 1,900 buildings stand more than 50 km by road from the nearest hospital, and 82% of them are missing from OSM. Another 580, home to about 300 people, would be cut off entirely if a single crossing failed. These households are the ones responders would find last, so the first rural tasks and the first crossings start there.
+- Townsites come early, because an hour of tracing in town maps about 53 people, against 15 to 22 in the country ([Step B](b-direct-mapping.qmd)).
+- The Swan River valley holds more than half of the work, so it leads.
+
+**Existing projects.** Two MapSwipe Find Features projects already cover parts of the project area: one over the Swan River valley (3334, with 3234 on the same outline; 2,497 km², 54% done by October 29, 2026) and one around Dauphin (3253; 4,844 km², paused). Both outlines are removed from any new MapSwipe design. No Canadian Red Cross Tasking Manager project has covered the project area.
+:::

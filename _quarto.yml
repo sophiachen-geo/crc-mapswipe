@@ -26,7 +26,7 @@ website:
       - guide/step-0-data-acquisition.qmd
       - guide/step-1-data-preparation.qmd
       - guide/step-2-mapping-gap-analysis.qmd
-      - section: "Step 3 — Mapping Project Design"
+      - section: "Step 3: Mapping Project Design"
         href: guide/step-3/index.qmd
         contents:
           - guide/step-3/a-territorial-assessment.qmd
@@ -40,7 +40,8 @@ website:
           - guide/step-3/i-project-division.qmd
       - guide/10-from-evidence-to-projects.qmd
       - guide/11-navigating-this-guide.qmd
-      - section: "Worked examples"
+      - sources.qmd
+      - section: "Worked Examples"
         contents:
           - running.qmd
           # Runnable notebooks. Add new ones here.

@@ -1,6 +1,6 @@
 ---
-title: "Step F — Empty Land"
-subtitle: "Where would mapping activities be unlikely to identify relevant features?"
+title: "Step F: Empty Land"
+subtitle: "Where Would Mapping Activities Be Unlikely to Identify Relevant Features?"
 ---
 
 Large rural and remote areas may contain extensive stretches of land with few or no relevant buildings.
@@ -14,3 +14,19 @@ For example, the Dauphin methodology considers land located beyond specified dis
 Such criteria must be applied using geographically complete and appropriate datasets.
 
 The purpose is to optimize volunteer effort without removing locations that may contain relevant features.
+
+## The Volunteer's View
+
+Empty land costs most in MapSwipe, where volunteers stay engaged only while they keep finding something to mark. Each session gives a volunteer one group of tasks, 120 tiles by default for Find Features, which is 20 swipes of six tiles. At zoom 18 in Parkland a tile is about 95 m across, so one group covers about 1 km², and every group should hold at least a few buildings or roads rather than none.
+
+A practical test follows: **if a volunteer could swipe for 10 to 15 minutes without seeing a building or a road, the region needs to be redrawn.** [Example 1](../../tutorials/01-tile-grid.ipynb) shows how to count the tiles that cover an area at each zoom level.
+
+## Empty Land in Tracing Projects
+
+In the Tasking Manager, empty land produces empty tasks. A square grid of tasks over farmland leaves most tasks empty, so tasks are better cut by building count than by area ([Step I](i-project-division.qmd)).
+
+::: {.callout-note collapse="true"}
+## Parkland Example: Where the Work Is
+
+All 17,535 buildings to trace in Parkland stand on 9% of the project area, the land within 300 m of a missing building. The other 91% holds no building that needs tracing.
+:::

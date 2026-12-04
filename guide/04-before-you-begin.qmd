@@ -1,8 +1,8 @@
 ---
-title: "4. Before you begin"
+title: "4. Before You Begin"
 ---
 
-## 4.1 Define the humanitarian objective
+## 4.1 Define the Humanitarian Objective
 
 Every mapping intervention should begin with a clearly defined purpose.
 
@@ -12,7 +12,23 @@ Examples include identifying potentially unmapped buildings in flood-affected co
 
 The same technical infrastructure may support all these objectives, but the associated project-design criteria may differ.
 
-## 4.2 Obtain an initial geographic area
+### How Places Reach the Mapping List
+
+Requests to map come from many directions, and not everywhere can be mapped at once. The Canadian Red Cross currently uses three approaches to decide which places come first.
+
+| Approach | Period | How a place is chosen |
+|---|---|---|
+| Planning ahead with a multi-hazard approach | Blue sky | A list of candidate towns across Canada, grouped by size and ranked by the hazards they face, their population and the quality of the available imagery. Val-d'Or and Malartic, Quebec, were the first places chosen this way. |
+| Responding to an event | Response | A place moves up the list when three things are true: something has happened recently, such as a flood or a wildfire; the Canadian Red Cross is responding or involved; and OSM data are scarce where people live. This is the approach this guide describes. |
+| Leading a special initiative or program | Both | A program chooses the places, such as Mini Maps for rural communities usually under 5,000 people, watershed-based flood mapping, or coastal infrastructure mapping. The steps in this guide still decide the boundary and the tools. |
+
+In the response approach, the three conditions become the first boundary rules of [Step A](step-3/a-territorial-assessment.qmd): a flood or wildfire record, a data gap, and settlement.
+
+### Remote, Field and Direct Mapping
+
+The Canadian Red Cross produces geographic data through three complementary approaches: remote mapping by volunteers through MapSwipe and the HOT Tasking Manager, participatory and field mapping where local knowledge or on-the-ground verification is needed and feasible, and direct mapping by trained staff where specialized expertise, greater precision or sensitive data handling is required. The early stages of project design described in this guide apply to all three, while the examples focus on remote mapping.
+
+## 4.2 Obtain an Initial Geographic Area
 
 An initial Area of Interest (AOI) provides a geographic starting point for the analysis.
 
@@ -31,7 +47,7 @@ Importantly, the initial AOI is not necessarily the final project boundary.
 
 Its primary function is to communicate the intended geographic scope of the request and establish a starting point for further assessment.
 
-## 4.3 Establish the project context
+## 4.3 Establish the Project Context
 
 Before beginning the technical workflow, document the information available about the intervention.
 
@@ -50,7 +66,31 @@ Before beginning the technical workflow, document the information available abou
 
 This information provides the context necessary to interpret the analytical results.
 
-## 4.4 Prepare the technical environment
+::: {.callout-note collapse="true"}
+## Parkland Example: The 2026 Flood Timeline
+
+In June and July 2026, two rounds of heavy rain flooded west-central Manitoba and the neighbouring part of Saskatchewan. The example used throughout this guide covers three areas: Parkland, the wider region around Dauphin, Swan River and Roblin; the Swan Valley, around the Town of Swan River, Minitonas, Bowsman and Benito; and the western shore of Lake Winnipegosis, from Duck Bay and Camperville down to Winnipegosis.
+
+| When | What | Relevance for mapping |
+|---|---|---|
+| June 8, 2026 | Up to 148 mm of overnight rain at Minitonas; emergency declarations in Swan Valley West and Minitonas. ([Global News](https://globalnews.ca/news/11895959/swan-river-western-manitoba-flooding/)) | Helps explain the initial focus on the area |
+| June 9 | The Town of Swan River declared a state of local emergency as overland flooding spread through town. ([620 CKRM](https://www.620ckrm.com/2026/06/09/town-of-swan-river-declares-local-state-of-emergency-due-to-overland-flooding/)) | Shows that the town itself was hit, not only the rural valley |
+| June 6 to July 1 | Damage period covered by Manitoba's Flood Recovery Program; 29 communities on its list, 19 in the broader region considered. ([Manitoba government](https://news.gov.mb.ca/news/index.html?item=74497&posted=2026-07-10)) | Provides an administrative record of affected communities |
+| June 12 to July 7 | NRCan produced satellite-radar flood products covering several affected river and lake areas. (NRCan Emergency Geomatics Service) | Shows mapped surface water, with important limitations |
+| June 28 to July 1 | A second storm hit over Canada Day. Between June 6 and July 1, parts of western Manitoba and the Parkland received more than 200 mm of rain. ([Manitoba government](https://news.gov.mb.ca/news/index.html?item=74497&posted=2026-07-10)) | Explains why the Swan Valley flooded twice in less than a month |
+| June 30 to July 4 | In Saskatchewan, Kamsack, Togo, Norquay, Cote First Nation, Keeseekoose First Nation and four rural municipalities declared states of local emergency. Highway 49 washed out between Norquay and Pelly. ([Prince Albert Daily Herald](https://paherald.sk.ca/kamsack-and-area-hit-hard-by-flooding/)) | The Swan and Assiniboine rivers rise in Saskatchewan, so the assessment looks at both provinces |
+| July 1 | Emergency in Dauphin, where the hospital flooded and all 54 patients were moved overnight. Swan River ordered about 150 residents to leave. Up to 50 roads were damaged and Highway 10 washed out at Pine River. ([The Globe and Mail](https://www.theglobeandmail.com/canada/article-mayor-of-flood-ravaged-manitoba-town-asks-for-military-help/)) | Shows consequences for people and essential access |
+| Early July | Minegoziibe Anishinabe (Pine Creek First Nation) declared a state of emergency after washouts cut it off from essential services. ([CBC News](https://www.cbc.ca/news/canada/manitoba/minegoziibe-anishinabe-state-of-emergency-parkland-flooding-9.7256080)) | Brings in the western shore of Lake Winnipegosis |
+| July 3 | Provincial warnings identified rivers and lakes in both the Parkland and Assiniboine systems. ([Manitoba flood alerts](https://www.manitoba.ca/floodinfo/floodoutlook/forecast_centre/daily_reports/2026/20260703-Flood%20Alerts%20Report.pdf)) | Helps divide the work into hydrologically meaningful projects |
+| July 10 | Manitoba announced Disaster Financial Assistance and the Flood Recovery Program. The Canadian Red Cross opened its 2026 Manitoba Floods Appeal. ([Canadian Red Cross](https://www.redcross.ca/about-us/media-news/news-releases/canadian-red-cross-opens-appeal-to-support-people-impacted-by-flooding-in-manitoba)) | Creates a need to locate households and determine geographic eligibility for assistance |
+| July 13 to 14 | The Canadian Red Cross published its first MapSwipe projects for the floods, over the Swan Valley and around Dauphin. (MapSwipe [3234](https://mapswipe.org/en/projects/01KXCV7WKSBNGP2QNA3YX9D4TV/) and [3253](https://mapswipe.org/en/projects/01KXGEBK32Q6WR1GXVQBRBE6MT/)) | Existing projects the design must account for |
+| July 29 | Reports described more than 300 damaged crossings or road sites and approximately 1,000 affected Dauphin homes. (CP24) | Highlights the importance of complete road networks, including rural access roads and crossings |
+| August 7 | A second Swan Valley MapSwipe project opened over the same area. By October 29 it was 54% done, with 359 volunteers. (MapSwipe [3334](https://mapswipe.org/en/projects/01KZE9VD3M0Z0TC31Q9HJ8XDMR/)) | Existing projects the design must account for |
+
+The starting polygon drawn from this information covered approximately 15,800 km² over the Swan River valley, Dauphin and the western shore of Lake Winnipegosis.
+:::
+
+## 4.4 Prepare the Technical Environment
 
 The reference implementation uses Python and open-source geospatial libraries to automate data acquisition, preparation, spatial analysis and project generation.
 

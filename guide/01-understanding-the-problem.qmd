@@ -1,8 +1,8 @@
 ---
-title: "1. Understanding the problem"
+title: "1. Understanding the Problem"
 ---
 
-## 1.1 Why mapping projects need to be designed
+## 1.1 Why Mapping Projects Need to Be Designed
 
 Imagine that flooding has affected several rural communities in Canada.
 
@@ -25,7 +25,7 @@ The initial polygon alone cannot answer these questions.
 
 Additional geographic information must be acquired, integrated and analysed before an appropriate mapping intervention can be designed.
 
-## 1.2 The cost of inefficient project design
+## 1.2 The Cost of Inefficient Project Design
 
 Consider two hypothetical mapping projects.
 

@@ -1,6 +1,6 @@
 ---
-title: "Step D — Parks, Forests and Water Bodies"
-subtitle: "Which geographic areas are unsuitable for the intended mapping activity?"
+title: "Step D: Parks, Forests and Water Bodies"
+subtitle: "Which Geographic Areas Are Unsuitable for the Intended Mapping Activity?"
 ---
 
 Certain geographic features may contain few relevant buildings or may otherwise be unsuitable for building-identification activities.
@@ -12,3 +12,19 @@ The purpose is to identify justified geographic exclusions without unintentional
 A geographic designation alone does not establish that an area contains no buildings.
 
 Exclusions must therefore follow the applicable methodology and consider the intended mapping objective.
+
+## Leaving Out Land with Nothing to Map
+
+Large areas with no buildings and no roads, such as mountains, lakes, wetlands and national or provincial parks, come out of the project region boundaries. This matters most for MapSwipe, where volunteers stay engaged only while they keep finding something to mark (see [Step F](f-empty-land.qmd)).
+
+At the territorial scale, the settlement rule of [Step A](a-territorial-assessment.qmd) (R3: at least 50 buildings) already removes forest, Crown land and empty parcels. Inside the units that remain, Step D removes the parks, forests and water bodies that hold nothing to map.
+
+Land cover also shapes what volunteers will see. Forested areas need leaf-off imagery from the fall, winter or early spring, when what stands under the trees shows (see [Step H](h-imagery-assessment.qmd)), and cropland comes with grain bins that are easy to mistake for houses.
+
+::: {.callout-note collapse="true"}
+## Parkland Example: A Park That Stayed In
+
+Forest (36%) and wetland (16%) cover half of the Parkland project area, mostly on the uplands. Annual crops take 28% and hay and grassland 16%, while settlement and roads cover under 3% of the land.
+
+The starting polygon took in about 4,000 km² of provincial forest and Crown land holding only 123 buildings; the assessment removed it. Duck Mountain Provincial Park, by contrast, stayed in: it holds 276 buildings, 88% of them missing from OSM, and all four routes out washed out in 2026, stranding about 200 registered visitors. Its designation as a park did not make it empty.
+:::

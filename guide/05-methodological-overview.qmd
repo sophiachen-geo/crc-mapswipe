@@ -1,5 +1,5 @@
 ---
-title: "5. Methodological overview"
+title: "5. Methodological Overview"
 ---
 
 The project creation methodology is divided into four principal steps.

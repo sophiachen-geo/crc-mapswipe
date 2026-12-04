@@ -1,6 +1,6 @@
 ---
-title: "Step E — Existing OpenStreetMap Coverage"
-subtitle: "Which mapping strategy corresponds to existing coverage?"
+title: "Step E: Existing OpenStreetMap Coverage"
+subtitle: "Which Mapping Strategy Corresponds to Existing Coverage?"
 ---
 
 Step E uses the building-matching information produced in Step 2 to evaluate existing mapping coverage within the relevant geographic areas.
@@ -12,3 +12,28 @@ Step E translates analytical information into operational decisions.
 Where Step A evaluates mapping needs at the territorial-unit scale, Step E can refine mapping strategies within the selected territory.
 
 The relationship between these two assessments must be explicitly defined to ensure consistent decisions.
+
+## From Completeness to Workflow
+
+At the territorial scale, rule R2 of [Step A](a-territorial-assessment.qmd) decides between tracing and attribute work: a unit with under 75% of its buildings in OSM and at least 100 missing is traced, and any other unit needs validation and attributes only. Within the selected territory, the MapSwipe project type follows from what is uncertain.
+
+| Situation | MapSwipe project type |
+|---|---|
+| We do not know where the missing buildings are | Find Features |
+| Outlines are already in OSM, such as an old import, but may be wrong or gone | Validate Footprints |
+| An area is mapped, but may still be missing buildings | Check Completeness |
+| We need to see what changed between two images, such as new construction or damage | Compare Dates |
+
+Areas that OSM already covers well, and areas another organization is already mapping, are taken out of the new projects.
+
+Checking comes before tracing, so that volunteers do not trace beside data that may be wrong.
+
+::: {.callout-note collapse="true"}
+## Parkland Example: Three Kinds of Coverage
+
+- **The City of Dauphin** is 90% mapped, so it needs only attributes and validation.
+- **The Dauphin plain and the lake shore** were covered by the 2010 import, but 9,473 OSM outlines there match no footprint, and 1,148 of them stand more than 300 m from any footprint. These old outlines need checking, with Validate Footprints, before volunteers trace beside them.
+- **The Swan River valley** was skipped by the import and is 6% mapped, with 9,486 buildings to trace.
+
+Coverage is also a matter of description. 97% of the buildings in OSM there are tagged only as buildings, with no type, and 1.9% have an address. Building use, civic addresses and flood damage cannot be seen on imagery, so they wait for field work and post-flood imagery.
+:::

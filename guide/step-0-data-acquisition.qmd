@@ -1,5 +1,5 @@
 ---
-title: "Step 0 — Data Acquisition"
+title: "Step 0: Data Acquisition"
 ---
 
 ## 6. Introduction
@@ -18,7 +18,7 @@ These questions are closely related.
 Downloading building footprints for an insufficient geographic extent, for example, may lead to incorrect conclusions about the completeness of an entire municipality.
 
 ::: {.callout-note}
-## Learning objectives
+## Learning Objectives
 
 By the end of Step 0, you should understand how to:
 
@@ -29,9 +29,9 @@ By the end of Step 0, you should understand how to:
 - Document data provenance, coverage and acquisition limitations.
 :::
 
-## 6.1 Establishing the geographic scope
+## 6.1 Establishing the Geographic Scope
 
-### From an initial AOI to candidate territories
+### From an Initial AOI to Candidate Territories
 
 The geographic area initially supplied by a requester may intersect several municipalities, communities or other territorial units without containing them entirely.
 
@@ -62,7 +62,15 @@ A subsequent analysis might incorrectly conclude that the municipality contains 
 
 The geographic scope of acquisition must therefore correspond to the geographic scope of the intended analysis.
 
-### Territorial discovery is not territorial selection
+::: {.callout-note collapse="true"}
+## Parkland Example: From the Starting Polygon to 100 Governing Units
+
+The Parkland starting polygon shows the problem. It cut through five municipalities, Grandview, Gilbert Plains, Mountain, Mossey River and the RM of Dauphin, and took in about 4,000 km² of provincial forest and Crown land that holds only 123 buildings.
+
+All governing units that touch the study region were therefore listed, 100 in all: 65 in Manitoba and 35 in Saskatchewan. On the Manitoba side they are municipalities, Northern Affairs communities, First Nation reserves and provincial parks. On the Saskatchewan side they are rural municipalities, towns, villages and reserves. Each one has an authority that can be contacted and census data that describe it, and each was assessed as a whole in [Step A](step-3/a-territorial-assessment.qmd).
+:::
+
+### Territorial Discovery Is Not Territorial Selection
 
 At this stage, the identified territories are candidates for assessment.
 
@@ -70,7 +78,7 @@ Their identification does not establish that they are affected by a disaster, re
 
 Those decisions are made later, during Step 3.
 
-## 6.2 Identifying the required datasets
+## 6.2 Identifying the Required Datasets
 
 The datasets required for project design can be organized according to the geographic information they provide.
 
@@ -90,7 +98,42 @@ The datasets required for project design can be organized according to the geogr
 
 The precise dataset inventory depends on the geographic region and humanitarian objective.
 
-## 6.3 Acquiring geographic data
+Two kinds of Canadian Red Cross boundaries should also be checked at the start of every project, because either can change the decision.
+
+- **Evacuation boundaries**, the areas under evacuation orders or alerts, and the geographic eligibility areas later drawn from them to decide which households can receive assistance. An evacuation order is strong evidence of impact, and it marks the homes and roads a response will ask about first.
+- **Agreement boundaries**, the areas covered by Canadian Red Cross agreements with First Nations, municipalities, provinces and health partners. They show where a relationship and a contact already exist. For a First Nation, an existing agreement can be the way to first ask about mapping, but it is not consent to map (see [Step C](step-3/c-community-consent.qmd)).
+
+::: {.callout-note collapse="true"}
+## Parkland Example: The Datasets Used
+
+Only OSM's own data and the imagery volunteers trace from end up in OSM. Microsoft's footprints enter one building at a time, through the Rapid editor, and the other datasets serve the analysis only.
+
+| Data | Version | Use | Into OSM? |
+|---|---|---|---|
+| OSM buildings, roads and amenities (Overpass) | October 28, 2026, 22:16 UTC | Gap, attributes, roads | Already in OSM |
+| OSM waterways (Overpass) | October 29, 2026, 04:48 UTC | Road and stream crossings | Already in OSM |
+| Microsoft Global ML Building Footprints | Release of February 3, 2026, 34 tiles and 59,018 footprints, CDLA Permissive 2.0 licence | Reference for the gap | Only through Rapid, building by building |
+| Statistics Canada 2021 boundary files (subdivisions, dissemination areas, designated places, population centres) | 2021 | Reserves, towns, completeness map | No |
+| Statistics Canada 2021 Census Profile | 2021 | Population, dwellings, low income, age, Indigenous identity, repairs | No |
+| Manitoba municipalities and Northern Affairs communities, watershed districts and subdistricts, provincial forests, parks | Provincial layers, October 2026 | Units, flood system, empty land | No |
+| CIRNAC Aboriginal Lands | October 2026 | Reserve land | No |
+| Manitoba Flood Recovery Program list, July 3 flood alerts, news reports | June to July 2026 | Flood record (rule R1) | No |
+| NRCan Emergency Geomatics Service flood products | 2011, 2013, 2014, 2017 and 2026 | 2026 flood water and earlier floods | No |
+| NRCan Historical Flood Events | 1986 to 2022 in the region | Earlier floods | No |
+| Esri World Imagery Wayback metadata | Release of September 24, 2026 | Imagery dates by area | The imagery is traced |
+| ohsome API | OSM history to July 1, 2026 | Edit activity | No |
+| AAFC Land Use 2020 and Annual Crop Inventory 2025 | 30 m classes | Land use | No |
+| CWFIS burned areas (NBAC) and M3 fire perimeters | 1972 to 2024, and 2026 | Wildfire record | No |
+| ECCC hydrometric stations (Water Survey of Canada) | October 29, 2026 | River gauges | No |
+| National Road Network (NRN), Manitoba 6.0 | Open Government Licence – Canada | Road gap, names, paved status | Only as a reference, road by road |
+| Kontur Population: Canada | HDX release | Cross-check of the building gap | No |
+| MapSwipe and HOT Tasking Manager public exports | October 29, 2026 | Existing projects and their outlines | No |
+| Evacuations and states of local emergency, 2021 to 2026 | Compiled October 30, 2026 from government sources and news reports | Evacuation record, flood record | No |
+
+The census and boundary files are the 2021 release, the latest at the time. Statistics Canada's cartographic boundary files follow the shoreline rather than the full legal limit. Links to every source are listed in [Data Sources](../sources.qmd).
+:::
+
+## 6.3 Acquiring Geographic Data
 
 Different providers distribute geographic data through different technical mechanisms.
 
@@ -102,7 +145,9 @@ The implementation may use ArcGIS REST services, the Overpass API, downloadable 
 
 Detailed imagery acquisition may occur later during Step H, when the operational mapping areas are known.
 
-## 6.4 Preserving data provenance
+In Parkland, OSM buildings were downloaded first through the Overpass API and then from Geofabrik's extracts of October 28, 2026, 31,622 buildings in and around the project area. Microsoft's footprints came from the partitioned global release, the Manitoba layers from the province's ArcGIS REST services, and existing projects from the public exports of MapSwipe and the HOT Tasking Manager.
+
+## 6.4 Preserving Data Provenance
 
 Source datasets should be preserved independently of subsequent transformations.
 
@@ -114,7 +159,7 @@ An unavailable dataset must not be interpreted as an empty dataset.
 
 Similarly, a geographically incomplete dataset must not be treated as complete simply because the download was successful.
 
-## Step 0 — Expected result
+## Step 0: Expected Result
 
 At the end of Step 0, the source datasets necessary for the analysis have been acquired and preserved, and their geographic coverage and limitations have been documented.
 

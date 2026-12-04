@@ -1,6 +1,6 @@
 ---
-title: "Step G — Geometric Refinement"
-subtitle: "Is the resulting geographic area technically coherent?"
+title: "Step G: Geometric Refinement"
+subtitle: "Is the Resulting Geographic Area Technically Coherent?"
 ---
 
 Repeated spatial operations may produce narrow fragments, disconnected polygons, invalid geometries or other unintended geometric artifacts.
