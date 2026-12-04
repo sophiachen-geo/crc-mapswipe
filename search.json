@@ -1,0 +1,1037 @@
+[
+  {
+    "objectID": "guide/02-mapping-platforms.html",
+    "href": "guide/02-mapping-platforms.html",
+    "title": "2. Understanding the Mapping Platforms",
+    "section": "",
+    "text": "OpenStreetMap is a collaborative geographic database that contains information about buildings, roads, waterways, land use, infrastructure and many other features.\nUnlike a static map, OpenStreetMap is continuously updated by contributors around the world.\nFor humanitarian organizations, OSM can provide a valuable source of geographic information, particularly in locations where other accessible datasets may be incomplete or outdated.\nHowever, the absence of a building in OSM does not necessarily mean that the building does not exist in reality.\nIt may simply mean that it has not yet been mapped.\nThis distinction forms the basis of the mapping gap analysis presented in this guide.",
+    "crumbs": [
+      "2. Understanding the Mapping Platforms"
+    ]
+  },
+  {
+    "objectID": "guide/02-mapping-platforms.html#openstreetmap",
+    "href": "guide/02-mapping-platforms.html#openstreetmap",
+    "title": "2. Understanding the Mapping Platforms",
+    "section": "",
+    "text": "OpenStreetMap is a collaborative geographic database that contains information about buildings, roads, waterways, land use, infrastructure and many other features.\nUnlike a static map, OpenStreetMap is continuously updated by contributors around the world.\nFor humanitarian organizations, OSM can provide a valuable source of geographic information, particularly in locations where other accessible datasets may be incomplete or outdated.\nHowever, the absence of a building in OSM does not necessarily mean that the building does not exist in reality.\nIt may simply mean that it has not yet been mapped.\nThis distinction forms the basis of the mapping gap analysis presented in this guide.",
+    "crumbs": [
+      "2. Understanding the Mapping Platforms"
+    ]
+  },
+  {
+    "objectID": "guide/02-mapping-platforms.html#mapswipe",
+    "href": "guide/02-mapping-platforms.html#mapswipe",
+    "title": "2. Understanding the Mapping Platforms",
+    "section": "2.2 MapSwipe",
+    "text": "2.2 MapSwipe\nMapSwipe enables volunteers to contribute to humanitarian mapping through relatively simple image interpretation tasks.\nInstead of manually searching large geographic areas in a conventional mapping application, volunteers examine small sections of imagery and respond to specific questions.\nDifferent project types address different mapping needs.\n\nFind Features\nFind Features projects help identify locations where particular geographic features, such as buildings, are visible in imagery.\nThis approach is especially useful in rural or sparsely populated regions, where buildings may be distributed across large geographic areas.\nRather than asking experienced mappers to search the entire region manually, MapSwipe helps identify locations where mapping effort may be required.\n\n\nCheck Completeness\nCheck Completeness projects help assess whether visible buildings are already represented in an existing building dataset, such as OSM.\nThis approach is particularly relevant where substantial mapping has already occurred but the completeness of that mapping remains uncertain.\nFind Features and Check Completeness address different questions.\n\n\n\n\n\n\n\nFind Features\nCheck Completeness\n\n\n\n\nAre there buildings here?\nAre the visible buildings already mapped?\n\n\nIdentifies locations of interest\nEvaluates existing mapping coverage\n\n\nUseful where building locations are uncertain\nUseful where mapping coverage requires verification\n\n\n\n\n\nOther MapSwipe Project Types\nTwo further project types are used in Canadian Red Cross projects.\n\nValidate Footprints checks outlines already in OSM, such as an old import, so that volunteers do not trace beside data that may be wrong.\nCompare Dates shows what changed between two images, such as new construction or damage after a disaster.\n\nFor roads, View Streets can check road conditions where street-level photos exist.",
+    "crumbs": [
+      "2. Understanding the Mapping Platforms"
+    ]
+  },
+  {
+    "objectID": "guide/02-mapping-platforms.html#hot-tasking-manager",
+    "href": "guide/02-mapping-platforms.html#hot-tasking-manager",
+    "title": "2. Understanding the Mapping Platforms",
+    "section": "2.3 HOT Tasking Manager",
+    "text": "2.3 HOT Tasking Manager\nThe HOT Tasking Manager organizes collaborative mapping activities by dividing geographic areas into smaller tasks.\nVolunteers select individual tasks, trace geographic features and contribute their work to OpenStreetMap. Mapping contributions can subsequently undergo validation.\nMapSwipe and the Tasking Manager can therefore complement each other.\nLarge geographic area\n         │\n         ▼\nMapSwipe Find Features\n         │\n         ▼\nLocations containing relevant features\n         │\n         ▼\nHOT Tasking Manager\n         │\n         ▼\nMapping and validation\n         │\n         ▼\nImproved OpenStreetMap coverage\nNot every area needs to pass through MapSwipe.\nIn a clearly defined settlement where building locations are already sufficiently identifiable, direct mapping through the Tasking Manager may be more appropriate.\nSelecting the appropriate workflow is one of the objectives of project design.",
+    "crumbs": [
+      "2. Understanding the Mapping Platforms"
+    ]
+  },
+  {
+    "objectID": "guide/02-mapping-platforms.html#other-mapping-tools",
+    "href": "guide/02-mapping-platforms.html#other-mapping-tools",
+    "title": "2. Understanding the Mapping Platforms",
+    "section": "2.4 Other Mapping Tools",
+    "text": "2.4 Other Mapping Tools\nEach tool suits a different kind of task.\n\n\n\n\n\n\n\nTool\nSuited to\n\n\n\n\nMapSwipe\nShowing many volunteers small pieces of imagery: checking, sampling, and finding where something is\n\n\nHOT Tasking Manager\nDividing an area into tasks and organizing tracing and validation in OSM editors such as iD, Rapid and JOSM\n\n\nMapRoulette\nSending volunteers to single points that each need one fix, such as a road crossing with no bridge or culvert tag\n\n\nField and community tools (Field-TM with ODK, the Sketch Map Tool)\nAdding what imagery cannot show, such as building use, names and local knowledge\n\n\n\nTo choose among them, ask four questions of each gap.\n\nCan the feature be seen on the imagery?\nIs it spread across the whole area, or gathered in a few places?\nDoes fixing it need local knowledge or a community’s agreement?\nHow many volunteers, at what skill level, can we count on?\n\nThe steps are then put in order. Checking comes before tracing, so that volunteers do not trace beside data that may be wrong. Remote mapping comes before field work, so that field teams arrive with a map to complete.",
+    "crumbs": [
+      "2. Understanding the Mapping Platforms"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/d-parks-forests-water.html",
+    "href": "guide/step-3/d-parks-forests-water.html",
+    "title": "Step D: Parks, Forests and Water Bodies",
+    "section": "",
+    "text": "Certain geographic features may contain few relevant buildings or may otherwise be unsuitable for building-identification activities.\nStep D evaluates parks, forests, water bodies and other applicable land-management or environmental features.\nThe purpose is to identify justified geographic exclusions without unintentionally removing relevant communities or infrastructure.\nA geographic designation alone does not establish that an area contains no buildings.\nExclusions must therefore follow the applicable methodology and consider the intended mapping objective.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step D: Parks, Forests and Water Bodies"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/d-parks-forests-water.html#leaving-out-land-with-nothing-to-map",
+    "href": "guide/step-3/d-parks-forests-water.html#leaving-out-land-with-nothing-to-map",
+    "title": "Step D: Parks, Forests and Water Bodies",
+    "section": "Leaving Out Land with Nothing to Map",
+    "text": "Leaving Out Land with Nothing to Map\nLarge areas with no buildings and no roads, such as mountains, lakes, wetlands and national or provincial parks, come out of the project region boundaries. This matters most for MapSwipe, where volunteers stay engaged only while they keep finding something to mark (see Step F).\nAt the territorial scale, the settlement rule of Step A (R3: at least 50 buildings) already removes forest, Crown land and empty parcels. Inside the units that remain, Step D removes the parks, forests and water bodies that hold nothing to map.\nLand cover also shapes what volunteers will see. Forested areas need leaf-off imagery from the fall, winter or early spring, when what stands under the trees shows (see Step H), and cropland comes with grain bins that are easy to mistake for houses.\n\n\n\n\n\n\nNoteParkland Example: A Park That Stayed In\n\n\n\n\n\nForest (36%) and wetland (16%) cover half of the Parkland project area, mostly on the uplands. Annual crops take 28% and hay and grassland 16%, while settlement and roads cover under 3% of the land.\nThe starting polygon took in about 4,000 km² of provincial forest and Crown land holding only 123 buildings; the assessment removed it. Duck Mountain Provincial Park, by contrast, stayed in: it holds 276 buildings, 88% of them missing from OSM, and all four routes out washed out in 2026, stranding about 200 registered visitors. Its designation as a park did not make it empty.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step D: Parks, Forests and Water Bodies"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/h-imagery-assessment.html",
+    "href": "guide/step-3/h-imagery-assessment.html",
+    "title": "Step H: Imagery Assessment",
+    "section": "",
+    "text": "Building identification and tracing depend on the availability of suitable imagery.\nStep H evaluates the imagery covering the proposed operational mapping areas.\nRelevant characteristics include imagery availability, acquisition date, spatial resolution, cloud or snow obstruction, geographic coverage, imagery seams and consistency between imagery metadata and the imagery displayed to volunteers.\nAlternative imagery sources may also be considered where available and appropriate.\nThe results establish where suitable imagery is available, where alternatives may be required and where mapping activities may need to be deferred.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step H: Imagery Assessment"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/h-imagery-assessment.html#checking-the-imagery",
+    "href": "guide/step-3/h-imagery-assessment.html#checking-the-imagery",
+    "title": "Step H: Imagery Assessment",
+    "section": "Checking the Imagery",
+    "text": "Checking the Imagery\nIn the editor, compare the available sources for date, clarity, cloud and alignment, and find the highest zoom at which buildings are still sharp: usually 17 or 18 for MapSwipe and 18 or more for tracing. Gravel roads and driveways show well at zoom 17 or 18, but culverts and small bridges often need the highest zoom available, or street-level photos where they exist. An area with no clear or recent imagery cannot be mapped remotely.\nMatch the imagery to the land.\n\nForested areas need imagery from the fall, winter or early spring, when the leaves are off and what stands under the trees shows. Farmland and towns can be mapped from imagery of any season.\nWhat is available varies widely from place to place, so a very large region may have no single source that is clear and recent across all of it. Drawing project lines where the best imagery changes lets each project use one source (Step I).\nImagery taken before a disaster suits a building baseline but cannot show damage. Damage mapping, for example with MapSwipe Compare Dates, waits until post-disaster imagery is released.\nWhere the imagery is old, buildings built since are checked in the field.\n\n\n\n\n\n\n\nNoteParkland Example: Imagery Dates by Area\n\n\n\n\n\nNewest Esri World Imagery for each area, from the Esri Wayback release of September 24, 2026. Every image predates the June 2026 floods.\n\n\n\n\n\n\n\n\nArea\nLatest image\nNote\n\n\n\n\nSwan River, Minitonas, rural Swan Valley West and Minitonas-Bowsman\n2024-09-24, 0.5 m\n\n\n\nBowsman\n2024-09-24, 0.5 m\nA 2008 provincial orthophoto shows at the highest zoom, so trace at zoom 18\n\n\nBirch River\n2022-09-06, 0.46 m\n\n\n\nBenito\n2023-05-19\nLeaf-off\n\n\nDauphin, rural RM of Dauphin\n2025-05-07, 0.34 m\n\n\n\nGrandview\n2025-07-25, 0.31 m\nNewest in the project area, with a 2008 orthophoto at the highest zoom\n\n\nWinnipegosis, Ste. Rose du Lac\n2023-07-13\n\n\n\nEthelbert\n2021-09-23\nOldest in the project area, so newer buildings are checked in the field\n\n\nGilbert Plains\n2021-10-04\nSecond oldest, so newer buildings are checked in the field\n\n\nCamperville, Pine Creek, Duck Bay\n2024-05-09, 0.46 m\nA 2008 orthophoto at the highest zoom in Pine Creek and Duck Bay\n\n\nRoblin, Russell, Rossburn (separate project)\n2023-05-19, 2022-07-15, 2024-05-26",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step H: Imagery Assessment"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/a-territorial-assessment.html",
+    "href": "guide/step-3/a-territorial-assessment.html",
+    "title": "Step A: Territorial Assessment",
+    "section": "",
+    "text": "Step A evaluates candidate territorial units identified during preliminary territorial discovery.\nThe assessment considers the complete geographic extent of each unit rather than only the portion intersecting the initial AOI.\nThe purpose is to establish the planning territory using relevant territorial, humanitarian and operational criteria.\nFor the flood-related methodology, these criteria include evidence of event impact, estimated building completeness, minimum building counts, hydrological relationships and applicable community governance considerations.\nEach territory receives a documented assessment and classification.\nThe result may include territories proposed for mapping, validation, community engagement, separate follow-on interventions or exclusion.\nThe complete Step A chapter defines the applicable A1–A4 procedures and R1–R4 decision rules.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step A: Territorial Assessment"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/a-territorial-assessment.html#starting-from-governing-units",
+    "href": "guide/step-3/a-territorial-assessment.html#starting-from-governing-units",
+    "title": "Step A: Territorial Assessment",
+    "section": "Starting from Governing Units",
+    "text": "Starting from Governing Units\nIt may be tempting to draw a polygon around the flooded area and map everything inside it. That would be quick, but not necessarily useful. A drawn line can split a municipality in two, include a large forest with no buildings, or cross onto land whose community has not agreed to the work.\nThe assessment therefore starts from governing units: municipalities, Northern Affairs communities, First Nation reserve lands and relevant park units. These units have identifiable authorities, known boundaries and associated data, which makes it easier to answer practical questions. Who should we contact? Who needs this data? Who is responsible for the place? Where do we stop?",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step A: Territorial Assessment"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/a-territorial-assessment.html#procedure",
+    "href": "guide/step-3/a-territorial-assessment.html#procedure",
+    "title": "Step A: Territorial Assessment",
+    "section": "Procedure",
+    "text": "Procedure\n\nList every governing unit that touches the study region, from Statistics Canada, provincial and CIRNAC boundary files, and cut reserve land out of the municipal polygons it sits inside.\nMeasure the OSM data gap in each unit by matching OSM buildings with the reference footprints (Step 2).\nAttach the census, terrain, land use, watershed, flood and fire records to every unit and every building.\nScore each unit on the decision rules, draw the boundary from the units that pass, and rescore all units to check it.\n\nBecause the boundary comes from rules rather than a drawn line, it can be scored again whenever the evidence changes.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step A: Territorial Assessment"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/a-territorial-assessment.html#decision-rules",
+    "href": "guide/step-3/a-territorial-assessment.html#decision-rules",
+    "title": "Step A: Territorial Assessment",
+    "section": "Decision Rules",
+    "text": "Decision Rules\nIn Parkland, every governing unit was scored on five rules, one for each boundary criterion in 9.2. A unit had to pass all five to join the project, and the rules also decided what happened to the units that did not. R5 is described in full in Step C.\n\n\n\n\n\n\n\n\nRule\nTest\nWhat happens otherwise\n\n\n\n\nR1 Flood record\nOn Manitoba’s Flood Recovery Program list, named in the July 3 flood warnings, or reported flooded in the news. A high-water advisory alone does not count. In Saskatchewan, a state of local emergency reported in the news of June 30 to July 4.\nNo record means the unit is out, except that reserves and Northern Affairs communities in the same river system are offered the project instead.\n\n\nR2 Data gap\nUnder 75% of the unit’s buildings in OSM, and at least 100 missing\nThe unit needs validation and attributes only, not tracing.\n\n\nR3 Settled\nAt least 50 buildings. A reserve or Northern Affairs community where people live skips this test.\nThe unit is out, as forest, Crown land and empty parcels are.\n\n\nR4 Flood system\nMost of the unit in the Swan Lake or Inter-Mountain watershed district, or named in the Parkland Region flood warnings. In Saskatchewan, which has no watershed districts, most of the unit draining to Lake Winnipegosis.\nUnits in the Assiniboine basin form a separate project, and units in neither system are out.\n\n\nR5 Consent\nApplies to every reserve and Northern Affairs community\nConsent comes before any task, whatever the data gap. The community decides what is mapped, and its land is left out of the municipal task areas.\n\n\n\nOther factors did not move the boundary. Farmland, where the buildings sit within each unit, flood history and wildfire shaped the plan instead.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step A: Territorial Assessment"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/a-territorial-assessment.html#outcomes",
+    "href": "guide/step-3/a-territorial-assessment.html#outcomes",
+    "title": "Step A: Territorial Assessment",
+    "section": "Outcomes",
+    "text": "Outcomes\nEach unit receives one decision.\n\n\n\n\n\n\n\nDecision\nMeaning\n\n\n\n\nTrace\nPasses all rules; buildings are traced\n\n\nAttributes and validation\nPasses all rules except R2; already well mapped\n\n\nConsent first\nIn the project area, but no task starts before the community agrees\n\n\nOffer\nIn the same river system without its own flood record; the project is offered on the community’s terms\n\n\nSeparate project\nFlooded, but from another river system; handled as a follow-on with the same method\n\n\nCandidate for a decision\nPasses all rules when rescored, but lies outside the area first assessed\n\n\nOut\nNo flood record, or almost no buildings\n\n\n\nThe project area is the union of the units that pass all five rules, so every edge of it belongs to a council, First Nation or park authority that can be contacted.\n\n\n\n\n\n\nNoteParkland Example: Every Unit and Its Decision\n\n\n\n\n\nSixteen units make up the final project area: 12 municipalities, Duck Mountain Provincial Park, and the Northern Affairs communities of Camperville, Barrows and Red Deer Lake, where consent comes first. Together they hold about 27,800 people and 27,608 buildings, of which OSM has 35%. Eleven of the municipalities and the park need tracing. The City of Dauphin is already 90% mapped, so it needs only attributes and validation.\nCompared with the starting polygon, the final area is 2.5% smaller but holds almost 30% more buildings, 27,608 against 21,281. It gained all of Lakeshore and Ste. Rose, both on the recovery list, and the parts of the five municipalities the polygon had cut through. It lost about 4,000 km² of provincial forest and Crown land with almost no buildings, and Roblin’s share, which moved to the Assiniboine project.\nList means Manitoba’s Flood Recovery Program list, and warning means the July 3 provincial flood warning. People come from the 2021 census, buildings from Microsoft’s footprints, and OSM is as of October 28, 2026. Land area is Statistics Canada’s 2021 figure, which leaves out lakes and rivers.\n\n\n\n\n\n\n\n\n\n\n\n\n\nUnit\nDecision\n2026 flood evidence\nPeople\nBuildings\nIn OSM\nMissing\nLand area (km²)\n\n\n\n\nSwan Valley West\nTrace\nList; warning (Swan River)\n2,759\n3,838\n1%\n3,795\n1,717\n\n\nMinitonas-Bowsman\nTrace\nList; warnings (Swan and Roaring rivers)\n1,587\n2,144\n5%\n2,033\n1,199\n\n\nRM of Mountain\nTrace\nList\n980\n1,927\n2%\n1,884\n2,603\n\n\nTown of Swan River\nTrace\nList; warning (Swan River)\n4,049\n2,133\n17%\n1,774\n6.8\n\n\nGilbert Plains\nTrace\nList\n1,420\n2,187\n25%\n1,637\n1,050\n\n\nGrandview\nTrace\nList\n1,419\n1,936\n18%\n1,594\n1,148\n\n\nRM of Dauphin\nTrace\nList; warning (Dauphin Lake)\n2,136\n3,231\n54%\n1,474\n1,513\n\n\nLakeshore\nTrace\nList; warning (Dauphin Lake)\n1,186\n2,270\n41%\n1,335\n1,296\n\n\nSte. Rose\nTrace\nList\n1,591\n1,594\n44%\n893\n630\n\n\nMossey River\nTrace\nList; warnings (Mossy River, Dauphin Lake)\n1,450\n1,595\n71%\n464\n1,120\n\n\nEthelbert\nTrace\nList; warnings (Mink Creek, Garland River)\n648\n1,226\n66%\n411\n1,135\n\n\nDuck Mountain Provincial Park\nTrace\nList; all four routes out washed out\n–\n276\n12%\n242\n1,330\n\n\nCity of Dauphin\nAttributes and validation\nList; warnings (Valley and Vermilion rivers)\n8,368\n2,990\n90%\n306\n12.7\n\n\nConsent communities (Camperville, Barrows, Red Deer Lake)\nConsent first\nList; warnings (Red Deer River, Red Deer Lake)\n193\n262\n88%\n31\n18.0\n\n\nProject area, 16 units\n\n\n27,786\n27,608\n35%\n17,872\n14,778\n\n\nOffered communities (8 First Nation and Northern Affairs communities, including Pine Creek and Duck Bay)\nOffer\nNone found, or a high-water advisory only\n2,392\n761\n76%\n182\n150.9\n\n\nAssiniboine follow-on (Roblin, Riding Mountain West, Russell-Binscarth, Rossburn, Waywayseecappo First Nation)\nSeparate project; Waywayseecappo consent first\nList; warnings (Shell River, Lake of the Prairies, Conjuring Creek, Birdtail Creek)\n9,509\n10,419\n13%\n9,077\n4,659\n\n\nMcCreary\nOut\nNone found\n748\n1,375\n16%\n1,157\n528\n\n\nWestern Lake Manitoba communities\nOut\nNone found\n1,100\n741\n27%\n538\n386\n\n\nNorthern communities (Dawson Bay and two reserves)\nOut\nNone found\n153\n72\n25%\n54\n59.0\n\n\n\nCommunity-level figures for First Nation and Northern Affairs communities are grouped here; the communities themselves decide what is mapped and shared.\nThe units were scored twice: first the 55 lying mostly inside the study window, then all 100 that touch it, each as a whole, and the project area held. The rescoring found twelve units outside the project area that pass all five rules, most of them in Saskatchewan. Three at the head of the Swan River (Livingston No. 331, St. Philips No. 301 and Norquay) would join the project area, adding 901 people and 1,776 buildings to trace. Nine in the Assiniboine headwaters would join the follow-on, adding 6,928 buildings. They are listed as candidates for a decision rather than added.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step A: Territorial Assessment"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/c-community-consent.html",
+    "href": "guide/step-3/c-community-consent.html",
+    "title": "Step C: Indigenous Territories and Community Consent",
+    "section": "",
+    "text": "Step C addresses applicable community engagement, governance and authorization considerations.\nA territory may be relevant to a humanitarian intervention without being immediately available for mapping activities.\nGeographic evidence can support the identification of territories where engagement may be required, but cannot establish community consent.\nThe methodology therefore distinguishes planning inclusion from operational authorization.\nAreas awaiting applicable authorization must remain identifiable and must not be included in operational projects prematurely.\nThe relevant requirements must be established with the appropriate communities and organizational authorities rather than inferred solely from geographic datasets.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step C: Indigenous Territories and Community Consent"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/c-community-consent.html#why-consent-is-a-boundary-rule",
+    "href": "guide/step-3/c-community-consent.html#why-consent-is-a-boundary-rule",
+    "title": "Step C: Indigenous Territories and Community Consent",
+    "section": "Why Consent Is a Boundary Rule",
+    "text": "Why Consent Is a Boundary Rule\nMapping from imagery needs no permission, but mapping a community’s land without its agreement breaks trust and, for First Nations, the OCAP principles of data sovereignty (ownership, control, access and possession). This is why consent is a rule of the boundary and not only a step of the plan.\nIn the Parkland application, consent is rule R5 of Step A: it applies to every reserve and Northern Affairs community, whatever the data gap.\n\nConsent comes before any task.\nThe community decides what is mapped and how the data are shared.\nIts land is left out of the municipal task areas, and stays out of every polygon until consent is given.\n\nAn existing Canadian Red Cross agreement with a First Nation can be the way to first ask about mapping, but it is not consent to map, and consent is still sought on its own.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step C: Indigenous Territories and Community Consent"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/c-community-consent.html#consent-first-or-an-offer",
+    "href": "guide/step-3/c-community-consent.html#consent-first-or-an-offer",
+    "title": "Step C: Indigenous Territories and Community Consent",
+    "section": "Consent First, or an Offer",
+    "text": "Consent First, or an Offer\nCommunities reach Step C in two ways.\n\nConsent first: the community lies inside the project area and passes the other rules. It is part of the planning territory, but no task starts on its land before it agrees.\nOffer: the community lies in the same river system but has no flood record of its own. The project is offered to it on its own terms rather than included.\n\nIn Parkland, the Northern Affairs communities of Camperville, Barrows and Red Deer Lake are in the project area with consent first. Eight First Nation and Northern Affairs communities in the same river system, including Pine Creek and Duck Bay, are offered the project. For Pine Creek, a 2022 flood evacuation shows that the community does flood, which is one more reason to offer it the mapping on its own terms.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step C: Indigenous Territories and Community Consent"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/c-community-consent.html#roads-are-different",
+    "href": "guide/step-3/c-community-consent.html#roads-are-different",
+    "title": "Step C: Indigenous Territories and Community Consent",
+    "section": "Roads Are Different",
+    "text": "Roads Are Different\nUnlike buildings, the roads that cross or serve First Nation land are part of the public network that everyone travels, so they can be mapped. The consent rule written for buildings may therefore not apply to roads in the same way, and a road project needs its own boundary.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step C: Indigenous Territories and Community Consent"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/c-community-consent.html#governance-checklist",
+    "href": "guide/step-3/c-community-consent.html#governance-checklist",
+    "title": "Step C: Indigenous Territories and Community Consent",
+    "section": "Governance Checklist",
+    "text": "Governance Checklist\n\n\n\n\n\n\n\nConsideration\nQuestion to answer\n\n\n\n\nIndigenous data sovereignty\nHave the First Nations in and next to the area agreed, and how do the OCAP and CARE principles apply?\n\n\nMétis and Northern Affairs communities\nHave the community councils, in the core and among the offers, been asked what to map and how data are shared?\n\n\nLocal OSM community\nHas the Canadian OSM community been told, per the OSMF Organised Editing Guidelines?\n\n\nGovernment partners\nWhich municipalities and provincial offices want the data, and on what terms?\n\n\nDo no harm\nWhich features or attributes must not be mapped or published?",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step C: Indigenous Territories and Community Consent"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/e-existing-osm-coverage.html",
+    "href": "guide/step-3/e-existing-osm-coverage.html",
+    "title": "Step E: Existing OpenStreetMap Coverage",
+    "section": "",
+    "text": "Step E uses the building-matching information produced in Step 2 to evaluate existing mapping coverage within the relevant geographic areas.\nDepending on the estimated completeness and remaining mapping needs, an area may be assigned to Find Features, Check Completeness, attribute-oriented mapping, further assessment or another appropriate workflow.\nStep E translates analytical information into operational decisions.\nWhere Step A evaluates mapping needs at the territorial-unit scale, Step E can refine mapping strategies within the selected territory.\nThe relationship between these two assessments must be explicitly defined to ensure consistent decisions.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step E: Existing OpenStreetMap Coverage"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/e-existing-osm-coverage.html#from-completeness-to-workflow",
+    "href": "guide/step-3/e-existing-osm-coverage.html#from-completeness-to-workflow",
+    "title": "Step E: Existing OpenStreetMap Coverage",
+    "section": "From Completeness to Workflow",
+    "text": "From Completeness to Workflow\nAt the territorial scale, rule R2 of Step A decides between tracing and attribute work: a unit with under 75% of its buildings in OSM and at least 100 missing is traced, and any other unit needs validation and attributes only. Within the selected territory, the MapSwipe project type follows from what is uncertain.\n\n\n\n\n\n\n\nSituation\nMapSwipe project type\n\n\n\n\nWe do not know where the missing buildings are\nFind Features\n\n\nOutlines are already in OSM, such as an old import, but may be wrong or gone\nValidate Footprints\n\n\nAn area is mapped, but may still be missing buildings\nCheck Completeness\n\n\nWe need to see what changed between two images, such as new construction or damage\nCompare Dates\n\n\n\nAreas that OSM already covers well, and areas another organization is already mapping, are taken out of the new projects.\nChecking comes before tracing, so that volunteers do not trace beside data that may be wrong.\n\n\n\n\n\n\nNoteParkland Example: Three Kinds of Coverage\n\n\n\n\n\n\nThe City of Dauphin is 90% mapped, so it needs only attributes and validation.\nThe Dauphin plain and the lake shore were covered by the 2010 import, but 9,473 OSM outlines there match no footprint, and 1,148 of them stand more than 300 m from any footprint. These old outlines need checking, with Validate Footprints, before volunteers trace beside them.\nThe Swan River valley was skipped by the import and is 6% mapped, with 9,486 buildings to trace.\n\nCoverage is also a matter of description. 97% of the buildings in OSM there are tagged only as buildings, with no type, and 1.9% have an address. Building use, civic addresses and flood damage cannot be seen on imagery, so they wait for field work and post-flood imagery.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step E: Existing OpenStreetMap Coverage"
+    ]
+  },
+  {
+    "objectID": "guide/03-purpose-and-scope.html",
+    "href": "guide/03-purpose-and-scope.html",
+    "title": "3. Purpose and Scope of the Methodology",
+    "section": "",
+    "text": "This methodology provides a systematic approach for designing humanitarian building-mapping projects in Canada.\nIt is intended to support applications involving disaster response, recovery, disaster risk reduction, climate change adaptation, community preparedness and other humanitarian mapping objectives.\nThe framework is designed to be adaptable across Canada’s ten provinces and three territories.\nRegional differences in administrative boundaries, settlement patterns, Indigenous governance, data availability, environmental conditions and imagery coverage must be considered when applying the methodology.\nThe framework does not assume that every region or humanitarian intervention requires identical datasets, thresholds or decision rules.\nInstead, it provides a common processing structure through which appropriate regional and operational requirements can be applied.",
+    "crumbs": [
+      "3. Purpose and Scope of the Methodology"
+    ]
+  },
+  {
+    "objectID": "guide/03-purpose-and-scope.html#what-this-methodology-produces",
+    "href": "guide/03-purpose-and-scope.html#what-this-methodology-produces",
+    "title": "3. Purpose and Scope of the Methodology",
+    "section": "What This Methodology Produces",
+    "text": "What This Methodology Produces\nThe primary outputs are proposed geographic projects for:\n\nMapSwipe Find Features;\nMapSwipe Check Completeness;\nHOT Tasking Manager.\n\nThe methodology also produces supporting geographic datasets, analytical indicators, decision records and documentation explaining how the projects were designed.\nThese outputs support subsequent quality assurance, human review and publication.\nProject generation does not, by itself, constitute authorization to publish or undertake mapping activities.",
+    "crumbs": [
+      "3. Purpose and Scope of the Methodology"
+    ]
+  },
+  {
+    "objectID": "guide/step-0-data-acquisition.html",
+    "href": "guide/step-0-data-acquisition.html",
+    "title": "Step 0: Data Acquisition",
+    "section": "",
+    "text": "A reliable geographic analysis depends on the quality, completeness and relevance of its source data.\nThe objective of Step 0 is to acquire and preserve the evidence required to evaluate the geographic area and design appropriate mapping projects.\nBefore any analysis can be performed, the system must establish both:\n\nWhat information is required?\nFor which geographic extent is that information required?\n\nThese questions are closely related.\nDownloading building footprints for an insufficient geographic extent, for example, may lead to incorrect conclusions about the completeness of an entire municipality.\n\n\n\n\n\n\nNoteLearning Objectives\n\n\n\nBy the end of Step 0, you should understand how to:\n\nEstablish the geographic scope of data acquisition.\nIdentify appropriate Canadian geographic data sources.\nRetrieve data from different distribution mechanisms and web services.\nPreserve the original source datasets.\nDocument data provenance, coverage and acquisition limitations.",
+    "crumbs": [
+      "Step 0: Data Acquisition"
+    ]
+  },
+  {
+    "objectID": "guide/step-0-data-acquisition.html#introduction",
+    "href": "guide/step-0-data-acquisition.html#introduction",
+    "title": "Step 0: Data Acquisition",
+    "section": "",
+    "text": "A reliable geographic analysis depends on the quality, completeness and relevance of its source data.\nThe objective of Step 0 is to acquire and preserve the evidence required to evaluate the geographic area and design appropriate mapping projects.\nBefore any analysis can be performed, the system must establish both:\n\nWhat information is required?\nFor which geographic extent is that information required?\n\nThese questions are closely related.\nDownloading building footprints for an insufficient geographic extent, for example, may lead to incorrect conclusions about the completeness of an entire municipality.\n\n\n\n\n\n\nNoteLearning Objectives\n\n\n\nBy the end of Step 0, you should understand how to:\n\nEstablish the geographic scope of data acquisition.\nIdentify appropriate Canadian geographic data sources.\nRetrieve data from different distribution mechanisms and web services.\nPreserve the original source datasets.\nDocument data provenance, coverage and acquisition limitations.",
+    "crumbs": [
+      "Step 0: Data Acquisition"
+    ]
+  },
+  {
+    "objectID": "guide/step-0-data-acquisition.html#establishing-the-geographic-scope",
+    "href": "guide/step-0-data-acquisition.html#establishing-the-geographic-scope",
+    "title": "Step 0: Data Acquisition",
+    "section": "6.1 Establishing the Geographic Scope",
+    "text": "6.1 Establishing the Geographic Scope\n\nFrom an Initial AOI to Candidate Territories\nThe geographic area initially supplied by a requester may intersect several municipalities, communities or other territorial units without containing them entirely.\nWhere the methodology requires complete territorial units to be assessed, the acquisition extent must include those units in their entirety.\nThe initial AOI is therefore used to identify candidate territorial units before comprehensive data acquisition takes place.\nInitial AOI\n      +\nTerritorial boundary datasets\n      │\n      ▼\nCandidate territorial units\n      │\n      ▼\nComplete assessment extent\n      │\n      ▼\nAcquisition extent with analytical margins\nConsider a hypothetical municipality containing 1,000 buildings.\nIf the initial AOI intersects only a small portion of that municipality containing 40 buildings, acquiring data exclusively within the initial AOI would provide an incomplete representation of the municipality.\nA subsequent analysis might incorrectly conclude that the municipality contains fewer than 50 buildings.\nThe geographic scope of acquisition must therefore correspond to the geographic scope of the intended analysis.\n\n\n\n\n\n\nNoteParkland Example: From the Starting Polygon to 100 Governing Units\n\n\n\n\n\nThe Parkland starting polygon shows the problem. It cut through five municipalities, Grandview, Gilbert Plains, Mountain, Mossey River and the RM of Dauphin, and took in about 4,000 km² of provincial forest and Crown land that holds only 123 buildings.\nAll governing units that touch the study region were therefore listed, 100 in all: 65 in Manitoba and 35 in Saskatchewan. On the Manitoba side they are municipalities, Northern Affairs communities, First Nation reserves and provincial parks. On the Saskatchewan side they are rural municipalities, towns, villages and reserves. Each one has an authority that can be contacted and census data that describe it, and each was assessed as a whole in Step A.\n\n\n\n\n\nTerritorial Discovery Is Not Territorial Selection\nAt this stage, the identified territories are candidates for assessment.\nTheir identification does not establish that they are affected by a disaster, require mapping or are authorized for mapping activities.\nThose decisions are made later, during Step 3.",
+    "crumbs": [
+      "Step 0: Data Acquisition"
+    ]
+  },
+  {
+    "objectID": "guide/step-0-data-acquisition.html#identifying-the-required-datasets",
+    "href": "guide/step-0-data-acquisition.html#identifying-the-required-datasets",
+    "title": "Step 0: Data Acquisition",
+    "section": "6.2 Identifying the Required Datasets",
+    "text": "6.2 Identifying the Required Datasets\nThe datasets required for project design can be organized according to the geographic information they provide.\n\n\n\n\n\n\n\n\nInformation category\nPotential Canadian data sources\nPurpose\n\n\n\n\nAdministrative geography\nProvincial and territorial governments, Statistics Canada\nIdentify territorial units\n\n\nIndigenous land and governance-related information\nNRCan and appropriate community or government sources\nInform governance and engagement considerations\n\n\nSettlement geography\nStatistics Canada and regional datasets\nIdentify communities and townsites\n\n\nExisting buildings\nOpenStreetMap\nEstablish existing mapping coverage\n\n\nReference building footprints\nMicrosoft Global ML Building Footprints or another suitable reference dataset\nIdentify potential mapping gaps\n\n\nTransportation\nOpenStreetMap and other suitable sources\nIdentify accessibility and developed areas\n\n\nHydrography\nFederal, provincial and territorial datasets, OSM\nIdentify water bodies and drainage systems\n\n\nLand management\nGovernment datasets\nIdentify parks, forests and protected areas\n\n\nDisaster evidence\nGovernment, humanitarian and other appropriate sources\nEstablish operational relevance\n\n\nExisting mapping projects\nMapSwipe and HOT Tasking Manager\nIdentify potential duplication\n\n\nImagery information\nApplicable imagery providers\nAssess imagery suitability\n\n\n\nThe precise dataset inventory depends on the geographic region and humanitarian objective.\nTwo kinds of Canadian Red Cross boundaries should also be checked at the start of every project, because either can change the decision.\n\nEvacuation boundaries, the areas under evacuation orders or alerts, and the geographic eligibility areas later drawn from them to decide which households can receive assistance. An evacuation order is strong evidence of impact, and it marks the homes and roads a response will ask about first.\nAgreement boundaries, the areas covered by Canadian Red Cross agreements with First Nations, municipalities, provinces and health partners. They show where a relationship and a contact already exist. For a First Nation, an existing agreement can be the way to first ask about mapping, but it is not consent to map (see Step C).\n\n\n\n\n\n\n\nNoteParkland Example: The Datasets Used\n\n\n\n\n\nOnly OSM’s own data and the imagery volunteers trace from end up in OSM. Microsoft’s footprints enter one building at a time, through the Rapid editor, and the other datasets serve the analysis only.\n\n\n\n\n\n\n\n\n\nData\nVersion\nUse\nInto OSM?\n\n\n\n\nOSM buildings, roads and amenities (Overpass)\nOctober 28, 2026, 22:16 UTC\nGap, attributes, roads\nAlready in OSM\n\n\nOSM waterways (Overpass)\nOctober 29, 2026, 04:48 UTC\nRoad and stream crossings\nAlready in OSM\n\n\nMicrosoft Global ML Building Footprints\nRelease of February 3, 2026, 34 tiles and 59,018 footprints, CDLA Permissive 2.0 licence\nReference for the gap\nOnly through Rapid, building by building\n\n\nStatistics Canada 2021 boundary files (subdivisions, dissemination areas, designated places, population centres)\n2021\nReserves, towns, completeness map\nNo\n\n\nStatistics Canada 2021 Census Profile\n2021\nPopulation, dwellings, low income, age, Indigenous identity, repairs\nNo\n\n\nManitoba municipalities and Northern Affairs communities, watershed districts and subdistricts, provincial forests, parks\nProvincial layers, October 2026\nUnits, flood system, empty land\nNo\n\n\nCIRNAC Aboriginal Lands\nOctober 2026\nReserve land\nNo\n\n\nManitoba Flood Recovery Program list, July 3 flood alerts, news reports\nJune to July 2026\nFlood record (rule R1)\nNo\n\n\nNRCan Emergency Geomatics Service flood products\n2011, 2013, 2014, 2017 and 2026\n2026 flood water and earlier floods\nNo\n\n\nNRCan Historical Flood Events\n1986 to 2022 in the region\nEarlier floods\nNo\n\n\nEsri World Imagery Wayback metadata\nRelease of September 24, 2026\nImagery dates by area\nThe imagery is traced\n\n\nohsome API\nOSM history to July 1, 2026\nEdit activity\nNo\n\n\nAAFC Land Use 2020 and Annual Crop Inventory 2025\n30 m classes\nLand use\nNo\n\n\nCWFIS burned areas (NBAC) and M3 fire perimeters\n1972 to 2024, and 2026\nWildfire record\nNo\n\n\nECCC hydrometric stations (Water Survey of Canada)\nOctober 29, 2026\nRiver gauges\nNo\n\n\nNational Road Network (NRN), Manitoba 6.0\nOpen Government Licence – Canada\nRoad gap, names, paved status\nOnly as a reference, road by road\n\n\nKontur Population: Canada\nHDX release\nCross-check of the building gap\nNo\n\n\nMapSwipe and HOT Tasking Manager public exports\nOctober 29, 2026\nExisting projects and their outlines\nNo\n\n\nEvacuations and states of local emergency, 2021 to 2026\nCompiled October 30, 2026 from government sources and news reports\nEvacuation record, flood record\nNo\n\n\n\nThe census and boundary files are the 2021 release, the latest at the time. Statistics Canada’s cartographic boundary files follow the shoreline rather than the full legal limit. Links to every source are listed in Data Sources.",
+    "crumbs": [
+      "Step 0: Data Acquisition"
+    ]
+  },
+  {
+    "objectID": "guide/step-0-data-acquisition.html#acquiring-geographic-data",
+    "href": "guide/step-0-data-acquisition.html#acquiring-geographic-data",
+    "title": "Step 0: Data Acquisition",
+    "section": "6.3 Acquiring Geographic Data",
+    "text": "6.3 Acquiring Geographic Data\nDifferent providers distribute geographic data through different technical mechanisms.\nSome provide downloadable files. Others provide web services that allow users to request features within a particular geographic extent. Certain large datasets are distributed as geographically partitioned files.\nThe acquisition system accommodates these different distribution mechanisms while maintaining a consistent approach to data integrity and documentation.\nThe implementation may use ArcGIS REST services, the Overpass API, downloadable geographic datasets and spatially indexed footprint catalogues.\nDetailed imagery acquisition may occur later during Step H, when the operational mapping areas are known.\nIn Parkland, OSM buildings were downloaded first through the Overpass API and then from Geofabrik’s extracts of October 28, 2026, 31,622 buildings in and around the project area. Microsoft’s footprints came from the partitioned global release, the Manitoba layers from the province’s ArcGIS REST services, and existing projects from the public exports of MapSwipe and the HOT Tasking Manager.",
+    "crumbs": [
+      "Step 0: Data Acquisition"
+    ]
+  },
+  {
+    "objectID": "guide/step-0-data-acquisition.html#preserving-data-provenance",
+    "href": "guide/step-0-data-acquisition.html#preserving-data-provenance",
+    "title": "Step 0: Data Acquisition",
+    "section": "6.4 Preserving Data Provenance",
+    "text": "6.4 Preserving Data Provenance\nSource datasets should be preserved independently of subsequent transformations.\nData provenance describes where information originated, when it was acquired and how it was obtained.\nFor each acquisition, the system should document the source, geographic request extent, retrieval date, dataset version where available, request parameters, file integrity and known limitations.\nAn unavailable dataset must not be interpreted as an empty dataset.\nSimilarly, a geographically incomplete dataset must not be treated as complete simply because the download was successful.",
+    "crumbs": [
+      "Step 0: Data Acquisition"
+    ]
+  },
+  {
+    "objectID": "guide/step-0-data-acquisition.html#step-0-expected-result",
+    "href": "guide/step-0-data-acquisition.html#step-0-expected-result",
+    "title": "Step 0: Data Acquisition",
+    "section": "Step 0: Expected Result",
+    "text": "Step 0: Expected Result\nAt the end of Step 0, the source datasets necessary for the analysis have been acquired and preserved, and their geographic coverage and limitations have been documented.\nThe resulting data are not yet necessarily ready for spatial analysis.\nThey may use different coordinate reference systems, file formats, attribute structures and geographic representations.\nThese differences are addressed in Step 1.",
+    "crumbs": [
+      "Step 0: Data Acquisition"
+    ]
+  },
+  {
+    "objectID": "guide/04-before-you-begin.html",
+    "href": "guide/04-before-you-begin.html",
+    "title": "4. Before You Begin",
+    "section": "",
+    "text": "Every mapping intervention should begin with a clearly defined purpose.\nThe purpose determines which geographic features are relevant, what data should be acquired and which methodological rules should be applied.\nExamples include identifying potentially unmapped buildings in flood-affected communities, improving geographic coverage in remote communities as part of preparedness activities, or assessing existing building completeness in regions exposed to natural hazards.\nThe same technical infrastructure may support all these objectives, but the associated project-design criteria may differ.\n\n\nRequests to map come from many directions, and not everywhere can be mapped at once. The Canadian Red Cross currently uses three approaches to decide which places come first.\n\n\n\n\n\n\n\n\nApproach\nPeriod\nHow a place is chosen\n\n\n\n\nPlanning ahead with a multi-hazard approach\nBlue sky\nA list of candidate towns across Canada, grouped by size and ranked by the hazards they face, their population and the quality of the available imagery. Val-d’Or and Malartic, Quebec, were the first places chosen this way.\n\n\nResponding to an event\nResponse\nA place moves up the list when three things are true: something has happened recently, such as a flood or a wildfire; the Canadian Red Cross is responding or involved; and OSM data are scarce where people live. This is the approach this guide describes.\n\n\nLeading a special initiative or program\nBoth\nA program chooses the places, such as Mini Maps for rural communities usually under 5,000 people, watershed-based flood mapping, or coastal infrastructure mapping. The steps in this guide still decide the boundary and the tools.\n\n\n\nIn the response approach, the three conditions become the first boundary rules of Step A: a flood or wildfire record, a data gap, and settlement.\n\n\n\nThe Canadian Red Cross produces geographic data through three complementary approaches: remote mapping by volunteers through MapSwipe and the HOT Tasking Manager, participatory and field mapping where local knowledge or on-the-ground verification is needed and feasible, and direct mapping by trained staff where specialized expertise, greater precision or sensitive data handling is required. The early stages of project design described in this guide apply to all three, while the examples focus on remote mapping.",
+    "crumbs": [
+      "4. Before You Begin"
+    ]
+  },
+  {
+    "objectID": "guide/04-before-you-begin.html#define-the-humanitarian-objective",
+    "href": "guide/04-before-you-begin.html#define-the-humanitarian-objective",
+    "title": "4. Before You Begin",
+    "section": "",
+    "text": "Every mapping intervention should begin with a clearly defined purpose.\nThe purpose determines which geographic features are relevant, what data should be acquired and which methodological rules should be applied.\nExamples include identifying potentially unmapped buildings in flood-affected communities, improving geographic coverage in remote communities as part of preparedness activities, or assessing existing building completeness in regions exposed to natural hazards.\nThe same technical infrastructure may support all these objectives, but the associated project-design criteria may differ.\n\n\nRequests to map come from many directions, and not everywhere can be mapped at once. The Canadian Red Cross currently uses three approaches to decide which places come first.\n\n\n\n\n\n\n\n\nApproach\nPeriod\nHow a place is chosen\n\n\n\n\nPlanning ahead with a multi-hazard approach\nBlue sky\nA list of candidate towns across Canada, grouped by size and ranked by the hazards they face, their population and the quality of the available imagery. Val-d’Or and Malartic, Quebec, were the first places chosen this way.\n\n\nResponding to an event\nResponse\nA place moves up the list when three things are true: something has happened recently, such as a flood or a wildfire; the Canadian Red Cross is responding or involved; and OSM data are scarce where people live. This is the approach this guide describes.\n\n\nLeading a special initiative or program\nBoth\nA program chooses the places, such as Mini Maps for rural communities usually under 5,000 people, watershed-based flood mapping, or coastal infrastructure mapping. The steps in this guide still decide the boundary and the tools.\n\n\n\nIn the response approach, the three conditions become the first boundary rules of Step A: a flood or wildfire record, a data gap, and settlement.\n\n\n\nThe Canadian Red Cross produces geographic data through three complementary approaches: remote mapping by volunteers through MapSwipe and the HOT Tasking Manager, participatory and field mapping where local knowledge or on-the-ground verification is needed and feasible, and direct mapping by trained staff where specialized expertise, greater precision or sensitive data handling is required. The early stages of project design described in this guide apply to all three, while the examples focus on remote mapping.",
+    "crumbs": [
+      "4. Before You Begin"
+    ]
+  },
+  {
+    "objectID": "guide/04-before-you-begin.html#obtain-an-initial-geographic-area",
+    "href": "guide/04-before-you-begin.html#obtain-an-initial-geographic-area",
+    "title": "4. Before You Begin",
+    "section": "4.2 Obtain an Initial Geographic Area",
+    "text": "4.2 Obtain an Initial Geographic Area\nAn initial Area of Interest (AOI) provides a geographic starting point for the analysis.\nThe AOI may originate from:\n\nAn operational request;\nA community request;\nAn existing MapSwipe project;\nA disaster impact assessment;\nA manually delineated polygon;\nAn existing geographic dataset.\n\nThe AOI may be provided as a Shapefile, GeoJSON or GeoPackage.\nImportantly, the initial AOI is not necessarily the final project boundary.\nIts primary function is to communicate the intended geographic scope of the request and establish a starting point for further assessment.",
+    "crumbs": [
+      "4. Before You Begin"
+    ]
+  },
+  {
+    "objectID": "guide/04-before-you-begin.html#establish-the-project-context",
+    "href": "guide/04-before-you-begin.html#establish-the-project-context",
+    "title": "4. Before You Begin",
+    "section": "4.3 Establish the Project Context",
+    "text": "4.3 Establish the Project Context\nBefore beginning the technical workflow, document the information available about the intervention.\n\n\n\n\n\n\n\nInformation\nExample\n\n\n\n\nProject name\nParkland Flood Mapping\n\n\nGeographic region\nManitoba\n\n\nHumanitarian objective\nImprove building coverage in affected communities\n\n\nEvent type\nFlood\n\n\nEvent period\nDefined according to available event evidence\n\n\nTarget geographic features\nBuildings\n\n\nInitial AOI\nGeographic polygon\n\n\nRelevant stakeholders\nOperational teams and community representatives\n\n\nApplicable methodology\nFlood-related building mapping\n\n\nKnown restrictions\nCommunity engagement, authorization or data limitations\n\n\n\nThis information provides the context necessary to interpret the analytical results.\n\n\n\n\n\n\nNoteParkland Example: The 2026 Flood Timeline\n\n\n\n\n\nIn June and July 2026, two rounds of heavy rain flooded west-central Manitoba and the neighbouring part of Saskatchewan. The example used throughout this guide covers three areas: Parkland, the wider region around Dauphin, Swan River and Roblin; the Swan Valley, around the Town of Swan River, Minitonas, Bowsman and Benito; and the western shore of Lake Winnipegosis, from Duck Bay and Camperville down to Winnipegosis.\n\n\n\nWhen\nWhat\nRelevance for mapping\n\n\n\n\nJune 8, 2026\nUp to 148 mm of overnight rain at Minitonas; emergency declarations in Swan Valley West and Minitonas. (Global News)\nHelps explain the initial focus on the area\n\n\nJune 9\nThe Town of Swan River declared a state of local emergency as overland flooding spread through town. (620 CKRM)\nShows that the town itself was hit, not only the rural valley\n\n\nJune 6 to July 1\nDamage period covered by Manitoba’s Flood Recovery Program; 29 communities on its list, 19 in the broader region considered. (Manitoba government)\nProvides an administrative record of affected communities\n\n\nJune 12 to July 7\nNRCan produced satellite-radar flood products covering several affected river and lake areas. (NRCan Emergency Geomatics Service)\nShows mapped surface water, with important limitations\n\n\nJune 28 to July 1\nA second storm hit over Canada Day. Between June 6 and July 1, parts of western Manitoba and the Parkland received more than 200 mm of rain. (Manitoba government)\nExplains why the Swan Valley flooded twice in less than a month\n\n\nJune 30 to July 4\nIn Saskatchewan, Kamsack, Togo, Norquay, Cote First Nation, Keeseekoose First Nation and four rural municipalities declared states of local emergency. Highway 49 washed out between Norquay and Pelly. (Prince Albert Daily Herald)\nThe Swan and Assiniboine rivers rise in Saskatchewan, so the assessment looks at both provinces\n\n\nJuly 1\nEmergency in Dauphin, where the hospital flooded and all 54 patients were moved overnight. Swan River ordered about 150 residents to leave. Up to 50 roads were damaged and Highway 10 washed out at Pine River. (The Globe and Mail)\nShows consequences for people and essential access\n\n\nEarly July\nMinegoziibe Anishinabe (Pine Creek First Nation) declared a state of emergency after washouts cut it off from essential services. (CBC News)\nBrings in the western shore of Lake Winnipegosis\n\n\nJuly 3\nProvincial warnings identified rivers and lakes in both the Parkland and Assiniboine systems. (Manitoba flood alerts)\nHelps divide the work into hydrologically meaningful projects\n\n\nJuly 10\nManitoba announced Disaster Financial Assistance and the Flood Recovery Program. The Canadian Red Cross opened its 2026 Manitoba Floods Appeal. (Canadian Red Cross)\nCreates a need to locate households and determine geographic eligibility for assistance\n\n\nJuly 13 to 14\nThe Canadian Red Cross published its first MapSwipe projects for the floods, over the Swan Valley and around Dauphin. (MapSwipe 3234 and 3253)\nExisting projects the design must account for\n\n\nJuly 29\nReports described more than 300 damaged crossings or road sites and approximately 1,000 affected Dauphin homes. (CP24)\nHighlights the importance of complete road networks, including rural access roads and crossings\n\n\nAugust 7\nA second Swan Valley MapSwipe project opened over the same area. By October 29 it was 54% done, with 359 volunteers. (MapSwipe 3334)\nExisting projects the design must account for\n\n\n\nThe starting polygon drawn from this information covered approximately 15,800 km² over the Swan River valley, Dauphin and the western shore of Lake Winnipegosis.",
+    "crumbs": [
+      "4. Before You Begin"
+    ]
+  },
+  {
+    "objectID": "guide/04-before-you-begin.html#prepare-the-technical-environment",
+    "href": "guide/04-before-you-begin.html#prepare-the-technical-environment",
+    "title": "4. Before You Begin",
+    "section": "4.4 Prepare the Technical Environment",
+    "text": "4.4 Prepare the Technical Environment\nThe reference implementation uses Python and open-source geospatial libraries to automate data acquisition, preparation, spatial analysis and project generation.\nA GeoPackage is used to store intermediate geographic datasets and analytical results.\nThe workflow can also be inspected and supported using desktop GIS software.\nReaders should be familiar with basic geographic concepts, including vector data, coordinate reference systems, spatial relationships and attribute tables.\nThe installation guide and technical documentation should be consulted for the software requirements and commands associated with the implemented release.",
+    "crumbs": [
+      "4. Before You Begin"
+    ]
+  },
+  {
+    "objectID": "guide/05-methodological-overview.html",
+    "href": "guide/05-methodological-overview.html",
+    "title": "5. Methodological Overview",
+    "section": "",
+    "text": "The project creation methodology is divided into four principal steps.\n\n\n\n\n\n\n\n\nStep\nDescription\nFundamental question\n\n\n\n\n0 — Data Acquisition\nIdentify, retrieve and preserve source data\nWhat evidence is available?\n\n\n1 — Data Preparation\nStandardize and integrate geographic datasets\nHow can the evidence be made usable?\n\n\n2 — Mapping Gap Analysis\nIdentify and quantify potential gaps in OSM\nWhat does the evidence tell us?\n\n\n3 — Mapping Project Design\nApply operational and geographic decision rules\nWhat mapping intervention is appropriate?\n\n\n\nEach step produces information required by subsequent steps.\nInitial request and geographic area\n                  │\n                  ▼\n        STEP 0 — ACQUISITION\n                  │\n              Raw data\n                  │\n                  ▼\n        STEP 1 — PREPARATION\n                  │\n        Analysis-ready datasets\n                  │\n                  ▼\n        STEP 2 — ANALYSIS\n                  │\n        Mapping gap information\n                  │\n                  ▼\n        STEP 3 — DESIGN\n                  │\n        Proposed mapping projects\nThe methodology deliberately distinguishes between acquiring data, deriving information and making operational decisions.\nFor example, determining that 80% of reference building footprints correspond to OSM buildings is an analytical result.\nDetermining that an area with this level of estimated completeness should receive a Check Completeness project is an operational decision.\nGenerating the geographic files for that project is a technical implementation of the decision.\nThese operations should remain distinguishable throughout the workflow.",
+    "crumbs": [
+      "5. Methodological Overview"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Designing Humanitarian Mapping Projects in Canada",
+    "section": "",
+    "text": "Canadian Red Cross — Missing Maps",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#introduction",
+    "href": "index.html#introduction",
+    "title": "Designing Humanitarian Mapping Projects in Canada",
+    "section": "Introduction",
+    "text": "Introduction\nGeographic information plays an important role in humanitarian preparedness, disaster response and recovery. Knowing where people live, how communities are connected and where buildings and infrastructure are located can support emergency planning, damage assessments, resource allocation and community resilience.\nHowever, the availability, quality and completeness of geographic information vary considerably across Canada. While some communities are comprehensively represented in OpenStreetMap (OSM), others contain substantial gaps in building footprints, transportation networks and other geographic features.\nHumanitarian mapping initiatives help address these gaps through collaborative mapping activities. Platforms such as MapSwipe and the Humanitarian OpenStreetMap Team (HOT) Tasking Manager make it possible to distribute geographic tasks among volunteers, allowing many individuals to contribute to a common mapping objective.\nThe effectiveness of these initiatives depends not only on the number of volunteers participating, but also on the quality of the projects they are given.\nA poorly designed project may require volunteers to examine thousands of images containing no buildings, duplicate existing mapping efforts, work with unsuitable imagery or map areas that do not correspond to the intended humanitarian objectives.\nProject design is therefore an essential part of humanitarian mapping.\nThis guide presents a structured methodology for transforming an initial geographic area into a set of relevant, efficient and technically appropriate humanitarian mapping projects.\nThe methodology integrates geographic information systems (GIS), open geographic data, spatial analysis, humanitarian considerations and operational decision-making within a reproducible processing workflow.",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "tutorials/01-tile-grid.html",
+    "href": "tutorials/01-tile-grid.html",
+    "title": "Example 1: From Coordinates to Map Tiles",
+    "section": "",
+    "text": "Run this page:Open in ColabLaunch BinderDownload notebook\nWeb maps, and mapping apps such as MapSwipe, show imagery as small square tiles cut from one worldwide grid. Before a mapping project can start, someone has to work out which tiles cover the area of interest. In this example you do that yourself, in about twenty lines of Python. It puts numbers on the volunteer-workload argument in 1.2 The Cost of Inefficient Project Design.\nYou will learn to",
+    "crumbs": [
+      "Worked Examples",
+      "Example 1: From Coordinates to Map Tiles"
+    ]
+  },
+  {
+    "objectID": "tutorials/01-tile-grid.html#step-1-choose-an-area-and-a-zoom-level",
+    "href": "tutorials/01-tile-grid.html#step-1-choose-an-area-and-a-zoom-level",
+    "title": "Example 1: From Coordinates to Map Tiles",
+    "section": "Step 1: Choose an Area and a Zoom Level",
+    "text": "Step 1: Choose an Area and a Zoom Level\nAn area of interest is often given as a bounding box: its west, south, east and north edges in degrees. The example covers a small part of Old Montreal. Keep your own box small: the number of tiles grows fast.\n\n# Area of interest: west, south, east, north edges in degrees (longitude / latitude)\nWEST, SOUTH, EAST, NORTH = -73.5620, 45.5000, -73.5480, 45.5100   # part of Old Montreal\n\nZOOM = 18   # zoom level of the tiles",
+    "crumbs": [
+      "Worked Examples",
+      "Example 1: From Coordinates to Map Tiles"
+    ]
+  },
+  {
+    "objectID": "tutorials/01-tile-grid.html#step-2-turn-a-coordinate-into-a-tile-number",
+    "href": "tutorials/01-tile-grid.html#step-2-turn-a-coordinate-into-a-tile-number",
+    "title": "Example 1: From Coordinates to Map Tiles",
+    "section": "Step 2: Turn a Coordinate into a Tile Number",
+    "text": "Step 2: Turn a Coordinate into a Tile Number\nThe grid used by OpenStreetMap and most web maps (the XYZ or slippy map grid) splits the world into \\(2^{z} \\times 2^{z}\\) tiles at zoom level \\(z\\), on the Web Mercator projection. Columns (x) count eastward from 180° W; rows (y) count southward from about 85° N.\nThe function below applies the standard formula for both.\n\nimport math\n\n\ndef lonlat_to_tile(lon, lat, zoom):\n    \"\"\"Return the (x, y) tile containing a point, in the XYZ / Web Mercator grid.\"\"\"\n    n = 2 ** zoom                                   # tiles per side at this zoom\n    x = int((lon + 180.0) / 360.0 * n)\n    y = int((1.0 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2.0 * n)\n    return x, y\n\n\nlonlat_to_tile(-73.5562, 45.5045, ZOOM)   # Notre-Dame Basilica\n\n(77510, 93777)\n\n\nA quick check that the formula behaves: at zoom 0 the whole world is a single tile, (0, 0).\n\nlonlat_to_tile(-73.5562, 45.5045, 0)\n\n(0, 0)",
+    "crumbs": [
+      "Worked Examples",
+      "Example 1: From Coordinates to Map Tiles"
+    ]
+  },
+  {
+    "objectID": "tutorials/01-tile-grid.html#step-3-list-every-tile-in-the-area",
+    "href": "tutorials/01-tile-grid.html#step-3-list-every-tile-in-the-area",
+    "title": "Example 1: From Coordinates to Map Tiles",
+    "section": "Step 3: List Every Tile in the Area",
+    "text": "Step 3: List Every Tile in the Area\nThe tiles at the top-left and bottom-right corners give the range of columns and rows. Every combination in between is a tile the project needs. Rows count southward, so the north edge gives the smallest row number.\n\nimport pandas as pd\n\n\ndef tiles_in_bbox(west, south, east, north, zoom):\n    \"\"\"Every tile covering a bounding box, as a table of zoom, x and y.\"\"\"\n    x_min, y_min = lonlat_to_tile(west, north, zoom)   # top-left corner\n    x_max, y_max = lonlat_to_tile(east, south, zoom)   # bottom-right corner\n    return pd.DataFrame(\n        [{\"zoom\": zoom, \"x\": x, \"y\": y}\n         for x in range(x_min, x_max + 1)\n         for y in range(y_min, y_max + 1)]\n    )\n\n\ntiles = tiles_in_bbox(WEST, SOUTH, EAST, NORTH, ZOOM)\nprint(f\"{len(tiles)} tiles at zoom {ZOOM}\")\ntiles.head()\n\n121 tiles at zoom 18\n\n\n\n\n\n\n\n\n\nzoom\nx\ny\n\n\n\n\n0\n18\n77505\n93772\n\n\n1\n18\n77505\n93773\n\n\n2\n18\n77505\n93774\n\n\n3\n18\n77505\n93775\n\n\n4\n18\n77505\n93776\n\n\n\n\n\n\n\nEach row is one image a volunteer would look at. The address zoom/x/y is all a tile server needs to send that image back: web maps request URLs of the form .../{z}/{x}/{y}.png.",
+    "crumbs": [
+      "Worked Examples",
+      "Example 1: From Coordinates to Map Tiles"
+    ]
+  },
+  {
+    "objectID": "tutorials/01-tile-grid.html#step-4-see-how-zoom-changes-the-workload",
+    "href": "tutorials/01-tile-grid.html#step-4-see-how-zoom-changes-the-workload",
+    "title": "Example 1: From Coordinates to Map Tiles",
+    "section": "Step 4: See How Zoom Changes the Workload",
+    "text": "Step 4: See How Zoom Changes the Workload\nEach zoom level doubles the number of tiles along each side, so the same area needs about four times as many tiles. Going one level deeper than needed quadruples the work for volunteers.\n\ncounts = pd.DataFrame(\n    [{\"zoom\": z, \"tiles\": len(tiles_in_bbox(WEST, SOUTH, EAST, NORTH, z))} for z in range(12, 20)]\n)\ncounts\n\n\n\n\n\n\n\n\nzoom\ntiles\n\n\n\n\n0\n12\n1\n\n\n1\n13\n1\n\n\n2\n14\n2\n\n\n3\n15\n4\n\n\n4\n16\n9\n\n\n5\n17\n36\n\n\n6\n18\n121\n\n\n7\n19\n462\n\n\n\n\n\n\n\n\n\nCode for the chart\nimport matplotlib.pyplot as plt\nfrom matplotlib.ticker import FuncFormatter\n\nfig, ax = plt.subplots(figsize=(7, 3.6))\nax.plot(counts[\"zoom\"], counts[\"tiles\"], color=\"#257de0\", linewidth=2,\n        marker=\"o\", markersize=8, markeredgecolor=\"white\", markeredgewidth=2)\nax.set_yscale(\"log\")\nax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f\"{v:,.0f}\"))\nax.set_title(\"Tiles Needed to Cover the Area, by Zoom Level\", loc=\"left\", fontsize=12)\nax.set_xlabel(\"Zoom level\", color=\"#555\")\nax.set_ylabel(\"Tiles (log scale)\", color=\"#555\")\nax.tick_params(colors=\"#555\")\nax.grid(axis=\"y\", which=\"major\", color=\"#e5e7eb\", linewidth=1)\nax.set_axisbelow(True)\nfor side in (\"top\", \"right\"):\n    ax.spines[side].set_visible(False)\nfor side in (\"left\", \"bottom\"):\n    ax.spines[side].set_color(\"#c9ced6\")\n\n# Label the zoom level chosen in Step 1\nif ZOOM in counts[\"zoom\"].values:\n    chosen = counts.loc[counts[\"zoom\"] == ZOOM, \"tiles\"].item()\n    ax.annotate(f\"{chosen:,} tiles at zoom {ZOOM}\", (ZOOM, chosen),\n                xytext=(-12, 10), textcoords=\"offset points\", ha=\"right\", color=\"#1d2330\")\n\nplt.tight_layout()\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNoteTry It\n\n\n\nMove the bounding box in Step 1 to a neighbourhood you know. How many tiles does it need at zoom 18? At zoom 19?\n\n\nNext: Example 2: Map the Tile Grid turns these tile numbers into shapes you can see on a map.",
+    "crumbs": [
+      "Worked Examples",
+      "Example 1: From Coordinates to Map Tiles"
+    ]
+  },
+  {
+    "objectID": "sources.html",
+    "href": "sources.html",
+    "title": "Data Sources",
+    "section": "",
+    "text": "Statistics Canada 2021 cartographic boundary files, the population ecumene and the agricultural ecumene\nStatistics Canada 2021 Census Profile (SDMX API)\nManitoba municipalities and Northern Affairs communities, watershed districts, watershed subdistricts, provincial forests and parks\nCIRNAC Aboriginal Lands, via NRCan CLSS administrative boundaries\nRiding Mountain National Park, OSM relation 14488240\nAAFC Annual Crop Inventory 2025 and AAFC Land Use 2020, with its classification table\nTerrain Tiles on AWS Open Data and the Atlas of Canada drainage areas, via CanWIN\nKontur Population: Canada (HDX)",
+    "crumbs": [
+      "Data Sources"
+    ]
+  },
+  {
+    "objectID": "sources.html#boundaries-census-and-land",
+    "href": "sources.html#boundaries-census-and-land",
+    "title": "Data Sources",
+    "section": "",
+    "text": "Statistics Canada 2021 cartographic boundary files, the population ecumene and the agricultural ecumene\nStatistics Canada 2021 Census Profile (SDMX API)\nManitoba municipalities and Northern Affairs communities, watershed districts, watershed subdistricts, provincial forests and parks\nCIRNAC Aboriginal Lands, via NRCan CLSS administrative boundaries\nRiding Mountain National Park, OSM relation 14488240\nAAFC Annual Crop Inventory 2025 and AAFC Land Use 2020, with its classification table\nTerrain Tiles on AWS Open Data and the Atlas of Canada drainage areas, via CanWIN\nKontur Population: Canada (HDX)",
+    "crumbs": [
+      "Data Sources"
+    ]
+  },
+  {
+    "objectID": "sources.html#buildings-roads-and-openstreetmap",
+    "href": "sources.html#buildings-roads-and-openstreetmap",
+    "title": "Data Sources",
+    "section": "Buildings, Roads and OpenStreetMap",
+    "text": "Buildings, Roads and OpenStreetMap\n\nMicrosoft Global ML Building Footprints\nStatistics Canada Open Database of Buildings, metadata and sources and Google Open Buildings coverage\nGeofabrik extracts of Manitoba and Saskatchewan, and the ohsome API for OSM history\nNational Road Network (NRN), GeoBase Series\nOSM wiki: Manitoba Lands Initiative Buildings Import and CanVec",
+    "crumbs": [
+      "Data Sources"
+    ]
+  },
+  {
+    "objectID": "sources.html#hazards",
+    "href": "sources.html#hazards",
+    "title": "Data Sources",
+    "section": "Hazards",
+    "text": "Hazards\n\nManitoba Flood Recovery Program, the Manitoba flood alerts report of July 3, 2026 and Manitoba EMO Disaster Financial Assistance programs\nNRCan Emergency Geomatics Service flood products and the EGS flood product archive\nNRCan Historical Flood Events and the Canadian Geographical Names Database\nCWFIS burned areas and fire perimeters\nECCC hydrometric stations",
+    "crumbs": [
+      "Data Sources"
+    ]
+  },
+  {
+    "objectID": "sources.html#imagery",
+    "href": "sources.html#imagery",
+    "title": "Data Sources",
+    "section": "Imagery",
+    "text": "Imagery\n\nEsri World Imagery Wayback\nMapillary coverage viewer",
+    "crumbs": [
+      "Data Sources"
+    ]
+  },
+  {
+    "objectID": "sources.html#mapping-platforms-and-tools",
+    "href": "sources.html#mapping-platforms-and-tools",
+    "title": "Data Sources",
+    "section": "Mapping Platforms and Tools",
+    "text": "Mapping Platforms and Tools\n\nMapSwipe project export with boundaries and the MapSwipe data exports\nMapSwipe documentation: Find Features, Validate Footprints, Check Completeness, Compare Dates and View Streets\nHOT Tasking Manager API, Canadian Red Cross organisation, the Tasking Manager and Tasking Manager project administration\nRapid, MapRoulette challenges, OSMCha and the HOT Export Tool\nField-TM, the Sketch Map Tool and IFRC Kobo",
+    "crumbs": [
+      "Data Sources"
+    ]
+  },
+  {
+    "objectID": "sources.html#guidelines-and-licences",
+    "href": "sources.html#guidelines-and-licences",
+    "title": "Data Sources",
+    "section": "Guidelines and Licences",
+    "text": "Guidelines and Licences\n\nOSMF Organised Editing Guidelines, the OSM Import Guidelines and the talk-ca mailing list\nOSMF licence compatibility and OGL Canada and local variants",
+    "crumbs": [
+      "Data Sources"
+    ]
+  },
+  {
+    "objectID": "running.html",
+    "href": "running.html",
+    "title": "How to Run the Code",
+    "section": "",
+    "text": "Every worked example has buttons under its title. Pick whichever suits you:",
+    "crumbs": [
+      "Worked Examples",
+      "How to Run the Code"
+    ]
+  },
+  {
+    "objectID": "running.html#colab",
+    "href": "running.html#colab",
+    "title": "How to Run the Code",
+    "section": "Colab",
+    "text": "Colab\n\nClick Open in Colab on a worked example.\nChoose Runtime → Run all, or run cells one at a time with Shift + Enter.\nTo keep your edits, use File → Save a copy in Drive. Otherwise they are lost when you close the tab.\n\nIf Colab warns that the notebook “was not authored by Google”, choose Run anyway. That warning appears for every notebook opened from GitHub.",
+    "crumbs": [
+      "Worked Examples",
+      "How to Run the Code"
+    ]
+  },
+  {
+    "objectID": "running.html#binder",
+    "href": "running.html#binder",
+    "title": "How to Run the Code",
+    "section": "Binder",
+    "text": "Binder\nBinder is a free public service. It builds a temporary JupyterLab with every package from this repository’s requirements.txt.\n\nThe first launch after the examples change can take a few minutes while Binder builds. Later launches are faster.\nSessions shut down after a short period of inactivity, and nothing is saved. Use File → Download to keep your notebook.",
+    "crumbs": [
+      "Worked Examples",
+      "How to Run the Code"
+    ]
+  },
+  {
+    "objectID": "running.html#your-own-computer",
+    "href": "running.html#your-own-computer",
+    "title": "How to Run the Code",
+    "section": "Your Own Computer",
+    "text": "Your Own Computer\nYou need Python 3.10 or newer and Git.\ngit clone https://github.com/sophiachen-geo/crc-mapswipe.git\ncd crc-mapswipe\npython -m venv .venv\nsource .venv/bin/activate        # Windows: .venv\\Scripts\\activate\npip install -r requirements.txt\njupyter lab\nThen open any notebook in the tutorials/ folder. You can also click Download notebook on a worked example and open the file in Jupyter, VS Code or another notebook editor.",
+    "crumbs": [
+      "Worked Examples",
+      "How to Run the Code"
+    ]
+  },
+  {
+    "objectID": "tutorials/02-map-tiles.html",
+    "href": "tutorials/02-map-tiles.html",
+    "title": "Example 2: Map the Tile Grid",
+    "section": "",
+    "text": "Run this page:Open in ColabLaunch BinderDownload notebook\nExample 1 produced a table of tile numbers. Numbers are hard to check by eye, so here you turn each tile into a polygon and draw the whole grid over satellite imagery.\nYou will learn to",
+    "crumbs": [
+      "Worked Examples",
+      "Example 2: Map the Tile Grid"
+    ]
+  },
+  {
+    "objectID": "tutorials/02-map-tiles.html#step-0-install-the-mapping-packages",
+    "href": "tutorials/02-map-tiles.html#step-0-install-the-mapping-packages",
+    "title": "Example 2: Map the Tile Grid",
+    "section": "Step 0: Install the Mapping Packages",
+    "text": "Step 0: Install the Mapping Packages\nBinder installs everything in advance. Colab and your own computer may be missing a package or two; this line installs only what’s missing, so it is safe to run every time.\n\n%pip install -q geopandas folium mapclassify",
+    "crumbs": [
+      "Worked Examples",
+      "Example 2: Map the Tile Grid"
+    ]
+  },
+  {
+    "objectID": "tutorials/02-map-tiles.html#step-1-rebuild-the-tile-list",
+    "href": "tutorials/02-map-tiles.html#step-1-rebuild-the-tile-list",
+    "title": "Example 2: Map the Tile Grid",
+    "section": "Step 1: Rebuild the Tile List",
+    "text": "Step 1: Rebuild the Tile List\nEach example runs on its own, so this step repeats the area and the two functions from example 1. Expand the code to see them, or change the area here.\n\n\nArea and functions from example 1\n# Area of interest: west, south, east, north edges in degrees (longitude / latitude)\nWEST, SOUTH, EAST, NORTH = -73.5620, 45.5000, -73.5480, 45.5100   # part of Old Montreal\n\nZOOM = 18   # zoom level of the tiles\n\nimport math\nimport pandas as pd\n\n\ndef lonlat_to_tile(lon, lat, zoom):\n    \"\"\"Return the (x, y) tile containing a point, in the XYZ / Web Mercator grid.\"\"\"\n    n = 2 ** zoom                                   # tiles per side at this zoom\n    x = int((lon + 180.0) / 360.0 * n)\n    y = int((1.0 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2.0 * n)\n    return x, y\n\n\ndef tiles_in_bbox(west, south, east, north, zoom):\n    \"\"\"Every tile covering a bounding box, as a table of zoom, x and y.\"\"\"\n    x_min, y_min = lonlat_to_tile(west, north, zoom)   # top-left corner\n    x_max, y_max = lonlat_to_tile(east, south, zoom)   # bottom-right corner\n    return pd.DataFrame(\n        [{\"zoom\": zoom, \"x\": x, \"y\": y}\n         for x in range(x_min, x_max + 1)\n         for y in range(y_min, y_max + 1)]\n    )\n\n\ntiles = tiles_in_bbox(WEST, SOUTH, EAST, NORTH, ZOOM)\nprint(f\"{len(tiles)} tiles at zoom {ZOOM}\")\n\n\n121 tiles at zoom 18",
+    "crumbs": [
+      "Worked Examples",
+      "Example 2: Map the Tile Grid"
+    ]
+  },
+  {
+    "objectID": "tutorials/02-map-tiles.html#step-2-turn-each-tile-into-a-polygon",
+    "href": "tutorials/02-map-tiles.html#step-2-turn-each-tile-into-a-polygon",
+    "title": "Example 2: Map the Tile Grid",
+    "section": "Step 2: Turn Each Tile into a Polygon",
+    "text": "Step 2: Turn Each Tile into a Polygon\nRunning the formula from example 1 backwards gives the longitude/latitude of a tile’s north-west (top-left) corner. The south-east corner is the north-west corner of the next tile diagonally, (x + 1, y + 1).\n\nimport geopandas as gpd\nfrom shapely.geometry import box\n\n\ndef tile_corner(x, y, zoom):\n    \"\"\"Longitude/latitude of a tile's north-west (top-left) corner.\"\"\"\n    n = 2 ** zoom\n    lon = x / n * 360.0 - 180.0\n    lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / n))))\n    return lon, lat\n\n\ndef tile_polygon(x, y, zoom):\n    \"\"\"The tile as a rectangle in longitude/latitude.\"\"\"\n    west, north = tile_corner(x, y, zoom)\n    east, south = tile_corner(x + 1, y + 1, zoom)\n    return box(west, south, east, north)\n\n\ngrid = gpd.GeoDataFrame(\n    tiles,\n    geometry=[tile_polygon(x, y, z) for z, x, y in zip(tiles[\"zoom\"], tiles[\"x\"], tiles[\"y\"])],\n    crs=\"EPSG:4326\",\n)\ngrid[\"tile_id\"] = grid[\"zoom\"].astype(str) + \"/\" + grid[\"x\"].astype(str) + \"/\" + grid[\"y\"].astype(str)\ngrid.head()\n\n\n\n\n\n\n\n\nzoom\nx\ny\ngeometry\ntile_id\n\n\n\n\n0\n18\n77505\n93772\nPOLYGON ((-73.56171 45.50923, -73.56171 45.510...\n18/77505/93772\n\n\n1\n18\n77505\n93773\nPOLYGON ((-73.56171 45.50827, -73.56171 45.509...\n18/77505/93773\n\n\n2\n18\n77505\n93774\nPOLYGON ((-73.56171 45.50731, -73.56171 45.508...\n18/77505/93774\n\n\n3\n18\n77505\n93775\nPOLYGON ((-73.56171 45.50635, -73.56171 45.507...\n18/77505/93775\n\n\n4\n18\n77505\n93776\nPOLYGON ((-73.56171 45.50538, -73.56171 45.506...\n18/77505/93776",
+    "crumbs": [
+      "Worked Examples",
+      "Example 2: Map the Tile Grid"
+    ]
+  },
+  {
+    "objectID": "tutorials/02-map-tiles.html#step-3-measure-the-tiles-on-the-ground",
+    "href": "tutorials/02-map-tiles.html#step-3-measure-the-tiles-on-the-ground",
+    "title": "Example 2: Map the Tile Grid",
+    "section": "Step 3: Measure the Tiles on the Ground",
+    "text": "Step 3: Measure the Tiles on the Ground\nDegrees are not metres. To measure, project the polygons to the local UTM zone, which estimate_utm_crs() picks from the data, and take the square root of each tile’s area.\n\nlocal = grid.to_crs(grid.estimate_utm_crs())\ngrid[\"side_m\"] = (local.area ** 0.5).round(1)\n\nprint(f\"Projected to: {local.crs.name}\")\ngrid[\"side_m\"].describe()[[\"mean\", \"min\", \"max\"]]\n\nProjected to: WGS 84 / UTM zone 18N\n\n\nmean    107.1\nmin     107.1\nmax     107.1\nName: side_m, dtype: float64\n\n\nWeb Mercator stretches the map towards the poles, so a tile covers less ground the farther it is from the equator. At zoom 18 a tile is about 153 m wide at the equator; the measurement above shows how much smaller it is at your latitude.",
+    "crumbs": [
+      "Worked Examples",
+      "Example 2: Map the Tile Grid"
+    ]
+  },
+  {
+    "objectID": "tutorials/02-map-tiles.html#step-4-put-the-grid-on-an-interactive-map",
+    "href": "tutorials/02-map-tiles.html#step-4-put-the-grid-on-an-interactive-map",
+    "title": "Example 2: Map the Tile Grid",
+    "section": "Step 4: Put the Grid on an Interactive Map",
+    "text": "Step 4: Put the Grid on an Interactive Map\nexplore() draws a GeoDataFrame on a Leaflet web map. Hover over a tile to see its address and size; drag and zoom to compare the grid with the imagery.\n\ngrid.explore(\n    tiles=\"Esri.WorldImagery\",\n    tooltip=[\"tile_id\", \"side_m\"],\n    style_kwds={\"color\": \"#ffd400\", \"weight\": 1.5, \"fillOpacity\": 0.05},\n)\n\nMake this Notebook Trusted to load map: File -&gt; Trust Notebook",
+    "crumbs": [
+      "Worked Examples",
+      "Example 2: Map the Tile Grid"
+    ]
+  },
+  {
+    "objectID": "tutorials/02-map-tiles.html#step-5-save-the-grid-for-other-tools",
+    "href": "tutorials/02-map-tiles.html#step-5-save-the-grid-for-other-tools",
+    "title": "Example 2: Map the Tile Grid",
+    "section": "Step 5: Save the Grid for Other Tools",
+    "text": "Step 5: Save the Grid for Other Tools\nGeoJSON opens in QGIS, ArcGIS, geojson.io and most other GIS tools. In Colab, the file appears in the Files panel on the left, where you can download it.\n\ngrid.to_file(\"tile_grid.geojson\", driver=\"GeoJSON\")\nprint(f\"Saved {len(grid)} tiles to tile_grid.geojson\")\n\nSaved 121 tiles to tile_grid.geojson\n\n\n\n\n\n\n\n\nNoteTry It\n\n\n\nSet ZOOM = 19 in Step 1 and run all the cells again. Each tile on the map splits into four, and each side shrinks to about half.",
+    "crumbs": [
+      "Worked Examples",
+      "Example 2: Map the Tile Grid"
+    ]
+  },
+  {
+    "objectID": "guide/01-understanding-the-problem.html",
+    "href": "guide/01-understanding-the-problem.html",
+    "title": "1. Understanding the Problem",
+    "section": "",
+    "text": "Imagine that flooding has affected several rural communities in Canada.\nA humanitarian organization wants to improve the availability of geographic information to support its activities. A colleague provides a polygon representing the approximate area of concern.\nAt first glance, the process may appear straightforward: upload the polygon to MapSwipe and ask volunteers to identify buildings.\nHowever, several questions arise.\n\nDoes the polygon accurately represent the affected communities?\nDoes it include areas that have already been comprehensively mapped?\nAre there communities outside the polygon that should be considered?\nDoes the area include large lakes, forests or other territories with few relevant features?\nAre the available satellite images recent and sufficiently detailed?\nAre there existing mapping projects addressing the same needs?\nAre there community engagement or authorization requirements that must be addressed?\nWould some areas be better suited to direct mapping rather than MapSwipe?\n\nThe initial polygon alone cannot answer these questions.\nAdditional geographic information must be acquired, integrated and analysed before an appropriate mapping intervention can be designed.",
+    "crumbs": [
+      "1. Understanding the Problem"
+    ]
+  },
+  {
+    "objectID": "guide/01-understanding-the-problem.html#why-mapping-projects-need-to-be-designed",
+    "href": "guide/01-understanding-the-problem.html#why-mapping-projects-need-to-be-designed",
+    "title": "1. Understanding the Problem",
+    "section": "",
+    "text": "Imagine that flooding has affected several rural communities in Canada.\nA humanitarian organization wants to improve the availability of geographic information to support its activities. A colleague provides a polygon representing the approximate area of concern.\nAt first glance, the process may appear straightforward: upload the polygon to MapSwipe and ask volunteers to identify buildings.\nHowever, several questions arise.\n\nDoes the polygon accurately represent the affected communities?\nDoes it include areas that have already been comprehensively mapped?\nAre there communities outside the polygon that should be considered?\nDoes the area include large lakes, forests or other territories with few relevant features?\nAre the available satellite images recent and sufficiently detailed?\nAre there existing mapping projects addressing the same needs?\nAre there community engagement or authorization requirements that must be addressed?\nWould some areas be better suited to direct mapping rather than MapSwipe?\n\nThe initial polygon alone cannot answer these questions.\nAdditional geographic information must be acquired, integrated and analysed before an appropriate mapping intervention can be designed.",
+    "crumbs": [
+      "1. Understanding the Problem"
+    ]
+  },
+  {
+    "objectID": "guide/01-understanding-the-problem.html#the-cost-of-inefficient-project-design",
+    "href": "guide/01-understanding-the-problem.html#the-cost-of-inefficient-project-design",
+    "title": "1. Understanding the Problem",
+    "section": "1.2 The Cost of Inefficient Project Design",
+    "text": "1.2 The Cost of Inefficient Project Design\nConsider two hypothetical mapping projects.\n\n\n\nCharacteristic\nProject A\nProject B\n\n\n\n\nGeographic area\n5,000 km²\n1,000 km²\n\n\nPotentially missing buildings\n2,000\n1,800\n\n\nMissing buildings per km²\n0.4\n1.8\n\n\nRelative imagery inspection workload\nHigh\nLower\n\n\n\nProject B retains 90% of the potentially missing buildings identified in Project A while covering only 20% of its geographic area.\nIf both projects use the same imagery inspection method and tile size, Project B may require substantially less volunteer effort.\nThe objective of project design is not simply to minimize geographic area. Rather, it is to maximize the humanitarian and informational value of mapping activities while making effective use of available resources.\nThis requires balancing several considerations:\n\nHumanitarian relevance;\nGeographic completeness;\nCommunity engagement and governance;\nData quality;\nImagery suitability;\nVolunteer workload;\nOperational feasibility.",
+    "crumbs": [
+      "1. Understanding the Problem"
+    ]
+  },
+  {
+    "objectID": "guide/11-navigating-this-guide.html",
+    "href": "guide/11-navigating-this-guide.html",
+    "title": "11. Navigating This Guide",
+    "section": "",
+    "text": "Each methodological step is presented in a dedicated chapter containing the conceptual explanations, required inputs, geographic operations, implementation instructions, expected outputs, limitations and validation considerations associated with that step.\nReaders interested primarily in humanitarian mapping methodology can focus on the conceptual and operational sections.\nGIS analysts can additionally follow the spatial processing procedures and practical examples.\nDevelopers and system maintainers can consult the implementation documentation, data contracts, configuration specifications and automated testing procedures.\nThe methodology is intended to evolve as new geographic data, technical capabilities, operational experience and community requirements become available.\nChanges should be documented and versioned so that previous analyses and project-design decisions remain understandable and reproducible.",
+    "crumbs": [
+      "11. Navigating This Guide"
+    ]
+  },
+  {
+    "objectID": "guide/step-2-mapping-gap-analysis.html",
+    "href": "guide/step-2-mapping-gap-analysis.html",
+    "title": "Step 2: Mapping Gap Analysis",
+    "section": "",
+    "text": "The objective of humanitarian building mapping is often to improve the completeness of existing geographic information.\nHowever, mapping completeness cannot be directly established from OpenStreetMap alone.\nAn independent source of geographic information is required to identify locations where buildings may exist but are not represented in OSM.\nStep 2 compares existing OSM buildings with reference building footprints to derive information about potential mapping gaps.\n\n\n\n\n\n\nNoteLearning Objectives\n\n\n\nBy the end of Step 2, you should understand how to:\n\nDistinguish existing mapped buildings from reference building footprints.\nIdentify potential spatial correspondence between building datasets.\nClassify potentially missing buildings.\nCalculate and interpret estimated completeness.\nRecognize the limitations of reference building datasets.",
+    "crumbs": [
+      "Step 2: Mapping Gap Analysis"
+    ]
+  },
+  {
+    "objectID": "guide/step-2-mapping-gap-analysis.html#introduction",
+    "href": "guide/step-2-mapping-gap-analysis.html#introduction",
+    "title": "Step 2: Mapping Gap Analysis",
+    "section": "",
+    "text": "The objective of humanitarian building mapping is often to improve the completeness of existing geographic information.\nHowever, mapping completeness cannot be directly established from OpenStreetMap alone.\nAn independent source of geographic information is required to identify locations where buildings may exist but are not represented in OSM.\nStep 2 compares existing OSM buildings with reference building footprints to derive information about potential mapping gaps.\n\n\n\n\n\n\nNoteLearning Objectives\n\n\n\nBy the end of Step 2, you should understand how to:\n\nDistinguish existing mapped buildings from reference building footprints.\nIdentify potential spatial correspondence between building datasets.\nClassify potentially missing buildings.\nCalculate and interpret estimated completeness.\nRecognize the limitations of reference building datasets.",
+    "crumbs": [
+      "Step 2: Mapping Gap Analysis"
+    ]
+  },
+  {
+    "objectID": "guide/step-2-mapping-gap-analysis.html#understanding-the-reference-dataset",
+    "href": "guide/step-2-mapping-gap-analysis.html#understanding-the-reference-dataset",
+    "title": "Step 2: Mapping Gap Analysis",
+    "section": "8.1 Understanding the Reference Dataset",
+    "text": "8.1 Understanding the Reference Dataset\nReference building footprints may be derived from satellite or aerial imagery through automated feature extraction.\nThese footprints provide an independent representation of possible building locations.\nHowever, reference datasets are not necessarily complete or accurate. They may contain outdated buildings, false detections or omitted buildings.\nThey should therefore be treated as evidence of potential building presence rather than definitive ground truth.\n\nChoosing a Reference Dataset in Canada\nNo official building inventory covers rural Manitoba. Statistics Canada’s Open Database of Buildings has no Manitoba source, and Google’s Open Buildings does not reach north of Mexico. Parkland therefore used Microsoft’s machine-learning building footprints, detected from imagery taken between 2014 and 2024 and released under a licence compatible with OSM (CDLA Permissive 2.0). The reference must be chosen region by region, and its licence checked against OSM’s ODbL before any of it enters OSM.\n\n\nKnown Limits of the Reference\nEvery reference has limits, and they should be recorded with the results.\n\nBuildings built since the imagery was taken are missing from both layers, so well-mapped towns are also checked for newer buildings.\nThe footprints include some false detections, about 1% in North America. Grain bins and bales are common on Prairie farmland, so a MapSwipe sample can measure the local rate.\nThe model misses most small sheds, so the completeness figure describes houses and larger farm buildings, which is what flood exposure needs.\nIn Parkland, the dissemination areas used for aggregation were rated on the Manitoba side only, so the Saskatchewan side stayed unrated.",
+    "crumbs": [
+      "Step 2: Mapping Gap Analysis"
+    ]
+  },
+  {
+    "objectID": "guide/step-2-mapping-gap-analysis.html#comparing-buildings",
+    "href": "guide/step-2-mapping-gap-analysis.html#comparing-buildings",
+    "title": "Step 2: Mapping Gap Analysis",
+    "section": "8.2 Comparing Buildings",
+    "text": "8.2 Comparing Buildings\nSpatial correspondence is established by comparing the geometry of a reference building with the geometry of existing OSM buildings.\nDepending on the adopted matching methodology, the comparison may consider geometric intersection, overlap proportion, positional differences and relationships involving multiple footprints.\nEach reference building receives a matching classification.\n\n\n\n\n\n\n\nClassification\nInterpretation\n\n\n\n\nMatched\nSufficient correspondence with an existing OSM building\n\n\nPotentially missing\nNo sufficient OSM correspondence identified\n\n\nUncertain\nSpatial correspondence is ambiguous\n\n\nNot assessable\nAvailable data are insufficient for reliable classification\n\n\n\n\nThe Matching Rule and Its Sensitivity\nIn Parkland, a footprint counted as mapped when any OSM building touched it. A different matching rule gives a different number, so five rules were tested. The share for the whole project area stays between 30% and 37%, and the order of the regions never changes.\n\n\n\n\n\n\n\n\n\n\n\nMatching rule\nProject area\nSwan River valley\nValley, Vermilion and Wilson\nDauphin Lake east and north\nCity of Dauphin\n\n\n\n\nTouches an OSM building (the rule used)\n35.3%\n5.5%\n36.0%\n51.9%\n89.8%\n\n\nWithin 5 m of an OSM building\n36.6%\n5.9%\n37.6%\n53.8%\n91.9%\n\n\nCentre inside an OSM building\n31.2%\n3.6%\n31.6%\n45.0%\n86.3%\n\n\nAt least half covered by OSM\n30.1%\n3.3%\n30.3%\n43.0%\n86.1%\n\n\nOne OSM building per footprint\n34.9%\n5.4%\n35.5%\n51.6%\n89.1%\n\n\n\nThe result was also checked against a measure that uses no footprints. Comparing OSM buildings with Kontur’s population estimates gives the same picture, with a rank correlation of 0.95: in the Swan River valley there are about 16 people for every building in OSM, against about one on the Dauphin plain and the lake shore.",
+    "crumbs": [
+      "Step 2: Mapping Gap Analysis"
+    ]
+  },
+  {
+    "objectID": "guide/step-2-mapping-gap-analysis.html#measuring-estimated-completeness",
+    "href": "guide/step-2-mapping-gap-analysis.html#measuring-estimated-completeness",
+    "title": "Step 2: Mapping Gap Analysis",
+    "section": "8.3 Measuring Estimated Completeness",
+    "text": "8.3 Measuring Estimated Completeness\nConsider an example containing 1,000 assessable reference building footprints.\nOf these footprints, 720 correspond to existing OSM buildings and 280 have no sufficient correspondence.\nThe estimated reference-based building completeness is:\nEstimated completeness = Matched reference buildings ÷ Assessable reference buildings × 100\nIn this example:\n720 ÷ 1,000 × 100 = 72%\nThe analysis therefore identifies:\n\n\n\nIndicator\nResult\n\n\n\n\nAssessable reference buildings\n1,000\n\n\nMatched buildings\n720\n\n\nPotentially missing buildings\n280\n\n\nEstimated completeness\n72%\n\n\n\nThese results can be aggregated by municipality, community, settlement, watershed or another appropriate geographic unit.\n\nAggregating by Dissemination Area\nIn Parkland, each footprint was placed in its 2021 dissemination area, the smallest area the census reports on, and the mapped footprints were divided by all footprints. The 22 areas with fewer than 20 footprints were left out as too small to rate, and the other 112 were sorted into five completeness classes.\nAcross the 16 units of the project area, Microsoft’s footprints show 27,608 buildings. OSM holds 35% of them, leaving 17,872 to trace.",
+    "crumbs": [
+      "Step 2: Mapping Gap Analysis"
+    ]
+  },
+  {
+    "objectID": "guide/step-2-mapping-gap-analysis.html#from-building-data-to-mapping-gap-information",
+    "href": "guide/step-2-mapping-gap-analysis.html#from-building-data-to-mapping-gap-information",
+    "title": "Step 2: Mapping Gap Analysis",
+    "section": "8.4 From Building Data to Mapping Gap Information",
+    "text": "8.4 From Building Data to Mapping Gap Information\nThe result of Step 2 is derived geographic information.\nThe original building datasets describe two representations of the geographic environment.\nThe matching analysis establishes a relationship between those representations.\nOSM buildings\n       +\nReference building footprints\n       │\n       ▼\nSpatial correspondence analysis\n       │\n       ▼\nBuilding-level classifications\n       │\n       ▼\nMapping gap indicators\nStep 2 does not determine what mapping project should be created.\nThe same estimated completeness may lead to different operational decisions depending on the humanitarian objective, remaining building count, imagery availability and other considerations.\nThese decisions are addressed in Step 3.\n\nReading the Pattern of the Gap\nThe pattern of the gap matters as much as its size. Knowing why some places are mapped and others are not helps choose the right tools later.\nIn Parkland the gap is all or nothing. Of the 112 dissemination areas with enough buildings to rate, 55 are under 20% complete and 34 are at 80% or more. The reason is a single import: 93% of OSM’s buildings there came from a 2010 import of provincial building outlines, which covered the Dauphin plain and the lake shore but skipped the Swan River valley. Since 2012 only about 1,200 buildings have been added, and no more than 32 people have edited buildings there in any year. The imported data are also thin: 97% of the buildings are tagged only as buildings, with no type, and 1.9% have an address.\nComparing the share of missing buildings across every factor shows what the gap follows.\n\n\n\n\n\n\n\n\nFactor\nShare of buildings missing from OSM\nWhat explains the difference\n\n\n\n\nRegion\n10% in the City of Dauphin to 94% in the Swan River valley\nThe 2010 import\n\n\nElevation\n37% below 300 m, 82–91% above it\nThe import covered the Dauphin Lake plain\n\n\nSettlement\n39% in towns, 55% in villages, 68–74% in farmyards and lone buildings\nDistance from town\n\n\nRoad distance to a hospital\n52% under 10 km to 82% over 50 km\nDistance from town\n\n\nLow income\n61–69%, highest in the best-off areas\nNothing\n\n\nHomes needing major repairs\n59–72%\nNothing\n\n\nIndigenous identity\n46–74%, lowest in the most Indigenous areas\nThe import reached Dauphin and the lake shore\n\n\nDistance to the 2026 flood water\n60% within 250 m, 62–65% from 250 m to 3 km, 72% beyond\nNothing within 3 km\n\n\nBuilding size\n63–72%\nNothing\n\n\nLand use around the building\n58% in wetland to 68% in annual crops\nLittle\n\n\n\nThe gap follows the 2010 import, and it says little about need or hazard. Mapping the emptiest places first would therefore not, on its own, reach the people most at risk. Step I shows how exposure and need were written into the order of the work instead.\n\n\nThe Reverse Gap\nThe gap also runs the other way. In Parkland, 9,473 OSM outlines match no footprint. They are half the size of matched buildings, with a median of 51 m², and 96% come from the 2010 import. Most are bins or sheds in known yards, but 1,148 stand more than 300 m from any footprint and may no longer exist. These old outlines need checking, for example with a MapSwipe Validate Footprints project, before volunteers trace beside them.",
+    "crumbs": [
+      "Step 2: Mapping Gap Analysis"
+    ]
+  },
+  {
+    "objectID": "guide/step-2-mapping-gap-analysis.html#step-2-expected-result",
+    "href": "guide/step-2-mapping-gap-analysis.html#step-2-expected-result",
+    "title": "Step 2: Mapping Gap Analysis",
+    "section": "Step 2: Expected Result",
+    "text": "Step 2: Expected Result\nAt the end of Step 2, the system contains a geographic inventory of matched, potentially missing and uncertain reference buildings, together with documented completeness indicators.\nThe evidence required for project design has now been established.",
+    "crumbs": [
+      "Step 2: Mapping Gap Analysis"
+    ]
+  },
+  {
+    "objectID": "guide/step-1-data-preparation.html",
+    "href": "guide/step-1-data-preparation.html",
+    "title": "Step 1: Data Preparation",
+    "section": "",
+    "text": "Geographic datasets acquired from different sources cannot necessarily be compared or analysed directly.\nThey may represent geographic features differently, use incompatible coordinate reference systems, contain invalid geometries or employ different attribute schemas.\nThe objective of Step 1 is to transform heterogeneous source datasets into a consistent, analysis-ready geographic database.\n\n\n\n\n\n\nNoteLearning Objectives\n\n\n\nBy the end of Step 1, you should understand how to:\n\nIntegrate datasets distributed in different formats.\nValidate and prepare geographic geometries.\nSelect appropriate coordinate reference systems.\nStandardize geographic attributes and identifiers.\nPreserve the geographic coverage required for subsequent analysis.",
+    "crumbs": [
+      "Step 1: Data Preparation"
+    ]
+  },
+  {
+    "objectID": "guide/step-1-data-preparation.html#introduction",
+    "href": "guide/step-1-data-preparation.html#introduction",
+    "title": "Step 1: Data Preparation",
+    "section": "",
+    "text": "Geographic datasets acquired from different sources cannot necessarily be compared or analysed directly.\nThey may represent geographic features differently, use incompatible coordinate reference systems, contain invalid geometries or employ different attribute schemas.\nThe objective of Step 1 is to transform heterogeneous source datasets into a consistent, analysis-ready geographic database.\n\n\n\n\n\n\nNoteLearning Objectives\n\n\n\nBy the end of Step 1, you should understand how to:\n\nIntegrate datasets distributed in different formats.\nValidate and prepare geographic geometries.\nSelect appropriate coordinate reference systems.\nStandardize geographic attributes and identifiers.\nPreserve the geographic coverage required for subsequent analysis.",
+    "crumbs": [
+      "Step 1: Data Preparation"
+    ]
+  },
+  {
+    "objectID": "guide/step-1-data-preparation.html#integrating-heterogeneous-geographic-data",
+    "href": "guide/step-1-data-preparation.html#integrating-heterogeneous-geographic-data",
+    "title": "Step 1: Data Preparation",
+    "section": "7.1 Integrating Heterogeneous Geographic Data",
+    "text": "7.1 Integrating Heterogeneous Geographic Data\nThe acquisition stage may produce Shapefiles, GeoJSON files, compressed CSV files, Overpass JSON responses and other data formats.\nThese are converted into standardized geographic layers.\nThe original source files remain preserved separately so that processing can be reproduced or revised without reacquiring the data.",
+    "crumbs": [
+      "Step 1: Data Preparation"
+    ]
+  },
+  {
+    "objectID": "guide/step-1-data-preparation.html#geometry-preparation",
+    "href": "guide/step-1-data-preparation.html#geometry-preparation",
+    "title": "Step 1: Data Preparation",
+    "section": "7.2 Geometry Preparation",
+    "text": "7.2 Geometry Preparation\nGeographic features must be represented in a form suitable for spatial analysis.\nPreparation may include geometry validation, geometry repair, duplicate detection, reconstruction of multipart features and spatial indexing.\nFor OpenStreetMap, this includes correctly handling features represented through ways and relations.\nAny significant geometry repair or removal of source features should be documented.\nTerritorial layers also need to be reconciled with each other. Where a reserve lies inside a municipal polygon, its land is cut out of the municipal polygon and its buildings are counted once, in the community’s own unit, so that the reserve stays out of the municipal tasks.\nCensus figures carry their own quality flags. Statistics Canada flags the data quality of several small Northern Affairs communities, so their counts should be treated as indicative only.",
+    "crumbs": [
+      "Step 1: Data Preparation"
+    ]
+  },
+  {
+    "objectID": "guide/step-1-data-preparation.html#coordinate-reference-systems",
+    "href": "guide/step-1-data-preparation.html#coordinate-reference-systems",
+    "title": "Step 1: Data Preparation",
+    "section": "7.3 Coordinate Reference Systems",
+    "text": "7.3 Coordinate Reference Systems\nGeographic datasets must be brought into compatible coordinate reference systems before they can be compared.\nFor Canadian applications, NAD83 / Statistics Canada Lambert (EPSG:3347) may provide a useful common processing projection.\nHowever, the suitability of a projection depends on the intended operation.\nArea calculations, local distance measurements, web imagery and geographic exports may require different coordinate reference systems or measurement methods.\nThe methodology therefore distinguishes between data storage, analytical measurement and final geographic representation.\nIn Parkland, all maps were drawn in the same equal-area projection (Canada Albers), while the files shared with mappers use longitude and latitude (EPSG:4326), which QGIS, JOSM and the mapping platforms read directly.",
+    "crumbs": [
+      "Step 1: Data Preparation"
+    ]
+  },
+  {
+    "objectID": "guide/step-1-data-preparation.html#preparing-the-correct-geographic-extent",
+    "href": "guide/step-1-data-preparation.html#preparing-the-correct-geographic-extent",
+    "title": "Step 1: Data Preparation",
+    "section": "7.4 Preparing the Correct Geographic Extent",
+    "text": "7.4 Preparing the Correct Geographic Extent\nThe prepared datasets must cover the complete territories identified for assessment, together with any margins required by subsequent spatial operations.\nThey must not be prematurely clipped to the initial AOI.\nFor example, identifying land located more than one kilometre from the nearest building requires information about buildings beyond the immediate operational boundary.\nPremature clipping could remove those buildings and produce an incorrect result.",
+    "crumbs": [
+      "Step 1: Data Preparation"
+    ]
+  },
+  {
+    "objectID": "guide/step-1-data-preparation.html#organizing-the-analytical-database",
+    "href": "guide/step-1-data-preparation.html#organizing-the-analytical-database",
+    "title": "Step 1: Data Preparation",
+    "section": "7.5 Organizing the Analytical Database",
+    "text": "7.5 Organizing the Analytical Database\nPrepared datasets are stored in a GeoPackage.\nA GeoPackage is a spatial database format capable of storing multiple geographic layers within a single file.\nA typical project database may contain the following layers.\nlayers.gpkg\n├── aoi_initial\n├── aoi_acquisition\n├── units_candidate\n├── municipalities\n├── census_subdivisions\n├── designated_places\n├── reserve_boundaries\n├── parks\n├── forests\n├── watersheds\n├── water\n├── wetlands\n├── roads\n├── osm_buildings\n└── reference_buildings\nThese names illustrate the proposed conceptual organization; the implemented data contracts define the actual layer names and schemas.",
+    "crumbs": [
+      "Step 1: Data Preparation"
+    ]
+  },
+  {
+    "objectID": "guide/step-1-data-preparation.html#step-1-expected-result",
+    "href": "guide/step-1-data-preparation.html#step-1-expected-result",
+    "title": "Step 1: Data Preparation",
+    "section": "Step 1: Expected Result",
+    "text": "Step 1: Expected Result\nAt the end of Step 1, the geographic datasets are standardized, validated and organized for spatial analysis.\nThe system now contains two principal building datasets: buildings already represented in OpenStreetMap and independently derived reference building footprints.\nThe relationship between these datasets is examined in Step 2.",
+    "crumbs": [
+      "Step 1: Data Preparation"
+    ]
+  },
+  {
+    "objectID": "guide/10-from-evidence-to-projects.html",
+    "href": "guide/10-from-evidence-to-projects.html",
+    "title": "10. From Geographic Evidence to Humanitarian Mapping Projects",
+    "section": "",
+    "text": "The completion of Step I marks the end of the project design methodology described in this guide.\nThe workflow has transformed an initial operational request into a documented set of proposed mapping projects.\nThroughout this process, source evidence, analytical results and operational decisions should remain distinguishable and traceable.\nThis ensures that the proposed projects can be understood, evaluated, reproduced and revised when new information becomes available.\nThe resulting projects must subsequently undergo appropriate quality assurance and review before publication.",
+    "crumbs": [
+      "10. From Geographic Evidence to Humanitarian Mapping Projects"
+    ]
+  },
+  {
+    "objectID": "guide/10-from-evidence-to-projects.html#project-plan-checklist",
+    "href": "guide/10-from-evidence-to-projects.html#project-plan-checklist",
+    "title": "10. From Geographic Evidence to Humanitarian Mapping Projects",
+    "section": "Project Plan Checklist",
+    "text": "Project Plan Checklist\nA mapping project is only worth creating when it answers a stated need, fills a measured gap, and has the consent of the people mapped. Use this checklist to make sure a project plan answers every question before review.\n\n\n\nTheme\nConsideration\nQuestion to answer\n\n\n\n\nPurpose\nRequester and decision\nWho asked, and which decision, such as preparedness, response, recovery or disaster risk reduction, will the data serve?\n\n\nPurpose\nEnd users and format\nWho uses the data, in which tool (OSM, ArcGIS, HDX export), at what scale?\n\n\nPurpose\nTiming\nWhat deadline matters (next spring freshet, wildfire season, a mapathon date)?\n\n\nPurpose\nDuplication\nIs another Missing Maps member, HOT, a government or a local group already mapping here?\n\n\nArea\nBoundary frame\nWhich frame defines the area: statistical, municipal, Indigenous, watershed, flood extent, wildfire area, service area?\n\n\nArea\nVintage and authority\nWhich release is current (2021 census, 2025 intercensal CSD), and who is the authority for each line?\n\n\nArea\nCartographic or digital file\nShould the edge follow the shoreline (cartographic) or the full limit (digital)?\n\n\nArea\nInhabited land\nHow much of the area is forest, water or farmland with no buildings to map?\n\n\nArea\nProject split\nHow should the area divide into projects and tasks that a volunteer can finish?\n\n\nPeople\nPopulation and dwellings\nHow many people and dwellings, and where (CSD, DA, DB)?\n\n\nPeople\nEnumeration gaps\nAre any reserves incompletely enumerated or data suppressed?\n\n\nPeople\nVulnerability\nWhat do age, income, remoteness and housing indicators show?\n\n\nPeople\nCritical services\nWhere are health, schools, water, shelters and stores, and who depends on them?\n\n\nHazard\nEvent history\nWhich recent events (floods, fires) hit which communities, and how far did they reach?\n\n\nHazard\nHazard layers\nAre flood extents, flood susceptibility, watershed and wildfire layers available?\n\n\nHazard\nAccess\nWhich communities rely on a single road, and which roads failed?\n\n\nData\nOSM coverage\nHow complete are buildings, roads, facilities, waterways and names in OSM?\n\n\nData\nReference data\nWhich datasets measure the gap, and is their licence compatible with ODbL?\n\n\nData\nCurrency\nWhen was the area last edited, and does the imagery predate the event?\n\n\nData\nAttributes\nDo features carry names, addresses and building types, or only geometry?\n\n\nData\nExisting projects\nAre there open or archived Tasking Manager or MapSwipe projects here?\n\n\nImagery\nAvailability and licence\nWhich imagery is usable for tracing in iD and JOSM, how recent, at what resolution?\n\n\nGovernance\nConsent and partners\nSee the governance checklist in Step C.\n\n\nDesign\nFeatures and tags\nWhich features and tags, aligned with Canadian OSM conventions?\n\n\nDesign\nMethod\nMapSwipe first, Tasking Manager, AI-assisted mapping, an import, or field mapping?\n\n\nDesign\nDifficulty and validation\nWhich mapper level, task size and validator capacity does each project need?\n\n\nDesign\nField component\nWhat needs local knowledge or street-level imagery?\n\n\nResults\nBaseline and metrics\nWhat will count as done, measured against the Step 2 baseline?\n\n\nResults\nDelivery and upkeep\nHow do data reach users, and who keeps them current after the project?",
+    "crumbs": [
+      "10. From Geographic Evidence to Humanitarian Mapping Projects"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/f-empty-land.html",
+    "href": "guide/step-3/f-empty-land.html",
+    "title": "Step F: Empty Land",
+    "section": "",
+    "text": "Large rural and remote areas may contain extensive stretches of land with few or no relevant buildings.\nIncluding these areas unnecessarily can substantially increase volunteer workload.\nStep F identifies potentially unproductive geographic areas using the spatial distribution of buildings, roads and other relevant features.\nFor example, the Dauphin methodology considers land located beyond specified distances from buildings and roads, subject to a minimum contiguous area.\nSuch criteria must be applied using geographically complete and appropriate datasets.\nThe purpose is to optimize volunteer effort without removing locations that may contain relevant features.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step F: Empty Land"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/f-empty-land.html#the-volunteers-view",
+    "href": "guide/step-3/f-empty-land.html#the-volunteers-view",
+    "title": "Step F: Empty Land",
+    "section": "The Volunteer’s View",
+    "text": "The Volunteer’s View\nEmpty land costs most in MapSwipe, where volunteers stay engaged only while they keep finding something to mark. Each session gives a volunteer one group of tasks, 120 tiles by default for Find Features, which is 20 swipes of six tiles. At zoom 18 in Parkland a tile is about 95 m across, so one group covers about 1 km², and every group should hold at least a few buildings or roads rather than none.\nA practical test follows: if a volunteer could swipe for 10 to 15 minutes without seeing a building or a road, the region needs to be redrawn. Example 1 shows how to count the tiles that cover an area at each zoom level.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step F: Empty Land"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/f-empty-land.html#empty-land-in-tracing-projects",
+    "href": "guide/step-3/f-empty-land.html#empty-land-in-tracing-projects",
+    "title": "Step F: Empty Land",
+    "section": "Empty Land in Tracing Projects",
+    "text": "Empty Land in Tracing Projects\nIn the Tasking Manager, empty land produces empty tasks. A square grid of tasks over farmland leaves most tasks empty, so tasks are better cut by building count than by area (Step I).\n\n\n\n\n\n\nNoteParkland Example: Where the Work Is\n\n\n\n\n\nAll 17,535 buildings to trace in Parkland stand on 9% of the project area, the land within 300 m of a missing building. The other 91% holds no building that needs tracing.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step F: Empty Land"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/index.html",
+    "href": "guide/step-3/index.html",
+    "title": "Step 3: Mapping Project Design",
+    "section": "",
+    "text": "A geographic mapping gap does not automatically justify a mapping intervention.\nProject design requires interpreting geographic information in relation to humanitarian objectives, territorial context, community engagement, operational feasibility and imagery availability.\nStep 3 transforms the analytical evidence produced in Steps 0–2 into proposed mapping projects.\nThe methodology is organized into nine established methodological steps, identified as Steps A–I.\nThese steps can be understood through three complementary phases.\n\n\n\n\n\n\n\n\nPhase\nSteps\nObjective\n\n\n\n\nTerritorial assessment\nA\nEstablish the geographic and humanitarian scope\n\n\nMapping strategy and geographic refinement\nB–G\nDetermine appropriate mapping activities and operational areas\n\n\nImagery assessment and project configuration\nH–I\nOrganize the activities into individual projects",
+    "crumbs": [
+      "Step 3: Mapping Project Design"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/index.html#introduction",
+    "href": "guide/step-3/index.html#introduction",
+    "title": "Step 3: Mapping Project Design",
+    "section": "",
+    "text": "A geographic mapping gap does not automatically justify a mapping intervention.\nProject design requires interpreting geographic information in relation to humanitarian objectives, territorial context, community engagement, operational feasibility and imagery availability.\nStep 3 transforms the analytical evidence produced in Steps 0–2 into proposed mapping projects.\nThe methodology is organized into nine established methodological steps, identified as Steps A–I.\nThese steps can be understood through three complementary phases.\n\n\n\n\n\n\n\n\nPhase\nSteps\nObjective\n\n\n\n\nTerritorial assessment\nA\nEstablish the geographic and humanitarian scope\n\n\nMapping strategy and geographic refinement\nB–G\nDetermine appropriate mapping activities and operational areas\n\n\nImagery assessment and project configuration\nH–I\nOrganize the activities into individual projects",
+    "crumbs": [
+      "Step 3: Mapping Project Design"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/index.html#understanding-geographic-boundaries",
+    "href": "guide/step-3/index.html#understanding-geographic-boundaries",
+    "title": "Step 3: Mapping Project Design",
+    "section": "9.1 Understanding Geographic Boundaries",
+    "text": "9.1 Understanding Geographic Boundaries\nThroughout project design, several distinct geographic representations are used.\n\n\n\n\n\n\n\nGeographic representation\nPurpose\n\n\n\n\nInitial AOI\nExpress the original geographic intent\n\n\nCandidate territories\nIdentify complete units requiring assessment\n\n\nPlanning territory\nEstablish the potential intervention scope\n\n\nAuthorized territory\nIdentify where applicable mapping authorization has been established\n\n\nOperational mapping areas\nDefine where specific mapping activities are appropriate\n\n\nIndividual project areas\nDefine the geographic extent of individual mapping projects\n\n\n\nThese boundaries represent different stages of the decision-making process.\nThey should not be treated as interchangeable.",
+    "crumbs": [
+      "Step 3: Mapping Project Design"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/index.html#boundary-criteria-and-planning-factors",
+    "href": "guide/step-3/index.html#boundary-criteria-and-planning-factors",
+    "title": "Step 3: Mapping Project Design",
+    "section": "9.2 Boundary Criteria and Planning Factors",
+    "text": "9.2 Boundary Criteria and Planning Factors\nTwo different kinds of information inform the decision.\n\nBoundary criteria are rules that decide whether an area belongs in this project, a separate project, or an offer requiring community agreement:\n\na recent flood or wildfire record;\nthe OSM data gap;\nsettlement, or where human activity is concentrated;\nthe river system or other natural system, where the river or the fire might go next;\nconsent, or where mapping is allowed.\n\nPlanning factors help decide what to map first, which tools to use and how difficult the work will be, after the project area has been chosen:\n\nexposure and need, or who is most at risk and least able to recover;\nthe settlement pattern, or whether buildings stand in towns or are spread across farmland;\nland use, or what covers the ground around the buildings;\naccess to services, or how far people live from a hospital and how many roads lead there;\nhazard history, or earlier floods and the wildfire that may come next;\nimagery, or how recent and how clear the images are that volunteers will trace from.\n\n\nThe two lists draw on the same data. One dataset often serves twice: it first helps decide whether a unit belongs in the project, and then, once the boundary is set, how the work inside it is organized. The boundary criteria are applied in Step A and Step C; the planning factors shape Steps B and D to I.",
+    "crumbs": [
+      "Step 3: Mapping Project Design"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/i-project-division.html",
+    "href": "guide/step-3/i-project-division.html",
+    "title": "Step I: Project Division and Configuration",
+    "section": "",
+    "text": "The preceding methodological steps establish where mapping is relevant, what type of mapping is appropriate and what imagery can support the activities.\nStep I combines these results to generate individual proposed projects.\nProject division considers the mapping workflow, geographic extent, imagery characteristics, building distribution, expected volunteer workload, community authorization and other applicable operational constraints.\nThe resulting products may include:\nEach proposed project should be accompanied by documentation explaining its geographic scope, purpose, imagery configuration and relevant methodological decisions.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step I: Project Division and Configuration"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/i-project-division.html#dividing-the-territory-into-project-regions",
+    "href": "guide/step-3/i-project-division.html#dividing-the-territory-into-project-regions",
+    "title": "Step I: Project Division and Configuration",
+    "section": "Dividing the Territory into Project Regions",
+    "text": "Dividing the Territory into Project Regions\nThe governing units of Step A make the statistics easy, but they are not project boundaries. A project region can join several units, and a single unit can be split into parts that go into different projects, such as a town inside a rural municipality or a lake shore at the edge of farmland. Watershed districts, flood extents, evacuation areas, agreement areas and the outlines of existing MapSwipe projects can draw the lines too. Three things usually decide where they go.\n\nOne workflow per region. Each region follows the same tools in the same order from start to finish, so a change of treatment means a change of region. One region may need MapSwipe Validate Footprints first and then MapRoulette or the Tasking Manager to fix what volunteers flagged; another may go straight to the Tasking Manager; a third may start with Check Completeness, and a fourth with Find Features, before tracing.\nNo land with nothing to map (Steps D and F).\nOne imagery source per region (Step H).\n\nExisting projects must be accounted for. Outlines already covered by a MapSwipe project, including paused ones, are removed from new MapSwipe designs, since a second project over the same ground would only duplicate the first.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step I: Project Division and Configuration"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/i-project-division.html#cutting-tasks-by-building-count",
+    "href": "guide/step-3/i-project-division.html#cutting-tasks-by-building-count",
+    "title": "Step I: Project Division and Configuration",
+    "section": "Cutting Tasks by Building Count",
+    "text": "Cutting Tasks by Building Count\nInside each region, cut tasks by the number of buildings they hold rather than by area, so that each task takes a volunteer about the same time. Splitting map tiles until each holds a set maximum of buildings keeps rural tasks from being empty and town tasks from being too large.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step I: Project Division and Configuration"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/i-project-division.html#estimating-the-workload",
+    "href": "guide/step-3/i-project-division.html#estimating-the-workload",
+    "title": "Step I: Project Division and Configuration",
+    "section": "Estimating the Workload",
+    "text": "Estimating the Workload\nWorkload follows from the number of buildings to trace and an assumed tracing rate. At 25 to 50 buildings per mapper-hour, every 1,000 buildings take 20 to 40 mapper-hours, and reviewing every task adds up to a third more. Both rates are assumptions to check at the first mapathon.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step I: Project Division and Configuration"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/i-project-division.html#setting-the-order-of-the-work",
+    "href": "guide/step-3/i-project-division.html#setting-the-order-of-the-work",
+    "title": "Step I: Project Division and Configuration",
+    "section": "Setting the Order of the Work",
+    "text": "Setting the Order of the Work\nThe planning factors of 9.2 decide what comes first. Ordering the work by completeness alone does not necessarily reach the people most at risk (Step 2), so exposure and need are written into the task order on purpose, for example as priority areas in the Tasking Manager.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step I: Project Division and Configuration"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/i-project-division.html#recording-what-remote-mapping-leaves-for-later",
+    "href": "guide/step-3/i-project-division.html#recording-what-remote-mapping-leaves-for-later",
+    "title": "Step I: Project Division and Configuration",
+    "section": "Recording What Remote Mapping Leaves for Later",
+    "text": "Recording What Remote Mapping Leaves for Later\nThe plan also records what remote mapping cannot do, so that the next kind of mapping knows where to start.\n\nDirect mapping by staff covers what exists only on paper or in plans, such as new developments, and the road names and civic addresses that municipalities can share.\nField mapping covers what only people on the ground can see, such as building use, flood damage and the condition of crossings. If an opportunity comes up later, for example when search and rescue volunteers or local firefighters reach out, or when the work continues under another Canadian Red Cross program, this list tells them what to collect first.\n\n\n\n\n\n\n\nNoteParkland Example: Regions, Tasks and Order\n\n\n\n\n\nRegions. Along its river systems, the project area splits into three tracing regions: the Swan River valley, the Valley, Vermilion and Wilson rivers, and the east and north shores of Dauphin Lake. The City of Dauphin, which needs attributes only, and the consent communities, which decide for themselves, are handled apart.\n\n\n\n\n\n\n\n\n\nRegion\nBuildings to trace\nOld outlines with no footprint\nMapper-hours at 25 to 50 buildings an hour\n\n\n\n\nSwan River valley\n9,486\n144\n190–379\n\n\nValley, Vermilion and Wilson rivers\n4,705\n3,909\n94–188\n\n\nDauphin Lake east and north\n3,345\n3,762\n67–134\n\n\nCity of Dauphin\n306\n1,564\n6–12\n\n\nProject area, counted once\n17,872\n9,379\n351–701 for the 17,535 in the units that need tracing\n\n\nAssiniboine follow-on\n9,077\n334\n182–363\n\n\n\nTasks. Splitting map tiles until each held 50 buildings or fewer gave 997 tasks with a median of 16 buildings, so most can be finished in a single session.\nOrder.\n\n751 missing buildings, home to about 450 people, stand both near the 2026 flood water or a river and in an area of high need, mostly in Gilbert Plains, Mossey River, Minitonas-Bowsman, Swan Valley West and the RM of Dauphin. Half of them fall in 28 tasks, which become priority areas in the Tasking Manager.\nAbout 1,900 buildings stand more than 50 km by road from the nearest hospital, and 82% of them are missing from OSM. Another 580, home to about 300 people, would be cut off entirely if a single crossing failed. These households are the ones responders would find last, so the first rural tasks and the first crossings start there.\nTownsites come early, because an hour of tracing in town maps about 53 people, against 15 to 22 in the country (Step B).\nThe Swan River valley holds more than half of the work, so it leads.\n\nExisting projects. Two MapSwipe Find Features projects already cover parts of the project area: one over the Swan River valley (3334, with 3234 on the same outline; 2,497 km², 54% done by October 29, 2026) and one around Dauphin (3253; 4,844 km², paused). Both outlines are removed from any new MapSwipe design. No Canadian Red Cross Tasking Manager project has covered the project area.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step I: Project Division and Configuration"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/b-direct-mapping.html",
+    "href": "guide/step-3/b-direct-mapping.html",
+    "title": "Step B: Direct Mapping",
+    "section": "",
+    "text": "Not all mapping activities require a preliminary MapSwipe Find Features project.\nWhere settlement boundaries are well defined and building locations are sufficiently identifiable, direct tracing may be more efficient.\nStep B identifies these areas and assigns them to the appropriate mapping workflow.\nAn area removed from the Find Features workflow is not necessarily excluded from the humanitarian intervention. It may instead be assigned to another mapping activity.\nAll direct-mapping candidates remain subject to applicable authorization and subsequent suitability requirements.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step B: Direct Mapping"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/b-direct-mapping.html#when-the-reference-already-shows-the-buildings",
+    "href": "guide/step-3/b-direct-mapping.html#when-the-reference-already-shows-the-buildings",
+    "title": "Step B: Direct Mapping",
+    "section": "When the Reference Already Shows the Buildings",
+    "text": "When the Reference Already Shows the Buildings\nFind Features exists to locate buildings where we do not know where they are. Where the reference footprints from Step 2 already show where the missing buildings are, there is nothing left for MapSwipe to find, and volunteers can trace directly in the HOT Tasking Manager. These parts are removed from the MapSwipe polygons.\nThe same logic applies at a smaller scale. Single fixes scattered over a large area, such as a road crossing with no bridge or culvert tag, go to MapRoulette one point at a time rather than to a tracing project.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step B: Direct Mapping"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/b-direct-mapping.html#mapping-by-hand",
+    "href": "guide/step-3/b-direct-mapping.html#mapping-by-hand",
+    "title": "Step B: Direct Mapping",
+    "section": "Mapping by Hand",
+    "text": "Mapping by Hand\nSome buildings cannot be traced from imagery, because they are too new to appear on it or are hidden under trees. When plans exist, such as a municipality’s plans for a new development of chalets, staff can digitize them from paper, with the municipality’s permission, so that the new lots and roads are on the map before the imagery catches up. These areas are set aside for direct mapping by trained staff.\n\n\n\n\n\n\nNoteParkland Example: Townsites First\n\n\n\n\n\nIn Parkland, the 12 units that need tracing hold 17,535 missing buildings. About 3,750 of them stand in townsites, 1,588 in the Town of Swan River alone, and the other 13,800 or so are farmsteads and yards spread over farmland.\nTownsites have clear boundaries, and the footprints show where their missing buildings are, so they can go straight to the Tasking Manager. They also hold far more people per building: about 150 people for every 100 buildings, against 44 to 64 on farmland, so an hour of tracing in town maps about 53 people, against 15 to 22 in the country. This is why the towns come first.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step B: Direct Mapping"
+    ]
+  },
+  {
+    "objectID": "guide/step-3/g-geometric-refinement.html",
+    "href": "guide/step-3/g-geometric-refinement.html",
+    "title": "Step G: Geometric Refinement",
+    "section": "",
+    "text": "Repeated spatial operations may produce narrow fragments, disconnected polygons, invalid geometries or other unintended geometric artifacts.\nStep G evaluates and refines the resulting operational mapping areas.\nGeometric cleanup should preserve the decisions made during the preceding methodological steps.\nA small isolated polygon containing a relevant building or settlement may be operationally important and should not be removed solely because of its size.\nThe result is a technically coherent geographic representation of the proposed mapping areas.",
+    "crumbs": [
+      "Step 3: Mapping Project Design",
+      "Step G: Geometric Refinement"
+    ]
+  }
+]

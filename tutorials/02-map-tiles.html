@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Turn tile numbers into polygons, measure them on the ground, and draw them on an interactive map.">
+
+<title>Example 2: Map the Tile Grid – Designing Humanitarian Mapping Projects in Canada</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../tutorials/01-tile-grid.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-39d572f1e6fc2dc3d1652d5125b66b74.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../running.html">Worked Examples</a></li><li class="breadcrumb-item"><a href="../tutorials/02-map-tiles.html">Example 2: Map the Tile Grid</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Designing Humanitarian Mapping Projects in Canada</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/01-understanding-the-problem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Understanding the Problem</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/02-mapping-platforms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Understanding the Mapping Platforms</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/03-purpose-and-scope.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Purpose and Scope of the Methodology</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/04-before-you-begin.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Before You Begin</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/05-methodological-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Methodological Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/step-0-data-acquisition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step 0: Data Acquisition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/step-1-data-preparation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step 1: Data Preparation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/step-2-mapping-gap-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step 2: Mapping Gap Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../guide/step-3/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Step 3: Mapping Project Design</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Step 3: Mapping Project Design">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/step-3/a-territorial-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step A: Territorial Assessment</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/step-3/b-direct-mapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step B: Direct Mapping</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/step-3/c-community-consent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step C: Indigenous Territories and Community Consent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/step-3/d-parks-forests-water.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step D: Parks, Forests and Water Bodies</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/step-3/e-existing-osm-coverage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step E: Existing OpenStreetMap Coverage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/step-3/f-empty-land.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step F: Empty Land</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/step-3/g-geometric-refinement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step G: Geometric Refinement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/step-3/h-imagery-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step H: Imagery Assessment</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/step-3/i-project-division.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Step I: Project Division and Configuration</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/10-from-evidence-to-projects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10. From Geographic Evidence to Humanitarian Mapping Projects</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../guide/11-navigating-this-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11. Navigating This Guide</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../sources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Sources</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Worked Examples</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../running.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to Run the Code</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tutorials/01-tile-grid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example 1: From Coordinates to Map Tiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tutorials/02-map-tiles.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Example 2: Map the Tile Grid</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#step-0-install-the-mapping-packages" id="toc-step-0-install-the-mapping-packages" class="nav-link active" data-scroll-target="#step-0-install-the-mapping-packages">Step 0: Install the Mapping Packages</a></li>
+  <li><a href="#step-1-rebuild-the-tile-list" id="toc-step-1-rebuild-the-tile-list" class="nav-link" data-scroll-target="#step-1-rebuild-the-tile-list">Step 1: Rebuild the Tile List</a></li>
+  <li><a href="#step-2-turn-each-tile-into-a-polygon" id="toc-step-2-turn-each-tile-into-a-polygon" class="nav-link" data-scroll-target="#step-2-turn-each-tile-into-a-polygon">Step 2: Turn Each Tile into a Polygon</a></li>
+  <li><a href="#step-3-measure-the-tiles-on-the-ground" id="toc-step-3-measure-the-tiles-on-the-ground" class="nav-link" data-scroll-target="#step-3-measure-the-tiles-on-the-ground">Step 3: Measure the Tiles on the Ground</a></li>
+  <li><a href="#step-4-put-the-grid-on-an-interactive-map" id="toc-step-4-put-the-grid-on-an-interactive-map" class="nav-link" data-scroll-target="#step-4-put-the-grid-on-an-interactive-map">Step 4: Put the Grid on an Interactive Map</a></li>
+  <li><a href="#step-5-save-the-grid-for-other-tools" id="toc-step-5-save-the-grid-for-other-tools" class="nav-link" data-scroll-target="#step-5-save-the-grid-for-other-tools">Step 5: Save the Grid for Other Tools</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/sophiachen-geo/crc-mapswipe/blob/main/tutorials/02-map-tiles.ipynb" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/sophiachen-geo/crc-mapswipe/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../running.html">Worked Examples</a></li><li class="breadcrumb-item"><a href="../tutorials/02-map-tiles.html">Example 2: Map the Tile Grid</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Example 2: Map the Tile Grid</h1>
+</div>
+
+<div>
+  <div class="description">
+    Turn tile numbers into polygons, measure them on the ground, and draw them on an interactive map.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="run-buttons" role="group" aria-label="Run this notebook"><span class="run-label">Run this page:</span><a class="run-btn" href="https://colab.research.google.com/github/sophiachen-geo/crc-mapswipe/blob/main/tutorials/02-map-tiles.ipynb" target="_blank" rel="noopener"><i class="bi bi-google" aria-hidden="true"></i>Open in Colab</a><a class="run-btn" href="https://mybinder.org/v2/gh/sophiachen-geo/crc-mapswipe/main?labpath=tutorials%2F02-map-tiles.ipynb" target="_blank" rel="noopener"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i>Launch Binder</a><a class="run-btn" href="../tutorials/02-map-tiles.ipynb" download=""><i class="bi bi-download" aria-hidden="true"></i>Download notebook</a></div>
+<p><a href="../tutorials/01-tile-grid.html">Example 1</a> produced a table of tile numbers. Numbers are hard to check by eye, so here you turn each tile into a polygon and draw the whole grid over satellite imagery.</p>
+<p><strong>You will learn to</strong></p>
+<ul>
+<li>convert a tile number back into its corner coordinates</li>
+<li>build a GeoDataFrame of tile polygons</li>
+<li>measure the tiles in metres and put them on an interactive map</li>
+</ul>
+<section id="step-0-install-the-mapping-packages" class="level2">
+<h2 class="anchored" data-anchor-id="step-0-install-the-mapping-packages">Step 0: Install the Mapping Packages</h2>
+<p>Binder installs everything in advance. Colab and your own computer may be missing a package or two; this line installs only what’s missing, so it is safe to run every time.</p>
+<div id="cell-03" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>pip install <span class="op">-</span>q geopandas folium mapclassify</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="step-1-rebuild-the-tile-list" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-rebuild-the-tile-list">Step 1: Rebuild the Tile List</h2>
+<p>Each example runs on its own, so this step repeats the area and the two functions from example 1. Expand the code to see them, or change the area here.</p>
+<div id="cell-05" class="cell" data-execution_count="2">
+<details class="code-fold">
+<summary>Area and functions from example 1</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Area of interest: west, south, east, north edges in degrees (longitude / latitude)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>WEST, SOUTH, EAST, NORTH <span class="op">=</span> <span class="op">-</span><span class="fl">73.5620</span>, <span class="fl">45.5000</span>, <span class="op">-</span><span class="fl">73.5480</span>, <span class="fl">45.5100</span>   <span class="co"># part of Old Montreal</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>ZOOM <span class="op">=</span> <span class="dv">18</span>   <span class="co"># zoom level of the tiles</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lonlat_to_tile(lon, lat, zoom):</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Return the (x, y) tile containing a point, in the XYZ / Web Mercator grid."""</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="dv">2</span> <span class="op">**</span> zoom                                   <span class="co"># tiles per side at this zoom</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> <span class="bu">int</span>((lon <span class="op">+</span> <span class="fl">180.0</span>) <span class="op">/</span> <span class="fl">360.0</span> <span class="op">*</span> n)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    y <span class="op">=</span> <span class="bu">int</span>((<span class="fl">1.0</span> <span class="op">-</span> math.asinh(math.tan(math.radians(lat))) <span class="op">/</span> math.pi) <span class="op">/</span> <span class="fl">2.0</span> <span class="op">*</span> n)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x, y</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tiles_in_bbox(west, south, east, north, zoom):</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Every tile covering a bounding box, as a table of zoom, x and y."""</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    x_min, y_min <span class="op">=</span> lonlat_to_tile(west, north, zoom)   <span class="co"># top-left corner</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    x_max, y_max <span class="op">=</span> lonlat_to_tile(east, south, zoom)   <span class="co"># bottom-right corner</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame(</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>        [{<span class="st">"zoom"</span>: zoom, <span class="st">"x"</span>: x, <span class="st">"y"</span>: y}</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>         <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(x_min, x_max <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>         <span class="cf">for</span> y <span class="kw">in</span> <span class="bu">range</span>(y_min, y_max <span class="op">+</span> <span class="dv">1</span>)]</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>tiles <span class="op">=</span> tiles_in_bbox(WEST, SOUTH, EAST, NORTH, ZOOM)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(tiles)<span class="sc">}</span><span class="ss"> tiles at zoom </span><span class="sc">{</span>ZOOM<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>121 tiles at zoom 18</code></pre>
+</div>
+</div>
+</section>
+<section id="step-2-turn-each-tile-into-a-polygon" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-turn-each-tile-into-a-polygon">Step 2: Turn Each Tile into a Polygon</h2>
+<p>Running the formula from example 1 backwards gives the longitude/latitude of a tile’s <strong>north-west</strong> (top-left) corner. The south-east corner is the north-west corner of the next tile diagonally, <code>(x + 1, y + 1)</code>.</p>
+<div id="cell-07" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> shapely.geometry <span class="im">import</span> box</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tile_corner(x, y, zoom):</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Longitude/latitude of a tile's north-west (top-left) corner."""</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="dv">2</span> <span class="op">**</span> zoom</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    lon <span class="op">=</span> x <span class="op">/</span> n <span class="op">*</span> <span class="fl">360.0</span> <span class="op">-</span> <span class="fl">180.0</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    lat <span class="op">=</span> math.degrees(math.atan(math.sinh(math.pi <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> y <span class="op">/</span> n))))</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> lon, lat</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tile_polygon(x, y, zoom):</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""The tile as a rectangle in longitude/latitude."""</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    west, north <span class="op">=</span> tile_corner(x, y, zoom)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    east, south <span class="op">=</span> tile_corner(x <span class="op">+</span> <span class="dv">1</span>, y <span class="op">+</span> <span class="dv">1</span>, zoom)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> box(west, south, east, north)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> gpd.GeoDataFrame(</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    tiles,</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    geometry<span class="op">=</span>[tile_polygon(x, y, z) <span class="cf">for</span> z, x, y <span class="kw">in</span> <span class="bu">zip</span>(tiles[<span class="st">"zoom"</span>], tiles[<span class="st">"x"</span>], tiles[<span class="st">"y"</span>])],</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    crs<span class="op">=</span><span class="st">"EPSG:4326"</span>,</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>grid[<span class="st">"tile_id"</span>] <span class="op">=</span> grid[<span class="st">"zoom"</span>].astype(<span class="bu">str</span>) <span class="op">+</span> <span class="st">"/"</span> <span class="op">+</span> grid[<span class="st">"x"</span>].astype(<span class="bu">str</span>) <span class="op">+</span> <span class="st">"/"</span> <span class="op">+</span> grid[<span class="st">"y"</span>].astype(<span class="bu">str</span>)</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>grid.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">zoom</th>
+<th data-quarto-table-cell-role="th">x</th>
+<th data-quarto-table-cell-role="th">y</th>
+<th data-quarto-table-cell-role="th">geometry</th>
+<th data-quarto-table-cell-role="th">tile_id</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>18</td>
+<td>77505</td>
+<td>93772</td>
+<td>POLYGON ((-73.56171 45.50923, -73.56171 45.510...</td>
+<td>18/77505/93772</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>18</td>
+<td>77505</td>
+<td>93773</td>
+<td>POLYGON ((-73.56171 45.50827, -73.56171 45.509...</td>
+<td>18/77505/93773</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>18</td>
+<td>77505</td>
+<td>93774</td>
+<td>POLYGON ((-73.56171 45.50731, -73.56171 45.508...</td>
+<td>18/77505/93774</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>18</td>
+<td>77505</td>
+<td>93775</td>
+<td>POLYGON ((-73.56171 45.50635, -73.56171 45.507...</td>
+<td>18/77505/93775</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>18</td>
+<td>77505</td>
+<td>93776</td>
+<td>POLYGON ((-73.56171 45.50538, -73.56171 45.506...</td>
+<td>18/77505/93776</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="step-3-measure-the-tiles-on-the-ground" class="level2">
+<h2 class="anchored" data-anchor-id="step-3-measure-the-tiles-on-the-ground">Step 3: Measure the Tiles on the Ground</h2>
+<p>Degrees are not metres. To measure, project the polygons to the local UTM zone, which <code>estimate_utm_crs()</code> picks from the data, and take the square root of each tile’s area.</p>
+<div id="cell-09" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>local <span class="op">=</span> grid.to_crs(grid.estimate_utm_crs())</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>grid[<span class="st">"side_m"</span>] <span class="op">=</span> (local.area <span class="op">**</span> <span class="fl">0.5</span>).<span class="bu">round</span>(<span class="dv">1</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Projected to: </span><span class="sc">{</span>local<span class="sc">.</span>crs<span class="sc">.</span>name<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>grid[<span class="st">"side_m"</span>].describe()[[<span class="st">"mean"</span>, <span class="st">"min"</span>, <span class="st">"max"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Projected to: WGS 84 / UTM zone 18N</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<pre><code>mean    107.1
+min     107.1
+max     107.1
+Name: side_m, dtype: float64</code></pre>
+</div>
+</div>
+<p>Web Mercator stretches the map towards the poles, so a tile covers less ground the farther it is from the equator. At zoom 18 a tile is about 153 m wide at the equator; the measurement above shows how much smaller it is at your latitude.</p>
+</section>
+<section id="step-4-put-the-grid-on-an-interactive-map" class="level2">
+<h2 class="anchored" data-anchor-id="step-4-put-the-grid-on-an-interactive-map">Step 4: Put the Grid on an Interactive Map</h2>
+<p><code>explore()</code> draws a GeoDataFrame on a Leaflet web map. Hover over a tile to see its address and size; drag and zoom to compare the grid with the imagery.</p>
+<div id="cell-12" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>grid.explore(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    tiles<span class="op">=</span><span class="st">"Esri.WorldImagery"</span>,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    tooltip<span class="op">=</span>[<span class="st">"tile_id"</span>, <span class="st">"side_m"</span>],</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    style_kwds<span class="op">=</span>{<span class="st">"color"</span>: <span class="st">"#ffd400"</span>, <span class="st">"weight"</span>: <span class="fl">1.5</span>, <span class="st">"fillOpacity"</span>: <span class="fl">0.05</span>},</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div style="width:100%;"><div style="position:relative;width:100%;height:0;padding-bottom:60%;"><span style="color:#565656">Make this Notebook Trusted to load map: File -&gt; Trust Notebook</span><iframe srcdoc="<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot; />
+    <script src=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js&quot;></script>
+    <script src=&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;></script>
+    <script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js&quot;></script>
+    <script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js&quot;></script>
+    <link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css&quot;/>
+    <link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css&quot;/>
+    <link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css&quot;/>
+    <link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css&quot;/>
+    <link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css&quot;/>
+    
+            <meta name=&quot;viewport&quot; content=&quot;width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; />
+            <style>
+                #map_6ab717ebabe034ef2a4beb755f7e6171 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix=&quot;glyphicon&quot;)). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:&quot;\2a&quot;;}
+.glyphicon-plus:before{content:&quot;\2b&quot;;}
+.glyphicon-euro:before{content:&quot;\20ac&quot;;}
+.glyphicon-minus:before{content:&quot;\2212&quot;;}
+.glyphicon-cloud:before{content:&quot;\2601&quot;;}
+.glyphicon-envelope:before{content:&quot;\2709&quot;;}
+.glyphicon-pencil:before{content:&quot;\270f&quot;;}
+.glyphicon-glass:before{content:&quot;\e001&quot;;}
+.glyphicon-music:before{content:&quot;\e002&quot;;}
+.glyphicon-search:before{content:&quot;\e003&quot;;}
+.glyphicon-heart:before{content:&quot;\e005&quot;;}
+.glyphicon-star:before{content:&quot;\e006&quot;;}
+.glyphicon-star-empty:before{content:&quot;\e007&quot;;}
+.glyphicon-user:before{content:&quot;\e008&quot;;}
+.glyphicon-film:before{content:&quot;\e009&quot;;}
+.glyphicon-th-large:before{content:&quot;\e010&quot;;}
+.glyphicon-th:before{content:&quot;\e011&quot;;}
+.glyphicon-th-list:before{content:&quot;\e012&quot;;}
+.glyphicon-ok:before{content:&quot;\e013&quot;;}
+.glyphicon-remove:before{content:&quot;\e014&quot;;}
+.glyphicon-zoom-in:before{content:&quot;\e015&quot;;}
+.glyphicon-zoom-out:before{content:&quot;\e016&quot;;}
+.glyphicon-off:before{content:&quot;\e017&quot;;}
+.glyphicon-signal:before{content:&quot;\e018&quot;;}
+.glyphicon-cog:before{content:&quot;\e019&quot;;}
+.glyphicon-trash:before{content:&quot;\e020&quot;;}
+.glyphicon-home:before{content:&quot;\e021&quot;;}
+.glyphicon-file:before{content:&quot;\e022&quot;;}
+.glyphicon-time:before{content:&quot;\e023&quot;;}
+.glyphicon-road:before{content:&quot;\e024&quot;;}
+.glyphicon-download-alt:before{content:&quot;\e025&quot;;}
+.glyphicon-download:before{content:&quot;\e026&quot;;}
+.glyphicon-upload:before{content:&quot;\e027&quot;;}
+.glyphicon-inbox:before{content:&quot;\e028&quot;;}
+.glyphicon-play-circle:before{content:&quot;\e029&quot;;}
+.glyphicon-repeat:before{content:&quot;\e030&quot;;}
+.glyphicon-refresh:before{content:&quot;\e031&quot;;}
+.glyphicon-list-alt:before{content:&quot;\e032&quot;;}
+.glyphicon-flag:before{content:&quot;\e034&quot;;}
+.glyphicon-headphones:before{content:&quot;\e035&quot;;}
+.glyphicon-volume-off:before{content:&quot;\e036&quot;;}
+.glyphicon-volume-down:before{content:&quot;\e037&quot;;}
+.glyphicon-volume-up:before{content:&quot;\e038&quot;;}
+.glyphicon-qrcode:before{content:&quot;\e039&quot;;}
+.glyphicon-barcode:before{content:&quot;\e040&quot;;}
+.glyphicon-tag:before{content:&quot;\e041&quot;;}
+.glyphicon-tags:before{content:&quot;\e042&quot;;}
+.glyphicon-book:before{content:&quot;\e043&quot;;}
+.glyphicon-print:before{content:&quot;\e045&quot;;}
+.glyphicon-font:before{content:&quot;\e047&quot;;}
+.glyphicon-bold:before{content:&quot;\e048&quot;;}
+.glyphicon-italic:before{content:&quot;\e049&quot;;}
+.glyphicon-text-height:before{content:&quot;\e050&quot;;}
+.glyphicon-text-width:before{content:&quot;\e051&quot;;}
+.glyphicon-align-left:before{content:&quot;\e052&quot;;}
+.glyphicon-align-center:before{content:&quot;\e053&quot;;}
+.glyphicon-align-right:before{content:&quot;\e054&quot;;}
+.glyphicon-align-justify:before{content:&quot;\e055&quot;;}
+.glyphicon-list:before{content:&quot;\e056&quot;;}
+.glyphicon-indent-left:before{content:&quot;\e057&quot;;}
+.glyphicon-indent-right:before{content:&quot;\e058&quot;;}
+.glyphicon-facetime-video:before{content:&quot;\e059&quot;;}
+.glyphicon-picture:before{content:&quot;\e060&quot;;}
+.glyphicon-map-marker:before{content:&quot;\e062&quot;;}
+.glyphicon-adjust:before{content:&quot;\e063&quot;;}
+.glyphicon-tint:before{content:&quot;\e064&quot;;}
+.glyphicon-edit:before{content:&quot;\e065&quot;;}
+.glyphicon-share:before{content:&quot;\e066&quot;;}
+.glyphicon-check:before{content:&quot;\e067&quot;;}
+.glyphicon-move:before{content:&quot;\e068&quot;;}
+.glyphicon-step-backward:before{content:&quot;\e069&quot;;}
+.glyphicon-fast-backward:before{content:&quot;\e070&quot;;}
+.glyphicon-backward:before{content:&quot;\e071&quot;;}
+.glyphicon-play:before{content:&quot;\e072&quot;;}
+.glyphicon-pause:before{content:&quot;\e073&quot;;}
+.glyphicon-stop:before{content:&quot;\e074&quot;;}
+.glyphicon-forward:before{content:&quot;\e075&quot;;}
+.glyphicon-fast-forward:before{content:&quot;\e076&quot;;}
+.glyphicon-step-forward:before{content:&quot;\e077&quot;;}
+.glyphicon-eject:before{content:&quot;\e078&quot;;}
+.glyphicon-chevron-left:before{content:&quot;\e079&quot;;}
+.glyphicon-chevron-right:before{content:&quot;\e080&quot;;}
+.glyphicon-plus-sign:before{content:&quot;\e081&quot;;}
+.glyphicon-minus-sign:before{content:&quot;\e082&quot;;}
+.glyphicon-remove-sign:before{content:&quot;\e083&quot;;}
+.glyphicon-ok-sign:before{content:&quot;\e084&quot;;}
+.glyphicon-question-sign:before{content:&quot;\e085&quot;;}
+.glyphicon-info-sign:before{content:&quot;\e086&quot;;}
+.glyphicon-screenshot:before{content:&quot;\e087&quot;;}
+.glyphicon-remove-circle:before{content:&quot;\e088&quot;;}
+.glyphicon-ok-circle:before{content:&quot;\e089&quot;;}
+.glyphicon-ban-circle:before{content:&quot;\e090&quot;;}
+.glyphicon-arrow-left:before{content:&quot;\e091&quot;;}
+.glyphicon-arrow-right:before{content:&quot;\e092&quot;;}
+.glyphicon-arrow-up:before{content:&quot;\e093&quot;;}
+.glyphicon-arrow-down:before{content:&quot;\e094&quot;;}
+.glyphicon-share-alt:before{content:&quot;\e095&quot;;}
+.glyphicon-resize-full:before{content:&quot;\e096&quot;;}
+.glyphicon-resize-small:before{content:&quot;\e097&quot;;}
+.glyphicon-exclamation-sign:before{content:&quot;\e101&quot;;}
+.glyphicon-gift:before{content:&quot;\e102&quot;;}
+.glyphicon-leaf:before{content:&quot;\e103&quot;;}
+.glyphicon-eye-open:before{content:&quot;\e105&quot;;}
+.glyphicon-eye-close:before{content:&quot;\e106&quot;;}
+.glyphicon-warning-sign:before{content:&quot;\e107&quot;;}
+.glyphicon-plane:before{content:&quot;\e108&quot;;}
+.glyphicon-random:before{content:&quot;\e110&quot;;}
+.glyphicon-comment:before{content:&quot;\e111&quot;;}
+.glyphicon-magnet:before{content:&quot;\e112&quot;;}
+.glyphicon-chevron-up:before{content:&quot;\e113&quot;;}
+.glyphicon-chevron-down:before{content:&quot;\e114&quot;;}
+.glyphicon-retweet:before{content:&quot;\e115&quot;;}
+.glyphicon-shopping-cart:before{content:&quot;\e116&quot;;}
+.glyphicon-folder-close:before{content:&quot;\e117&quot;;}
+.glyphicon-folder-open:before{content:&quot;\e118&quot;;}
+.glyphicon-resize-vertical:before{content:&quot;\e119&quot;;}
+.glyphicon-resize-horizontal:before{content:&quot;\e120&quot;;}
+.glyphicon-hdd:before{content:&quot;\e121&quot;;}
+.glyphicon-bullhorn:before{content:&quot;\e122&quot;;}
+.glyphicon-certificate:before{content:&quot;\e124&quot;;}
+.glyphicon-thumbs-up:before{content:&quot;\e125&quot;;}
+.glyphicon-thumbs-down:before{content:&quot;\e126&quot;;}
+.glyphicon-hand-right:before{content:&quot;\e127&quot;;}
+.glyphicon-hand-left:before{content:&quot;\e128&quot;;}
+.glyphicon-hand-up:before{content:&quot;\e129&quot;;}
+.glyphicon-hand-down:before{content:&quot;\e130&quot;;}
+.glyphicon-circle-arrow-right:before{content:&quot;\e131&quot;;}
+.glyphicon-circle-arrow-left:before{content:&quot;\e132&quot;;}
+.glyphicon-circle-arrow-up:before{content:&quot;\e133&quot;;}
+.glyphicon-circle-arrow-down:before{content:&quot;\e134&quot;;}
+.glyphicon-globe:before{content:&quot;\e135&quot;;}
+.glyphicon-tasks:before{content:&quot;\e137&quot;;}
+.glyphicon-filter:before{content:&quot;\e138&quot;;}
+.glyphicon-fullscreen:before{content:&quot;\e140&quot;;}
+.glyphicon-dashboard:before{content:&quot;\e141&quot;;}
+.glyphicon-heart-empty:before{content:&quot;\e143&quot;;}
+.glyphicon-link:before{content:&quot;\e144&quot;;}
+.glyphicon-phone:before{content:&quot;\e145&quot;;}
+.glyphicon-usd:before{content:&quot;\e148&quot;;}
+.glyphicon-gbp:before{content:&quot;\e149&quot;;}
+.glyphicon-sort:before{content:&quot;\e150&quot;;}
+.glyphicon-sort-by-alphabet:before{content:&quot;\e151&quot;;}
+.glyphicon-sort-by-alphabet-alt:before{content:&quot;\e152&quot;;}
+.glyphicon-sort-by-order:before{content:&quot;\e153&quot;;}
+.glyphicon-sort-by-order-alt:before{content:&quot;\e154&quot;;}
+.glyphicon-sort-by-attributes:before{content:&quot;\e155&quot;;}
+.glyphicon-sort-by-attributes-alt:before{content:&quot;\e156&quot;;}
+.glyphicon-unchecked:before{content:&quot;\e157&quot;;}
+.glyphicon-expand:before{content:&quot;\e158&quot;;}
+.glyphicon-collapse-down:before{content:&quot;\e159&quot;;}
+.glyphicon-collapse-up:before{content:&quot;\e160&quot;;}
+.glyphicon-log-in:before{content:&quot;\e161&quot;;}
+.glyphicon-flash:before{content:&quot;\e162&quot;;}
+.glyphicon-log-out:before{content:&quot;\e163&quot;;}
+.glyphicon-new-window:before{content:&quot;\e164&quot;;}
+.glyphicon-record:before{content:&quot;\e165&quot;;}
+.glyphicon-save:before{content:&quot;\e166&quot;;}
+.glyphicon-open:before{content:&quot;\e167&quot;;}
+.glyphicon-saved:before{content:&quot;\e168&quot;;}
+.glyphicon-import:before{content:&quot;\e169&quot;;}
+.glyphicon-export:before{content:&quot;\e170&quot;;}
+.glyphicon-send:before{content:&quot;\e171&quot;;}
+.glyphicon-floppy-disk:before{content:&quot;\e172&quot;;}
+.glyphicon-floppy-saved:before{content:&quot;\e173&quot;;}
+.glyphicon-floppy-remove:before{content:&quot;\e174&quot;;}
+.glyphicon-floppy-save:before{content:&quot;\e175&quot;;}
+.glyphicon-floppy-open:before{content:&quot;\e176&quot;;}
+.glyphicon-credit-card:before{content:&quot;\e177&quot;;}
+.glyphicon-transfer:before{content:&quot;\e178&quot;;}
+.glyphicon-cutlery:before{content:&quot;\e179&quot;;}
+.glyphicon-header:before{content:&quot;\e180&quot;;}
+.glyphicon-compressed:before{content:&quot;\e181&quot;;}
+.glyphicon-earphone:before{content:&quot;\e182&quot;;}
+.glyphicon-phone-alt:before{content:&quot;\e183&quot;;}
+.glyphicon-tower:before{content:&quot;\e184&quot;;}
+.glyphicon-stats:before{content:&quot;\e185&quot;;}
+.glyphicon-sd-video:before{content:&quot;\e186&quot;;}
+.glyphicon-hd-video:before{content:&quot;\e187&quot;;}
+.glyphicon-subtitles:before{content:&quot;\e188&quot;;}
+.glyphicon-sound-stereo:before{content:&quot;\e189&quot;;}
+.glyphicon-sound-dolby:before{content:&quot;\e190&quot;;}
+.glyphicon-sound-5-1:before{content:&quot;\e191&quot;;}
+.glyphicon-sound-6-1:before{content:&quot;\e192&quot;;}
+.glyphicon-sound-7-1:before{content:&quot;\e193&quot;;}
+.glyphicon-copyright-mark:before{content:&quot;\e194&quot;;}
+.glyphicon-registration-mark:before{content:&quot;\e195&quot;;}
+.glyphicon-cloud-download:before{content:&quot;\e197&quot;;}
+.glyphicon-cloud-upload:before{content:&quot;\e198&quot;;}
+.glyphicon-tree-conifer:before{content:&quot;\e199&quot;;}
+.glyphicon-tree-deciduous:before{content:&quot;\e200&quot;;}
+.glyphicon-briefcase:before{content:&quot;\1f4bc&quot;;}
+.glyphicon-calendar:before{content:&quot;\1f4c5&quot;;}
+.glyphicon-pushpin:before{content:&quot;\1f4cc&quot;;}
+.glyphicon-paperclip:before{content:&quot;\1f4ce&quot;;}
+.glyphicon-camera:before{content:&quot;\1f4f7&quot;;}
+.glyphicon-lock:before{content:&quot;\1f512&quot;;}
+.glyphicon-bell:before{content:&quot;\1f514&quot;;}
+.glyphicon-bookmark:before{content:&quot;\1f516&quot;;}
+.glyphicon-fire:before{content:&quot;\1f525&quot;;}
+.glyphicon-wrench:before{content:&quot;\1f527&quot;;}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+            <div class=&quot;folium-map&quot; id=&quot;map_6ab717ebabe034ef2a4beb755f7e6171&quot; ></div>
+        
+</body>
+<script>
+    
+    
+            var map_6ab717ebabe034ef2a4beb755f7e6171 = L.map(
+                &quot;map_6ab717ebabe034ef2a4beb755f7e6171&quot;,
+                {
+                    center: [45.50490296785621, -73.55552673339844],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  &quot;zoom&quot;: 10,
+  &quot;zoomControl&quot;: true,
+  &quot;preferCanvas&quot;: false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_6ab717ebabe034ef2a4beb755f7e6171);
+
+            
+
+        
+    
+            var tile_layer_245ac225d6e39ccbe3a918bacefa2fc5 = L.tileLayer(
+                &quot;https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}&quot;,
+                {
+  &quot;minZoom&quot;: 0,
+  &quot;maxZoom&quot;: 18,
+  &quot;maxNativeZoom&quot;: 18,
+  &quot;noWrap&quot;: false,
+  &quot;attribution&quot;: &quot;Tiles \u0026copy; Esri \u0026mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
+  &quot;detectRetina&quot;: false,
+  &quot;tms&quot;: false,
+  &quot;opacity&quot;: 1,
+}
+
+            );
+        
+    
+            tile_layer_245ac225d6e39ccbe3a918bacefa2fc5.addTo(map_6ab717ebabe034ef2a4beb755f7e6171);
+        
+    
+            map_6ab717ebabe034ef2a4beb755f7e6171.fitBounds(
+                [[45.49960939072684, -73.56307983398438], [45.510196544985575, -73.5479736328125]],
+                {}
+            );
+        
+    
+        function geo_json_6f7c54ee1558dffb086596c3b0500449_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {&quot;color&quot;: &quot;#ffd400&quot;, &quot;fillOpacity&quot;: 0.05, &quot;weight&quot;: 1.5};
+            }
+        }
+        function geo_json_6f7c54ee1558dffb086596c3b0500449_highlighter(feature) {
+            switch(feature.id) {
+                default:
+                    return {&quot;fillOpacity&quot;: 0.75};
+            }
+        }
+        function geo_json_6f7c54ee1558dffb086596c3b0500449_pointToLayer(feature, latlng) {
+            var opts = {
+  &quot;stroke&quot;: true,
+  &quot;color&quot;: &quot;#3388ff&quot;,
+  &quot;weight&quot;: 3,
+  &quot;opacity&quot;: 1.0,
+  &quot;lineCap&quot;: &quot;round&quot;,
+  &quot;lineJoin&quot;: &quot;round&quot;,
+  &quot;dashArray&quot;: null,
+  &quot;dashOffset&quot;: null,
+  &quot;fill&quot;: true,
+  &quot;fillColor&quot;: &quot;#3388ff&quot;,
+  &quot;fillOpacity&quot;: 0.2,
+  &quot;fillRule&quot;: &quot;evenodd&quot;,
+  &quot;bubblingMouseEvents&quot;: true,
+  &quot;radius&quot;: 2,
+};
+            
+            let style = geo_json_6f7c54ee1558dffb086596c3b0500449_styler(feature)
+            Object.assign(opts, style)
+            
+            return new L.CircleMarker(latlng, opts)
+        }
+
+        function geo_json_6f7c54ee1558dffb086596c3b0500449_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== &quot;function&quot;) {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+                mouseout: function(e) {
+                    if(typeof e.target.setStyle === &quot;function&quot;){
+                            geo_json_6f7c54ee1558dffb086596c3b0500449.resetStyle(e.target);
+                    }
+                },
+                mouseover: function(e) {
+                    if(typeof e.target.setStyle === &quot;function&quot;){
+                        const highlightStyle = geo_json_6f7c54ee1558dffb086596c3b0500449_highlighter(e.target.feature)
+                        e.target.setStyle(highlightStyle);
+                    }
+                },
+            });
+        };
+        var geo_json_6f7c54ee1558dffb086596c3b0500449 = L.geoJson(null, {
+                onEachFeature: geo_json_6f7c54ee1558dffb086596c3b0500449_onEachFeature,
+            
+                style: geo_json_6f7c54ee1558dffb086596c3b0500449_styler,
+                pointToLayer: geo_json_6f7c54ee1558dffb086596c3b0500449_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_6f7c54ee1558dffb086596c3b0500449_add (data) {
+            geo_json_6f7c54ee1558dffb086596c3b0500449
+                .addData(data);
+        }
+            geo_json_6f7c54ee1558dffb086596c3b0500449_add({&quot;bbox&quot;: [-73.56307983398438, 45.49960939072684, -73.5479736328125, 45.510196544985575], &quot;features&quot;: [{&quot;bbox&quot;: [-73.56307983398438, 45.50923415869289, -73.56170654296875, 45.510196544985575], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56170654296875, 45.50923415869289], [-73.56170654296875, 45.510196544985575], [-73.56307983398438, 45.510196544985575], [-73.56307983398438, 45.50923415869289], [-73.56170654296875, 45.50923415869289]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;0&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77505/93772&quot;, &quot;x&quot;: 77505, &quot;y&quot;: 93772, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56307983398438, 45.508271755944975, -73.56170654296875, 45.50923415869289], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56170654296875, 45.508271755944975], [-73.56170654296875, 45.50923415869289], [-73.56307983398438, 45.50923415869289], [-73.56307983398438, 45.508271755944975], [-73.56170654296875, 45.508271755944975]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;1&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77505/93773&quot;, &quot;x&quot;: 77505, &quot;y&quot;: 93773, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56307983398438, 45.50730933674182, -73.56170654296875, 45.508271755944975], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56170654296875, 45.50730933674182], [-73.56170654296875, 45.508271755944975], [-73.56307983398438, 45.508271755944975], [-73.56307983398438, 45.50730933674182], [-73.56170654296875, 45.50730933674182]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;2&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77505/93774&quot;, &quot;x&quot;: 77505, &quot;y&quot;: 93774, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56307983398438, 45.50634690108341, -73.56170654296875, 45.50730933674182], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56170654296875, 45.50634690108341], [-73.56170654296875, 45.50730933674182], [-73.56307983398438, 45.50730933674182], [-73.56307983398438, 45.50634690108341], [-73.56170654296875, 45.50634690108341]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;3&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77505/93775&quot;, &quot;x&quot;: 77505, &quot;y&quot;: 93775, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56307983398438, 45.50538444896976, -73.56170654296875, 45.50634690108341], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56170654296875, 45.50538444896976], [-73.56170654296875, 45.50634690108341], [-73.56307983398438, 45.50634690108341], [-73.56307983398438, 45.50538444896976], [-73.56170654296875, 45.50538444896976]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;4&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77505/93776&quot;, &quot;x&quot;: 77505, &quot;y&quot;: 93776, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56307983398438, 45.50442198040083, -73.56170654296875, 45.50538444896976], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56170654296875, 45.50442198040083], [-73.56170654296875, 45.50538444896976], [-73.56307983398438, 45.50538444896976], [-73.56307983398438, 45.50442198040083], [-73.56170654296875, 45.50442198040083]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;5&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77505/93777&quot;, &quot;x&quot;: 77505, &quot;y&quot;: 93777, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56307983398438, 45.50345949537662, -73.56170654296875, 45.50442198040083], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56170654296875, 45.50345949537662], [-73.56170654296875, 45.50442198040083], [-73.56307983398438, 45.50442198040083], [-73.56307983398438, 45.50345949537662], [-73.56170654296875, 45.50345949537662]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;6&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77505/93778&quot;, &quot;x&quot;: 77505, &quot;y&quot;: 93778, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56307983398438, 45.502496993897125, -73.56170654296875, 45.50345949537662], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56170654296875, 45.502496993897125], [-73.56170654296875, 45.50345949537662], [-73.56307983398438, 45.50345949537662], [-73.56307983398438, 45.502496993897125], [-73.56170654296875, 45.502496993897125]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;7&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77505/93779&quot;, &quot;x&quot;: 77505, &quot;y&quot;: 93779, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56307983398438, 45.50153447596234, -73.56170654296875, 45.502496993897125], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56170654296875, 45.50153447596234], [-73.56170654296875, 45.502496993897125], [-73.56307983398438, 45.502496993897125], [-73.56307983398438, 45.50153447596234], [-73.56170654296875, 45.50153447596234]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;8&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77505/93780&quot;, &quot;x&quot;: 77505, &quot;y&quot;: 93780, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56307983398438, 45.50057194157224, -73.56170654296875, 45.50153447596234], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56170654296875, 45.50057194157224], [-73.56170654296875, 45.50153447596234], [-73.56307983398438, 45.50153447596234], [-73.56307983398438, 45.50057194157224], [-73.56170654296875, 45.50057194157224]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;9&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77505/93781&quot;, &quot;x&quot;: 77505, &quot;y&quot;: 93781, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56307983398438, 45.49960939072684, -73.56170654296875, 45.50057194157224], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56170654296875, 45.49960939072684], [-73.56170654296875, 45.50057194157224], [-73.56307983398438, 45.50057194157224], [-73.56307983398438, 45.49960939072684], [-73.56170654296875, 45.49960939072684]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;10&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77505/93782&quot;, &quot;x&quot;: 77505, &quot;y&quot;: 93782, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56170654296875, 45.50923415869289, -73.56033325195312, 45.510196544985575], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56033325195312, 45.50923415869289], [-73.56033325195312, 45.510196544985575], [-73.56170654296875, 45.510196544985575], [-73.56170654296875, 45.50923415869289], [-73.56033325195312, 45.50923415869289]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;11&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77506/93772&quot;, &quot;x&quot;: 77506, &quot;y&quot;: 93772, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56170654296875, 45.508271755944975, -73.56033325195312, 45.50923415869289], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56033325195312, 45.508271755944975], [-73.56033325195312, 45.50923415869289], [-73.56170654296875, 45.50923415869289], [-73.56170654296875, 45.508271755944975], [-73.56033325195312, 45.508271755944975]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;12&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77506/93773&quot;, &quot;x&quot;: 77506, &quot;y&quot;: 93773, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56170654296875, 45.50730933674182, -73.56033325195312, 45.508271755944975], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56033325195312, 45.50730933674182], [-73.56033325195312, 45.508271755944975], [-73.56170654296875, 45.508271755944975], [-73.56170654296875, 45.50730933674182], [-73.56033325195312, 45.50730933674182]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;13&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77506/93774&quot;, &quot;x&quot;: 77506, &quot;y&quot;: 93774, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56170654296875, 45.50634690108341, -73.56033325195312, 45.50730933674182], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56033325195312, 45.50634690108341], [-73.56033325195312, 45.50730933674182], [-73.56170654296875, 45.50730933674182], [-73.56170654296875, 45.50634690108341], [-73.56033325195312, 45.50634690108341]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;14&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77506/93775&quot;, &quot;x&quot;: 77506, &quot;y&quot;: 93775, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56170654296875, 45.50538444896976, -73.56033325195312, 45.50634690108341], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56033325195312, 45.50538444896976], [-73.56033325195312, 45.50634690108341], [-73.56170654296875, 45.50634690108341], [-73.56170654296875, 45.50538444896976], [-73.56033325195312, 45.50538444896976]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;15&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77506/93776&quot;, &quot;x&quot;: 77506, &quot;y&quot;: 93776, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56170654296875, 45.50442198040083, -73.56033325195312, 45.50538444896976], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56033325195312, 45.50442198040083], [-73.56033325195312, 45.50538444896976], [-73.56170654296875, 45.50538444896976], [-73.56170654296875, 45.50442198040083], [-73.56033325195312, 45.50442198040083]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;16&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77506/93777&quot;, &quot;x&quot;: 77506, &quot;y&quot;: 93777, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56170654296875, 45.50345949537662, -73.56033325195312, 45.50442198040083], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56033325195312, 45.50345949537662], [-73.56033325195312, 45.50442198040083], [-73.56170654296875, 45.50442198040083], [-73.56170654296875, 45.50345949537662], [-73.56033325195312, 45.50345949537662]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;17&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77506/93778&quot;, &quot;x&quot;: 77506, &quot;y&quot;: 93778, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56170654296875, 45.502496993897125, -73.56033325195312, 45.50345949537662], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56033325195312, 45.502496993897125], [-73.56033325195312, 45.50345949537662], [-73.56170654296875, 45.50345949537662], [-73.56170654296875, 45.502496993897125], [-73.56033325195312, 45.502496993897125]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;18&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77506/93779&quot;, &quot;x&quot;: 77506, &quot;y&quot;: 93779, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56170654296875, 45.50153447596234, -73.56033325195312, 45.502496993897125], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56033325195312, 45.50153447596234], [-73.56033325195312, 45.502496993897125], [-73.56170654296875, 45.502496993897125], [-73.56170654296875, 45.50153447596234], [-73.56033325195312, 45.50153447596234]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;19&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77506/93780&quot;, &quot;x&quot;: 77506, &quot;y&quot;: 93780, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56170654296875, 45.50057194157224, -73.56033325195312, 45.50153447596234], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56033325195312, 45.50057194157224], [-73.56033325195312, 45.50153447596234], [-73.56170654296875, 45.50153447596234], [-73.56170654296875, 45.50057194157224], [-73.56033325195312, 45.50057194157224]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;20&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77506/93781&quot;, &quot;x&quot;: 77506, &quot;y&quot;: 93781, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56170654296875, 45.49960939072684, -73.56033325195312, 45.50057194157224], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.56033325195312, 45.49960939072684], [-73.56033325195312, 45.50057194157224], [-73.56170654296875, 45.50057194157224], [-73.56170654296875, 45.49960939072684], [-73.56033325195312, 45.49960939072684]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;21&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77506/93782&quot;, &quot;x&quot;: 77506, &quot;y&quot;: 93782, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56033325195312, 45.50923415869289, -73.5589599609375, 45.510196544985575], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5589599609375, 45.50923415869289], [-73.5589599609375, 45.510196544985575], [-73.56033325195312, 45.510196544985575], [-73.56033325195312, 45.50923415869289], [-73.5589599609375, 45.50923415869289]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;22&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77507/93772&quot;, &quot;x&quot;: 77507, &quot;y&quot;: 93772, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56033325195312, 45.508271755944975, -73.5589599609375, 45.50923415869289], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5589599609375, 45.508271755944975], [-73.5589599609375, 45.50923415869289], [-73.56033325195312, 45.50923415869289], [-73.56033325195312, 45.508271755944975], [-73.5589599609375, 45.508271755944975]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;23&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77507/93773&quot;, &quot;x&quot;: 77507, &quot;y&quot;: 93773, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56033325195312, 45.50730933674182, -73.5589599609375, 45.508271755944975], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5589599609375, 45.50730933674182], [-73.5589599609375, 45.508271755944975], [-73.56033325195312, 45.508271755944975], [-73.56033325195312, 45.50730933674182], [-73.5589599609375, 45.50730933674182]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;24&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77507/93774&quot;, &quot;x&quot;: 77507, &quot;y&quot;: 93774, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56033325195312, 45.50634690108341, -73.5589599609375, 45.50730933674182], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5589599609375, 45.50634690108341], [-73.5589599609375, 45.50730933674182], [-73.56033325195312, 45.50730933674182], [-73.56033325195312, 45.50634690108341], [-73.5589599609375, 45.50634690108341]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;25&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77507/93775&quot;, &quot;x&quot;: 77507, &quot;y&quot;: 93775, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56033325195312, 45.50538444896976, -73.5589599609375, 45.50634690108341], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5589599609375, 45.50538444896976], [-73.5589599609375, 45.50634690108341], [-73.56033325195312, 45.50634690108341], [-73.56033325195312, 45.50538444896976], [-73.5589599609375, 45.50538444896976]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;26&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77507/93776&quot;, &quot;x&quot;: 77507, &quot;y&quot;: 93776, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56033325195312, 45.50442198040083, -73.5589599609375, 45.50538444896976], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5589599609375, 45.50442198040083], [-73.5589599609375, 45.50538444896976], [-73.56033325195312, 45.50538444896976], [-73.56033325195312, 45.50442198040083], [-73.5589599609375, 45.50442198040083]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;27&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77507/93777&quot;, &quot;x&quot;: 77507, &quot;y&quot;: 93777, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56033325195312, 45.50345949537662, -73.5589599609375, 45.50442198040083], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5589599609375, 45.50345949537662], [-73.5589599609375, 45.50442198040083], [-73.56033325195312, 45.50442198040083], [-73.56033325195312, 45.50345949537662], [-73.5589599609375, 45.50345949537662]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;28&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77507/93778&quot;, &quot;x&quot;: 77507, &quot;y&quot;: 93778, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56033325195312, 45.502496993897125, -73.5589599609375, 45.50345949537662], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5589599609375, 45.502496993897125], [-73.5589599609375, 45.50345949537662], [-73.56033325195312, 45.50345949537662], [-73.56033325195312, 45.502496993897125], [-73.5589599609375, 45.502496993897125]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;29&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77507/93779&quot;, &quot;x&quot;: 77507, &quot;y&quot;: 93779, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56033325195312, 45.50153447596234, -73.5589599609375, 45.502496993897125], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5589599609375, 45.50153447596234], [-73.5589599609375, 45.502496993897125], [-73.56033325195312, 45.502496993897125], [-73.56033325195312, 45.50153447596234], [-73.5589599609375, 45.50153447596234]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;30&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77507/93780&quot;, &quot;x&quot;: 77507, &quot;y&quot;: 93780, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56033325195312, 45.50057194157224, -73.5589599609375, 45.50153447596234], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5589599609375, 45.50057194157224], [-73.5589599609375, 45.50153447596234], [-73.56033325195312, 45.50153447596234], [-73.56033325195312, 45.50057194157224], [-73.5589599609375, 45.50057194157224]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;31&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77507/93781&quot;, &quot;x&quot;: 77507, &quot;y&quot;: 93781, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.56033325195312, 45.49960939072684, -73.5589599609375, 45.50057194157224], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5589599609375, 45.49960939072684], [-73.5589599609375, 45.50057194157224], [-73.56033325195312, 45.50057194157224], [-73.56033325195312, 45.49960939072684], [-73.5589599609375, 45.49960939072684]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;32&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77507/93782&quot;, &quot;x&quot;: 77507, &quot;y&quot;: 93782, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.5589599609375, 45.50923415869289, -73.55758666992188, 45.510196544985575], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55758666992188, 45.50923415869289], [-73.55758666992188, 45.510196544985575], [-73.5589599609375, 45.510196544985575], [-73.5589599609375, 45.50923415869289], [-73.55758666992188, 45.50923415869289]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;33&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77508/93772&quot;, &quot;x&quot;: 77508, &quot;y&quot;: 93772, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.5589599609375, 45.508271755944975, -73.55758666992188, 45.50923415869289], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55758666992188, 45.508271755944975], [-73.55758666992188, 45.50923415869289], [-73.5589599609375, 45.50923415869289], [-73.5589599609375, 45.508271755944975], [-73.55758666992188, 45.508271755944975]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;34&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77508/93773&quot;, &quot;x&quot;: 77508, &quot;y&quot;: 93773, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.5589599609375, 45.50730933674182, -73.55758666992188, 45.508271755944975], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55758666992188, 45.50730933674182], [-73.55758666992188, 45.508271755944975], [-73.5589599609375, 45.508271755944975], [-73.5589599609375, 45.50730933674182], [-73.55758666992188, 45.50730933674182]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;35&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77508/93774&quot;, &quot;x&quot;: 77508, &quot;y&quot;: 93774, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.5589599609375, 45.50634690108341, -73.55758666992188, 45.50730933674182], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55758666992188, 45.50634690108341], [-73.55758666992188, 45.50730933674182], [-73.5589599609375, 45.50730933674182], [-73.5589599609375, 45.50634690108341], [-73.55758666992188, 45.50634690108341]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;36&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77508/93775&quot;, &quot;x&quot;: 77508, &quot;y&quot;: 93775, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.5589599609375, 45.50538444896976, -73.55758666992188, 45.50634690108341], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55758666992188, 45.50538444896976], [-73.55758666992188, 45.50634690108341], [-73.5589599609375, 45.50634690108341], [-73.5589599609375, 45.50538444896976], [-73.55758666992188, 45.50538444896976]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;37&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77508/93776&quot;, &quot;x&quot;: 77508, &quot;y&quot;: 93776, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.5589599609375, 45.50442198040083, -73.55758666992188, 45.50538444896976], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55758666992188, 45.50442198040083], [-73.55758666992188, 45.50538444896976], [-73.5589599609375, 45.50538444896976], [-73.5589599609375, 45.50442198040083], [-73.55758666992188, 45.50442198040083]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;38&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77508/93777&quot;, &quot;x&quot;: 77508, &quot;y&quot;: 93777, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.5589599609375, 45.50345949537662, -73.55758666992188, 45.50442198040083], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55758666992188, 45.50345949537662], [-73.55758666992188, 45.50442198040083], [-73.5589599609375, 45.50442198040083], [-73.5589599609375, 45.50345949537662], [-73.55758666992188, 45.50345949537662]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;39&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77508/93778&quot;, &quot;x&quot;: 77508, &quot;y&quot;: 93778, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.5589599609375, 45.502496993897125, -73.55758666992188, 45.50345949537662], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55758666992188, 45.502496993897125], [-73.55758666992188, 45.50345949537662], [-73.5589599609375, 45.50345949537662], [-73.5589599609375, 45.502496993897125], [-73.55758666992188, 45.502496993897125]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;40&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77508/93779&quot;, &quot;x&quot;: 77508, &quot;y&quot;: 93779, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.5589599609375, 45.50153447596234, -73.55758666992188, 45.502496993897125], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55758666992188, 45.50153447596234], [-73.55758666992188, 45.502496993897125], [-73.5589599609375, 45.502496993897125], [-73.5589599609375, 45.50153447596234], [-73.55758666992188, 45.50153447596234]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;41&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77508/93780&quot;, &quot;x&quot;: 77508, &quot;y&quot;: 93780, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.5589599609375, 45.50057194157224, -73.55758666992188, 45.50153447596234], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55758666992188, 45.50057194157224], [-73.55758666992188, 45.50153447596234], [-73.5589599609375, 45.50153447596234], [-73.5589599609375, 45.50057194157224], [-73.55758666992188, 45.50057194157224]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;42&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77508/93781&quot;, &quot;x&quot;: 77508, &quot;y&quot;: 93781, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.5589599609375, 45.49960939072684, -73.55758666992188, 45.50057194157224], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55758666992188, 45.49960939072684], [-73.55758666992188, 45.50057194157224], [-73.5589599609375, 45.50057194157224], [-73.5589599609375, 45.49960939072684], [-73.55758666992188, 45.49960939072684]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;43&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77508/93782&quot;, &quot;x&quot;: 77508, &quot;y&quot;: 93782, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55758666992188, 45.50923415869289, -73.55621337890625, 45.510196544985575], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55621337890625, 45.50923415869289], [-73.55621337890625, 45.510196544985575], [-73.55758666992188, 45.510196544985575], [-73.55758666992188, 45.50923415869289], [-73.55621337890625, 45.50923415869289]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;44&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77509/93772&quot;, &quot;x&quot;: 77509, &quot;y&quot;: 93772, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55758666992188, 45.508271755944975, -73.55621337890625, 45.50923415869289], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55621337890625, 45.508271755944975], [-73.55621337890625, 45.50923415869289], [-73.55758666992188, 45.50923415869289], [-73.55758666992188, 45.508271755944975], [-73.55621337890625, 45.508271755944975]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;45&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77509/93773&quot;, &quot;x&quot;: 77509, &quot;y&quot;: 93773, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55758666992188, 45.50730933674182, -73.55621337890625, 45.508271755944975], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55621337890625, 45.50730933674182], [-73.55621337890625, 45.508271755944975], [-73.55758666992188, 45.508271755944975], [-73.55758666992188, 45.50730933674182], [-73.55621337890625, 45.50730933674182]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;46&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77509/93774&quot;, &quot;x&quot;: 77509, &quot;y&quot;: 93774, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55758666992188, 45.50634690108341, -73.55621337890625, 45.50730933674182], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55621337890625, 45.50634690108341], [-73.55621337890625, 45.50730933674182], [-73.55758666992188, 45.50730933674182], [-73.55758666992188, 45.50634690108341], [-73.55621337890625, 45.50634690108341]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;47&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77509/93775&quot;, &quot;x&quot;: 77509, &quot;y&quot;: 93775, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55758666992188, 45.50538444896976, -73.55621337890625, 45.50634690108341], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55621337890625, 45.50538444896976], [-73.55621337890625, 45.50634690108341], [-73.55758666992188, 45.50634690108341], [-73.55758666992188, 45.50538444896976], [-73.55621337890625, 45.50538444896976]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;48&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77509/93776&quot;, &quot;x&quot;: 77509, &quot;y&quot;: 93776, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55758666992188, 45.50442198040083, -73.55621337890625, 45.50538444896976], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55621337890625, 45.50442198040083], [-73.55621337890625, 45.50538444896976], [-73.55758666992188, 45.50538444896976], [-73.55758666992188, 45.50442198040083], [-73.55621337890625, 45.50442198040083]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;49&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77509/93777&quot;, &quot;x&quot;: 77509, &quot;y&quot;: 93777, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55758666992188, 45.50345949537662, -73.55621337890625, 45.50442198040083], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55621337890625, 45.50345949537662], [-73.55621337890625, 45.50442198040083], [-73.55758666992188, 45.50442198040083], [-73.55758666992188, 45.50345949537662], [-73.55621337890625, 45.50345949537662]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;50&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77509/93778&quot;, &quot;x&quot;: 77509, &quot;y&quot;: 93778, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55758666992188, 45.502496993897125, -73.55621337890625, 45.50345949537662], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55621337890625, 45.502496993897125], [-73.55621337890625, 45.50345949537662], [-73.55758666992188, 45.50345949537662], [-73.55758666992188, 45.502496993897125], [-73.55621337890625, 45.502496993897125]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;51&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77509/93779&quot;, &quot;x&quot;: 77509, &quot;y&quot;: 93779, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55758666992188, 45.50153447596234, -73.55621337890625, 45.502496993897125], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55621337890625, 45.50153447596234], [-73.55621337890625, 45.502496993897125], [-73.55758666992188, 45.502496993897125], [-73.55758666992188, 45.50153447596234], [-73.55621337890625, 45.50153447596234]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;52&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77509/93780&quot;, &quot;x&quot;: 77509, &quot;y&quot;: 93780, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55758666992188, 45.50057194157224, -73.55621337890625, 45.50153447596234], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55621337890625, 45.50057194157224], [-73.55621337890625, 45.50153447596234], [-73.55758666992188, 45.50153447596234], [-73.55758666992188, 45.50057194157224], [-73.55621337890625, 45.50057194157224]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;53&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77509/93781&quot;, &quot;x&quot;: 77509, &quot;y&quot;: 93781, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55758666992188, 45.49960939072684, -73.55621337890625, 45.50057194157224], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55621337890625, 45.49960939072684], [-73.55621337890625, 45.50057194157224], [-73.55758666992188, 45.50057194157224], [-73.55758666992188, 45.49960939072684], [-73.55621337890625, 45.49960939072684]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;54&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77509/93782&quot;, &quot;x&quot;: 77509, &quot;y&quot;: 93782, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55621337890625, 45.50923415869289, -73.55484008789062, 45.510196544985575], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55484008789062, 45.50923415869289], [-73.55484008789062, 45.510196544985575], [-73.55621337890625, 45.510196544985575], [-73.55621337890625, 45.50923415869289], [-73.55484008789062, 45.50923415869289]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;55&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77510/93772&quot;, &quot;x&quot;: 77510, &quot;y&quot;: 93772, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55621337890625, 45.508271755944975, -73.55484008789062, 45.50923415869289], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55484008789062, 45.508271755944975], [-73.55484008789062, 45.50923415869289], [-73.55621337890625, 45.50923415869289], [-73.55621337890625, 45.508271755944975], [-73.55484008789062, 45.508271755944975]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;56&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77510/93773&quot;, &quot;x&quot;: 77510, &quot;y&quot;: 93773, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55621337890625, 45.50730933674182, -73.55484008789062, 45.508271755944975], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55484008789062, 45.50730933674182], [-73.55484008789062, 45.508271755944975], [-73.55621337890625, 45.508271755944975], [-73.55621337890625, 45.50730933674182], [-73.55484008789062, 45.50730933674182]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;57&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77510/93774&quot;, &quot;x&quot;: 77510, &quot;y&quot;: 93774, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55621337890625, 45.50634690108341, -73.55484008789062, 45.50730933674182], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55484008789062, 45.50634690108341], [-73.55484008789062, 45.50730933674182], [-73.55621337890625, 45.50730933674182], [-73.55621337890625, 45.50634690108341], [-73.55484008789062, 45.50634690108341]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;58&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77510/93775&quot;, &quot;x&quot;: 77510, &quot;y&quot;: 93775, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55621337890625, 45.50538444896976, -73.55484008789062, 45.50634690108341], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55484008789062, 45.50538444896976], [-73.55484008789062, 45.50634690108341], [-73.55621337890625, 45.50634690108341], [-73.55621337890625, 45.50538444896976], [-73.55484008789062, 45.50538444896976]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;59&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77510/93776&quot;, &quot;x&quot;: 77510, &quot;y&quot;: 93776, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55621337890625, 45.50442198040083, -73.55484008789062, 45.50538444896976], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55484008789062, 45.50442198040083], [-73.55484008789062, 45.50538444896976], [-73.55621337890625, 45.50538444896976], [-73.55621337890625, 45.50442198040083], [-73.55484008789062, 45.50442198040083]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;60&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77510/93777&quot;, &quot;x&quot;: 77510, &quot;y&quot;: 93777, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55621337890625, 45.50345949537662, -73.55484008789062, 45.50442198040083], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55484008789062, 45.50345949537662], [-73.55484008789062, 45.50442198040083], [-73.55621337890625, 45.50442198040083], [-73.55621337890625, 45.50345949537662], [-73.55484008789062, 45.50345949537662]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;61&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77510/93778&quot;, &quot;x&quot;: 77510, &quot;y&quot;: 93778, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55621337890625, 45.502496993897125, -73.55484008789062, 45.50345949537662], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55484008789062, 45.502496993897125], [-73.55484008789062, 45.50345949537662], [-73.55621337890625, 45.50345949537662], [-73.55621337890625, 45.502496993897125], [-73.55484008789062, 45.502496993897125]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;62&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77510/93779&quot;, &quot;x&quot;: 77510, &quot;y&quot;: 93779, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55621337890625, 45.50153447596234, -73.55484008789062, 45.502496993897125], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55484008789062, 45.50153447596234], [-73.55484008789062, 45.502496993897125], [-73.55621337890625, 45.502496993897125], [-73.55621337890625, 45.50153447596234], [-73.55484008789062, 45.50153447596234]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;63&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77510/93780&quot;, &quot;x&quot;: 77510, &quot;y&quot;: 93780, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55621337890625, 45.50057194157224, -73.55484008789062, 45.50153447596234], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55484008789062, 45.50057194157224], [-73.55484008789062, 45.50153447596234], [-73.55621337890625, 45.50153447596234], [-73.55621337890625, 45.50057194157224], [-73.55484008789062, 45.50057194157224]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;64&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77510/93781&quot;, &quot;x&quot;: 77510, &quot;y&quot;: 93781, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55621337890625, 45.49960939072684, -73.55484008789062, 45.50057194157224], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55484008789062, 45.49960939072684], [-73.55484008789062, 45.50057194157224], [-73.55621337890625, 45.50057194157224], [-73.55621337890625, 45.49960939072684], [-73.55484008789062, 45.49960939072684]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;65&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77510/93782&quot;, &quot;x&quot;: 77510, &quot;y&quot;: 93782, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55484008789062, 45.50923415869289, -73.553466796875, 45.510196544985575], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.553466796875, 45.50923415869289], [-73.553466796875, 45.510196544985575], [-73.55484008789062, 45.510196544985575], [-73.55484008789062, 45.50923415869289], [-73.553466796875, 45.50923415869289]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;66&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77511/93772&quot;, &quot;x&quot;: 77511, &quot;y&quot;: 93772, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55484008789062, 45.508271755944975, -73.553466796875, 45.50923415869289], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.553466796875, 45.508271755944975], [-73.553466796875, 45.50923415869289], [-73.55484008789062, 45.50923415869289], [-73.55484008789062, 45.508271755944975], [-73.553466796875, 45.508271755944975]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;67&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77511/93773&quot;, &quot;x&quot;: 77511, &quot;y&quot;: 93773, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55484008789062, 45.50730933674182, -73.553466796875, 45.508271755944975], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.553466796875, 45.50730933674182], [-73.553466796875, 45.508271755944975], [-73.55484008789062, 45.508271755944975], [-73.55484008789062, 45.50730933674182], [-73.553466796875, 45.50730933674182]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;68&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77511/93774&quot;, &quot;x&quot;: 77511, &quot;y&quot;: 93774, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55484008789062, 45.50634690108341, -73.553466796875, 45.50730933674182], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.553466796875, 45.50634690108341], [-73.553466796875, 45.50730933674182], [-73.55484008789062, 45.50730933674182], [-73.55484008789062, 45.50634690108341], [-73.553466796875, 45.50634690108341]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;69&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77511/93775&quot;, &quot;x&quot;: 77511, &quot;y&quot;: 93775, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55484008789062, 45.50538444896976, -73.553466796875, 45.50634690108341], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.553466796875, 45.50538444896976], [-73.553466796875, 45.50634690108341], [-73.55484008789062, 45.50634690108341], [-73.55484008789062, 45.50538444896976], [-73.553466796875, 45.50538444896976]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;70&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77511/93776&quot;, &quot;x&quot;: 77511, &quot;y&quot;: 93776, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55484008789062, 45.50442198040083, -73.553466796875, 45.50538444896976], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.553466796875, 45.50442198040083], [-73.553466796875, 45.50538444896976], [-73.55484008789062, 45.50538444896976], [-73.55484008789062, 45.50442198040083], [-73.553466796875, 45.50442198040083]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;71&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77511/93777&quot;, &quot;x&quot;: 77511, &quot;y&quot;: 93777, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55484008789062, 45.50345949537662, -73.553466796875, 45.50442198040083], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.553466796875, 45.50345949537662], [-73.553466796875, 45.50442198040083], [-73.55484008789062, 45.50442198040083], [-73.55484008789062, 45.50345949537662], [-73.553466796875, 45.50345949537662]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;72&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77511/93778&quot;, &quot;x&quot;: 77511, &quot;y&quot;: 93778, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55484008789062, 45.502496993897125, -73.553466796875, 45.50345949537662], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.553466796875, 45.502496993897125], [-73.553466796875, 45.50345949537662], [-73.55484008789062, 45.50345949537662], [-73.55484008789062, 45.502496993897125], [-73.553466796875, 45.502496993897125]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;73&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77511/93779&quot;, &quot;x&quot;: 77511, &quot;y&quot;: 93779, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55484008789062, 45.50153447596234, -73.553466796875, 45.502496993897125], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.553466796875, 45.50153447596234], [-73.553466796875, 45.502496993897125], [-73.55484008789062, 45.502496993897125], [-73.55484008789062, 45.50153447596234], [-73.553466796875, 45.50153447596234]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;74&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77511/93780&quot;, &quot;x&quot;: 77511, &quot;y&quot;: 93780, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55484008789062, 45.50057194157224, -73.553466796875, 45.50153447596234], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.553466796875, 45.50057194157224], [-73.553466796875, 45.50153447596234], [-73.55484008789062, 45.50153447596234], [-73.55484008789062, 45.50057194157224], [-73.553466796875, 45.50057194157224]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;75&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77511/93781&quot;, &quot;x&quot;: 77511, &quot;y&quot;: 93781, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55484008789062, 45.49960939072684, -73.553466796875, 45.50057194157224], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.553466796875, 45.49960939072684], [-73.553466796875, 45.50057194157224], [-73.55484008789062, 45.50057194157224], [-73.55484008789062, 45.49960939072684], [-73.553466796875, 45.49960939072684]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;76&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77511/93782&quot;, &quot;x&quot;: 77511, &quot;y&quot;: 93782, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.553466796875, 45.50923415869289, -73.55209350585938, 45.510196544985575], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55209350585938, 45.50923415869289], [-73.55209350585938, 45.510196544985575], [-73.553466796875, 45.510196544985575], [-73.553466796875, 45.50923415869289], [-73.55209350585938, 45.50923415869289]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;77&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77512/93772&quot;, &quot;x&quot;: 77512, &quot;y&quot;: 93772, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.553466796875, 45.508271755944975, -73.55209350585938, 45.50923415869289], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55209350585938, 45.508271755944975], [-73.55209350585938, 45.50923415869289], [-73.553466796875, 45.50923415869289], [-73.553466796875, 45.508271755944975], [-73.55209350585938, 45.508271755944975]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;78&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77512/93773&quot;, &quot;x&quot;: 77512, &quot;y&quot;: 93773, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.553466796875, 45.50730933674182, -73.55209350585938, 45.508271755944975], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55209350585938, 45.50730933674182], [-73.55209350585938, 45.508271755944975], [-73.553466796875, 45.508271755944975], [-73.553466796875, 45.50730933674182], [-73.55209350585938, 45.50730933674182]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;79&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77512/93774&quot;, &quot;x&quot;: 77512, &quot;y&quot;: 93774, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.553466796875, 45.50634690108341, -73.55209350585938, 45.50730933674182], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55209350585938, 45.50634690108341], [-73.55209350585938, 45.50730933674182], [-73.553466796875, 45.50730933674182], [-73.553466796875, 45.50634690108341], [-73.55209350585938, 45.50634690108341]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;80&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77512/93775&quot;, &quot;x&quot;: 77512, &quot;y&quot;: 93775, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.553466796875, 45.50538444896976, -73.55209350585938, 45.50634690108341], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55209350585938, 45.50538444896976], [-73.55209350585938, 45.50634690108341], [-73.553466796875, 45.50634690108341], [-73.553466796875, 45.50538444896976], [-73.55209350585938, 45.50538444896976]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;81&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77512/93776&quot;, &quot;x&quot;: 77512, &quot;y&quot;: 93776, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.553466796875, 45.50442198040083, -73.55209350585938, 45.50538444896976], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55209350585938, 45.50442198040083], [-73.55209350585938, 45.50538444896976], [-73.553466796875, 45.50538444896976], [-73.553466796875, 45.50442198040083], [-73.55209350585938, 45.50442198040083]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;82&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77512/93777&quot;, &quot;x&quot;: 77512, &quot;y&quot;: 93777, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.553466796875, 45.50345949537662, -73.55209350585938, 45.50442198040083], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55209350585938, 45.50345949537662], [-73.55209350585938, 45.50442198040083], [-73.553466796875, 45.50442198040083], [-73.553466796875, 45.50345949537662], [-73.55209350585938, 45.50345949537662]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;83&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77512/93778&quot;, &quot;x&quot;: 77512, &quot;y&quot;: 93778, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.553466796875, 45.502496993897125, -73.55209350585938, 45.50345949537662], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55209350585938, 45.502496993897125], [-73.55209350585938, 45.50345949537662], [-73.553466796875, 45.50345949537662], [-73.553466796875, 45.502496993897125], [-73.55209350585938, 45.502496993897125]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;84&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77512/93779&quot;, &quot;x&quot;: 77512, &quot;y&quot;: 93779, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.553466796875, 45.50153447596234, -73.55209350585938, 45.502496993897125], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55209350585938, 45.50153447596234], [-73.55209350585938, 45.502496993897125], [-73.553466796875, 45.502496993897125], [-73.553466796875, 45.50153447596234], [-73.55209350585938, 45.50153447596234]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;85&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77512/93780&quot;, &quot;x&quot;: 77512, &quot;y&quot;: 93780, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.553466796875, 45.50057194157224, -73.55209350585938, 45.50153447596234], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55209350585938, 45.50057194157224], [-73.55209350585938, 45.50153447596234], [-73.553466796875, 45.50153447596234], [-73.553466796875, 45.50057194157224], [-73.55209350585938, 45.50057194157224]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;86&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77512/93781&quot;, &quot;x&quot;: 77512, &quot;y&quot;: 93781, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.553466796875, 45.49960939072684, -73.55209350585938, 45.50057194157224], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55209350585938, 45.49960939072684], [-73.55209350585938, 45.50057194157224], [-73.553466796875, 45.50057194157224], [-73.553466796875, 45.49960939072684], [-73.55209350585938, 45.49960939072684]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;87&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77512/93782&quot;, &quot;x&quot;: 77512, &quot;y&quot;: 93782, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55209350585938, 45.50923415869289, -73.55072021484375, 45.510196544985575], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55072021484375, 45.50923415869289], [-73.55072021484375, 45.510196544985575], [-73.55209350585938, 45.510196544985575], [-73.55209350585938, 45.50923415869289], [-73.55072021484375, 45.50923415869289]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;88&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77513/93772&quot;, &quot;x&quot;: 77513, &quot;y&quot;: 93772, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55209350585938, 45.508271755944975, -73.55072021484375, 45.50923415869289], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55072021484375, 45.508271755944975], [-73.55072021484375, 45.50923415869289], [-73.55209350585938, 45.50923415869289], [-73.55209350585938, 45.508271755944975], [-73.55072021484375, 45.508271755944975]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;89&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77513/93773&quot;, &quot;x&quot;: 77513, &quot;y&quot;: 93773, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55209350585938, 45.50730933674182, -73.55072021484375, 45.508271755944975], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55072021484375, 45.50730933674182], [-73.55072021484375, 45.508271755944975], [-73.55209350585938, 45.508271755944975], [-73.55209350585938, 45.50730933674182], [-73.55072021484375, 45.50730933674182]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;90&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77513/93774&quot;, &quot;x&quot;: 77513, &quot;y&quot;: 93774, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55209350585938, 45.50634690108341, -73.55072021484375, 45.50730933674182], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55072021484375, 45.50634690108341], [-73.55072021484375, 45.50730933674182], [-73.55209350585938, 45.50730933674182], [-73.55209350585938, 45.50634690108341], [-73.55072021484375, 45.50634690108341]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;91&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77513/93775&quot;, &quot;x&quot;: 77513, &quot;y&quot;: 93775, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55209350585938, 45.50538444896976, -73.55072021484375, 45.50634690108341], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55072021484375, 45.50538444896976], [-73.55072021484375, 45.50634690108341], [-73.55209350585938, 45.50634690108341], [-73.55209350585938, 45.50538444896976], [-73.55072021484375, 45.50538444896976]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;92&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77513/93776&quot;, &quot;x&quot;: 77513, &quot;y&quot;: 93776, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55209350585938, 45.50442198040083, -73.55072021484375, 45.50538444896976], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55072021484375, 45.50442198040083], [-73.55072021484375, 45.50538444896976], [-73.55209350585938, 45.50538444896976], [-73.55209350585938, 45.50442198040083], [-73.55072021484375, 45.50442198040083]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;93&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77513/93777&quot;, &quot;x&quot;: 77513, &quot;y&quot;: 93777, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55209350585938, 45.50345949537662, -73.55072021484375, 45.50442198040083], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55072021484375, 45.50345949537662], [-73.55072021484375, 45.50442198040083], [-73.55209350585938, 45.50442198040083], [-73.55209350585938, 45.50345949537662], [-73.55072021484375, 45.50345949537662]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;94&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77513/93778&quot;, &quot;x&quot;: 77513, &quot;y&quot;: 93778, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55209350585938, 45.502496993897125, -73.55072021484375, 45.50345949537662], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55072021484375, 45.502496993897125], [-73.55072021484375, 45.50345949537662], [-73.55209350585938, 45.50345949537662], [-73.55209350585938, 45.502496993897125], [-73.55072021484375, 45.502496993897125]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;95&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77513/93779&quot;, &quot;x&quot;: 77513, &quot;y&quot;: 93779, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55209350585938, 45.50153447596234, -73.55072021484375, 45.502496993897125], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55072021484375, 45.50153447596234], [-73.55072021484375, 45.502496993897125], [-73.55209350585938, 45.502496993897125], [-73.55209350585938, 45.50153447596234], [-73.55072021484375, 45.50153447596234]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;96&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77513/93780&quot;, &quot;x&quot;: 77513, &quot;y&quot;: 93780, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55209350585938, 45.50057194157224, -73.55072021484375, 45.50153447596234], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55072021484375, 45.50057194157224], [-73.55072021484375, 45.50153447596234], [-73.55209350585938, 45.50153447596234], [-73.55209350585938, 45.50057194157224], [-73.55072021484375, 45.50057194157224]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;97&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77513/93781&quot;, &quot;x&quot;: 77513, &quot;y&quot;: 93781, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55209350585938, 45.49960939072684, -73.55072021484375, 45.50057194157224], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.55072021484375, 45.49960939072684], [-73.55072021484375, 45.50057194157224], [-73.55209350585938, 45.50057194157224], [-73.55209350585938, 45.49960939072684], [-73.55072021484375, 45.49960939072684]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;98&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77513/93782&quot;, &quot;x&quot;: 77513, &quot;y&quot;: 93782, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55072021484375, 45.50923415869289, -73.54934692382812, 45.510196544985575], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.54934692382812, 45.50923415869289], [-73.54934692382812, 45.510196544985575], [-73.55072021484375, 45.510196544985575], [-73.55072021484375, 45.50923415869289], [-73.54934692382812, 45.50923415869289]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;99&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77514/93772&quot;, &quot;x&quot;: 77514, &quot;y&quot;: 93772, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55072021484375, 45.508271755944975, -73.54934692382812, 45.50923415869289], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.54934692382812, 45.508271755944975], [-73.54934692382812, 45.50923415869289], [-73.55072021484375, 45.50923415869289], [-73.55072021484375, 45.508271755944975], [-73.54934692382812, 45.508271755944975]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;100&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77514/93773&quot;, &quot;x&quot;: 77514, &quot;y&quot;: 93773, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55072021484375, 45.50730933674182, -73.54934692382812, 45.508271755944975], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.54934692382812, 45.50730933674182], [-73.54934692382812, 45.508271755944975], [-73.55072021484375, 45.508271755944975], [-73.55072021484375, 45.50730933674182], [-73.54934692382812, 45.50730933674182]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;101&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77514/93774&quot;, &quot;x&quot;: 77514, &quot;y&quot;: 93774, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55072021484375, 45.50634690108341, -73.54934692382812, 45.50730933674182], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.54934692382812, 45.50634690108341], [-73.54934692382812, 45.50730933674182], [-73.55072021484375, 45.50730933674182], [-73.55072021484375, 45.50634690108341], [-73.54934692382812, 45.50634690108341]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;102&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77514/93775&quot;, &quot;x&quot;: 77514, &quot;y&quot;: 93775, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55072021484375, 45.50538444896976, -73.54934692382812, 45.50634690108341], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.54934692382812, 45.50538444896976], [-73.54934692382812, 45.50634690108341], [-73.55072021484375, 45.50634690108341], [-73.55072021484375, 45.50538444896976], [-73.54934692382812, 45.50538444896976]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;103&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77514/93776&quot;, &quot;x&quot;: 77514, &quot;y&quot;: 93776, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55072021484375, 45.50442198040083, -73.54934692382812, 45.50538444896976], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.54934692382812, 45.50442198040083], [-73.54934692382812, 45.50538444896976], [-73.55072021484375, 45.50538444896976], [-73.55072021484375, 45.50442198040083], [-73.54934692382812, 45.50442198040083]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;104&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77514/93777&quot;, &quot;x&quot;: 77514, &quot;y&quot;: 93777, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55072021484375, 45.50345949537662, -73.54934692382812, 45.50442198040083], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.54934692382812, 45.50345949537662], [-73.54934692382812, 45.50442198040083], [-73.55072021484375, 45.50442198040083], [-73.55072021484375, 45.50345949537662], [-73.54934692382812, 45.50345949537662]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;105&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77514/93778&quot;, &quot;x&quot;: 77514, &quot;y&quot;: 93778, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55072021484375, 45.502496993897125, -73.54934692382812, 45.50345949537662], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.54934692382812, 45.502496993897125], [-73.54934692382812, 45.50345949537662], [-73.55072021484375, 45.50345949537662], [-73.55072021484375, 45.502496993897125], [-73.54934692382812, 45.502496993897125]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;106&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77514/93779&quot;, &quot;x&quot;: 77514, &quot;y&quot;: 93779, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55072021484375, 45.50153447596234, -73.54934692382812, 45.502496993897125], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.54934692382812, 45.50153447596234], [-73.54934692382812, 45.502496993897125], [-73.55072021484375, 45.502496993897125], [-73.55072021484375, 45.50153447596234], [-73.54934692382812, 45.50153447596234]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;107&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77514/93780&quot;, &quot;x&quot;: 77514, &quot;y&quot;: 93780, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55072021484375, 45.50057194157224, -73.54934692382812, 45.50153447596234], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.54934692382812, 45.50057194157224], [-73.54934692382812, 45.50153447596234], [-73.55072021484375, 45.50153447596234], [-73.55072021484375, 45.50057194157224], [-73.54934692382812, 45.50057194157224]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;108&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77514/93781&quot;, &quot;x&quot;: 77514, &quot;y&quot;: 93781, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.55072021484375, 45.49960939072684, -73.54934692382812, 45.50057194157224], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.54934692382812, 45.49960939072684], [-73.54934692382812, 45.50057194157224], [-73.55072021484375, 45.50057194157224], [-73.55072021484375, 45.49960939072684], [-73.54934692382812, 45.49960939072684]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;109&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77514/93782&quot;, &quot;x&quot;: 77514, &quot;y&quot;: 93782, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.54934692382812, 45.50923415869289, -73.5479736328125, 45.510196544985575], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5479736328125, 45.50923415869289], [-73.5479736328125, 45.510196544985575], [-73.54934692382812, 45.510196544985575], [-73.54934692382812, 45.50923415869289], [-73.5479736328125, 45.50923415869289]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;110&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77515/93772&quot;, &quot;x&quot;: 77515, &quot;y&quot;: 93772, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.54934692382812, 45.508271755944975, -73.5479736328125, 45.50923415869289], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5479736328125, 45.508271755944975], [-73.5479736328125, 45.50923415869289], [-73.54934692382812, 45.50923415869289], [-73.54934692382812, 45.508271755944975], [-73.5479736328125, 45.508271755944975]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;111&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77515/93773&quot;, &quot;x&quot;: 77515, &quot;y&quot;: 93773, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.54934692382812, 45.50730933674182, -73.5479736328125, 45.508271755944975], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5479736328125, 45.50730933674182], [-73.5479736328125, 45.508271755944975], [-73.54934692382812, 45.508271755944975], [-73.54934692382812, 45.50730933674182], [-73.5479736328125, 45.50730933674182]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;112&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77515/93774&quot;, &quot;x&quot;: 77515, &quot;y&quot;: 93774, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.54934692382812, 45.50634690108341, -73.5479736328125, 45.50730933674182], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5479736328125, 45.50634690108341], [-73.5479736328125, 45.50730933674182], [-73.54934692382812, 45.50730933674182], [-73.54934692382812, 45.50634690108341], [-73.5479736328125, 45.50634690108341]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;113&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77515/93775&quot;, &quot;x&quot;: 77515, &quot;y&quot;: 93775, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.54934692382812, 45.50538444896976, -73.5479736328125, 45.50634690108341], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5479736328125, 45.50538444896976], [-73.5479736328125, 45.50634690108341], [-73.54934692382812, 45.50634690108341], [-73.54934692382812, 45.50538444896976], [-73.5479736328125, 45.50538444896976]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;114&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77515/93776&quot;, &quot;x&quot;: 77515, &quot;y&quot;: 93776, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.54934692382812, 45.50442198040083, -73.5479736328125, 45.50538444896976], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5479736328125, 45.50442198040083], [-73.5479736328125, 45.50538444896976], [-73.54934692382812, 45.50538444896976], [-73.54934692382812, 45.50442198040083], [-73.5479736328125, 45.50442198040083]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;115&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77515/93777&quot;, &quot;x&quot;: 77515, &quot;y&quot;: 93777, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.54934692382812, 45.50345949537662, -73.5479736328125, 45.50442198040083], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5479736328125, 45.50345949537662], [-73.5479736328125, 45.50442198040083], [-73.54934692382812, 45.50442198040083], [-73.54934692382812, 45.50345949537662], [-73.5479736328125, 45.50345949537662]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;116&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77515/93778&quot;, &quot;x&quot;: 77515, &quot;y&quot;: 93778, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.54934692382812, 45.502496993897125, -73.5479736328125, 45.50345949537662], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5479736328125, 45.502496993897125], [-73.5479736328125, 45.50345949537662], [-73.54934692382812, 45.50345949537662], [-73.54934692382812, 45.502496993897125], [-73.5479736328125, 45.502496993897125]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;117&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77515/93779&quot;, &quot;x&quot;: 77515, &quot;y&quot;: 93779, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.54934692382812, 45.50153447596234, -73.5479736328125, 45.502496993897125], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5479736328125, 45.50153447596234], [-73.5479736328125, 45.502496993897125], [-73.54934692382812, 45.502496993897125], [-73.54934692382812, 45.50153447596234], [-73.5479736328125, 45.50153447596234]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;118&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77515/93780&quot;, &quot;x&quot;: 77515, &quot;y&quot;: 93780, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.54934692382812, 45.50057194157224, -73.5479736328125, 45.50153447596234], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5479736328125, 45.50057194157224], [-73.5479736328125, 45.50153447596234], [-73.54934692382812, 45.50153447596234], [-73.54934692382812, 45.50057194157224], [-73.5479736328125, 45.50057194157224]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;119&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77515/93781&quot;, &quot;x&quot;: 77515, &quot;y&quot;: 93781, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;bbox&quot;: [-73.54934692382812, 45.49960939072684, -73.5479736328125, 45.50057194157224], &quot;geometry&quot;: {&quot;coordinates&quot;: [[[-73.5479736328125, 45.49960939072684], [-73.5479736328125, 45.50057194157224], [-73.54934692382812, 45.50057194157224], [-73.54934692382812, 45.49960939072684], [-73.5479736328125, 45.49960939072684]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;id&quot;: &quot;120&quot;, &quot;properties&quot;: {&quot;side_m&quot;: 107.1, &quot;tile_id&quot;: &quot;18/77515/93782&quot;, &quot;x&quot;: 77515, &quot;y&quot;: 93782, &quot;zoom&quot;: 18}, &quot;type&quot;: &quot;Feature&quot;}], &quot;type&quot;: &quot;FeatureCollection&quot;});
+
+        
+    
+    geo_json_6f7c54ee1558dffb086596c3b0500449.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = [&quot;tile_id&quot;, &quot;side_m&quot;];
+    let aliases = [&quot;tile_id&quot;, &quot;side_m&quot;];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  &quot;sticky&quot;: true,
+  &quot;className&quot;: &quot;foliumtooltip&quot;,
+});
+                     
+    
+            geo_json_6f7c54ee1558dffb086596c3b0500449.addTo(map_6ab717ebabe034ef2a4beb755f7e6171);
+        
+</script>
+</html>" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen="" webkitallowfullscreen="" mozallowfullscreen=""></iframe></div></div>
+</div>
+</div>
+</section>
+<section id="step-5-save-the-grid-for-other-tools" class="level2">
+<h2 class="anchored" data-anchor-id="step-5-save-the-grid-for-other-tools">Step 5: Save the Grid for Other Tools</h2>
+<p>GeoJSON opens in QGIS, ArcGIS, geojson.io and most other GIS tools. In Colab, the file appears in the <strong>Files</strong> panel on the left, where you can download it.</p>
+<div id="cell-14" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>grid.to_file(<span class="st">"tile_grid.geojson"</span>, driver<span class="op">=</span><span class="st">"GeoJSON"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Saved </span><span class="sc">{</span><span class="bu">len</span>(grid)<span class="sc">}</span><span class="ss"> tiles to tile_grid.geojson"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Saved 121 tiles to tile_grid.geojson</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Try It
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Set <code>ZOOM = 19</code> in Step 1 and run all the cells again. Each tile on the map splits into four, and each side shrinks to about half.</p>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../tutorials/01-tile-grid.html" class="pagination-link" aria-label="Example 1: From Coordinates to Map Tiles">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Example 1: From Coordinates to Map Tiles</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/sophiachen-geo/crc-mapswipe/blob/main/tutorials/02-map-tiles.ipynb" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/sophiachen-geo/crc-mapswipe/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
