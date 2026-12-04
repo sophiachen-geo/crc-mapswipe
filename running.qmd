@@ -1,0 +1,43 @@
+---
+title: "How to run the code"
+description: "Three ways to run the tutorials: Colab, Binder, or your own computer."
+---
+
+Every tutorial page has buttons under its title. Pick whichever suits you:
+
+| | Open in Colab | Launch Binder | Your own computer |
+|---|---|---|---|
+| **Account** | Google account | None | None |
+| **Start-up time** | Seconds | 1–5 minutes on first launch | One-time setup |
+| **Keeps your changes** | Yes, after *File → Save a copy in Drive* | No: download your notebook before closing | Yes |
+| **Best for** | Most people | Quick try without signing in | Regular use, your own data |
+
+## Colab
+
+1. Click **Open in Colab** on a tutorial page.
+2. Choose **Runtime → Run all**, or run cells one at a time with <kbd>Shift</kbd> + <kbd>Enter</kbd>.
+3. To keep your edits, use **File → Save a copy in Drive**. Otherwise they are lost when you close the tab.
+
+If Colab warns that the notebook "was not authored by Google", choose **Run anyway**. That warning appears for every notebook opened from GitHub.
+
+## Binder
+
+[Binder](https://mybinder.org) is a free public service. It builds a temporary JupyterLab with every package from this repository's `requirements.txt`.
+
+- The first launch after the tutorials change can take a few minutes while Binder builds. Later launches are faster.
+- Sessions shut down after a short period of inactivity, and **nothing is saved**. Use **File → Download** to keep your notebook.
+
+## Your own computer
+
+You need Python 3.10 or newer and Git.
+
+```bash
+git clone https://github.com/sophiachen-geo/crc-mapswipe.git
+cd crc-mapswipe
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+jupyter lab
+```
+
+Then open any notebook in the `tutorials/` folder. You can also click **Download notebook** on a tutorial page and open the file in Jupyter, VS Code or another notebook editor.

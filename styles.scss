@@ -1,0 +1,47 @@
+/*-- scss:defaults --*/
+$primary: #1f6feb;
+$body-color: #1d2330;
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$code-block-bg: #f6f8fa;
+$code-block-border-left: #1f6feb;
+
+/*-- scss:rules --*/
+.run-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin: .25rem 0 1.75rem;
+  padding: .75rem 1rem;
+  border: 1px solid #d8dee8;
+  border-radius: .5rem;
+  background: #f8fafc;
+}
+.run-label {
+  font-size: .85rem;
+  font-weight: 600;
+  color: #4a5568;
+  margin-right: .25rem;
+}
+.run-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem .75rem;
+  border: 1px solid #c5cdd8;
+  border-radius: 999px;
+  background: #fff;
+  color: $body-color;
+  font-size: .85rem;
+  text-decoration: none;
+  &:hover, &:focus-visible {
+    border-color: $primary;
+    color: $primary;
+  }
+}
+/* Step headings read as numbered stages in the tutorials */
+main h2 {
+  margin-top: 2.5rem;
+  padding-bottom: .3rem;
+  border-bottom: 1px solid #e5e9f0;
+}

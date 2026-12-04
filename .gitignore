@@ -1,0 +1,13 @@
+# Quarto build output
+/_site/
+/.quarto/
+**/*.quarto_ipynb
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Files the tutorials write when run
+tutorials/*.geojson

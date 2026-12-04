@@ -1,0 +1,23 @@
+---
+title: "CRC MapSwipe tutorials"
+subtitle: "Step-by-step Python tutorials. Read the code and its results here, or run it yourself in one click."
+toc: false
+---
+
+Each tutorial is a Jupyter notebook. Every page shows the full code for each step, followed by what it produces:
+tables, charts and interactive maps.
+
+## How to use these pages
+
+- **Read** top to bottom. Steps build on each other, and the *previous / next* links at the bottom of each page follow the tutorial order.
+- **Run** any tutorial with the buttons under its title: **Open in Colab** or **Launch Binder**. Both run in your browser with nothing to install. [How to run the code](running.qmd) compares the options.
+- **Copy** any code block with the button in its top-right corner.
+
+## Tutorials
+
+| | Tutorial | What you'll do |
+|---|---|---|
+| 1 | [From coordinates to map tiles](tutorials/01-tile-grid.ipynb) | Work out which image tiles cover an area, and how zoom drives the workload |
+| 2 | [Map the tile grid](tutorials/02-map-tiles.ipynb) | Turn tiles into polygons, measure them, and draw them on an interactive map |
+
+**You'll need:** basic Python (variables, functions, lists). No GIS experience is assumed.

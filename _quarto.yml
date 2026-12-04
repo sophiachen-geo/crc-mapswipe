@@ -1,0 +1,44 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - "tutorials/*.ipynb"   # served next to each page for the "Download notebook" button
+
+website:
+  title: "CRC MapSwipe"
+  description: "Step-by-step Python tutorials you can read here or run yourself."
+  repo-url: https://github.com/sophiachen-geo/crc-mapswipe
+  repo-branch: main
+  repo-actions: [source, issue]
+  page-navigation: true        # previous / next buttons between steps
+  search: true
+  sidebar:
+    style: docked
+    contents:
+      - text: "Start here"
+        href: index.qmd
+      - running.qmd
+      - section: "Tutorials"
+        contents:
+          # Sidebar order = reading order. Add new notebooks here.
+          - tutorials/01-tile-grid.ipynb
+          - tutorials/02-map-tiles.ipynb
+
+# Read by _filters/run-buttons.lua to build the Colab / Binder links.
+run-buttons:
+  repo: sophiachen-geo/crc-mapswipe
+  branch: main
+
+filters:
+  - _filters/run-buttons.lua
+
+format:
+  html:
+    theme: [cosmo, styles.scss]
+    toc: true
+    toc-title: "Steps"
+    code-copy: true
+    code-overflow: wrap
+    code-tools: false
+    highlight-style: github
+    link-external-newwindow: true
