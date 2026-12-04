@@ -1,0 +1,125 @@
+---
+title: "Step 0 — Data Acquisition"
+---
+
+## 6. Introduction
+
+A reliable geographic analysis depends on the quality, completeness and relevance of its source data.
+
+The objective of Step 0 is to acquire and preserve the evidence required to evaluate the geographic area and design appropriate mapping projects.
+
+Before any analysis can be performed, the system must establish both:
+
+1. **What information is required?**
+2. **For which geographic extent is that information required?**
+
+These questions are closely related.
+
+Downloading building footprints for an insufficient geographic extent, for example, may lead to incorrect conclusions about the completeness of an entire municipality.
+
+::: {.callout-note}
+## Learning objectives
+
+By the end of Step 0, you should understand how to:
+
+- Establish the geographic scope of data acquisition.
+- Identify appropriate Canadian geographic data sources.
+- Retrieve data from different distribution mechanisms and web services.
+- Preserve the original source datasets.
+- Document data provenance, coverage and acquisition limitations.
+:::
+
+## 6.1 Establishing the geographic scope
+
+### From an initial AOI to candidate territories
+
+The geographic area initially supplied by a requester may intersect several municipalities, communities or other territorial units without containing them entirely.
+
+Where the methodology requires complete territorial units to be assessed, the acquisition extent must include those units in their entirety.
+
+The initial AOI is therefore used to identify candidate territorial units before comprehensive data acquisition takes place.
+
+```text
+Initial AOI
+      +
+Territorial boundary datasets
+      │
+      ▼
+Candidate territorial units
+      │
+      ▼
+Complete assessment extent
+      │
+      ▼
+Acquisition extent with analytical margins
+```
+
+Consider a hypothetical municipality containing 1,000 buildings.
+
+If the initial AOI intersects only a small portion of that municipality containing 40 buildings, acquiring data exclusively within the initial AOI would provide an incomplete representation of the municipality.
+
+A subsequent analysis might incorrectly conclude that the municipality contains fewer than 50 buildings.
+
+The geographic scope of acquisition must therefore correspond to the geographic scope of the intended analysis.
+
+### Territorial discovery is not territorial selection
+
+At this stage, the identified territories are candidates for assessment.
+
+Their identification does not establish that they are affected by a disaster, require mapping or are authorized for mapping activities.
+
+Those decisions are made later, during Step 3.
+
+## 6.2 Identifying the required datasets
+
+The datasets required for project design can be organized according to the geographic information they provide.
+
+| Information category | Potential Canadian data sources | Purpose |
+|---|---|---|
+| Administrative geography | Provincial and territorial governments, Statistics Canada | Identify territorial units |
+| Indigenous land and governance-related information | NRCan and appropriate community or government sources | Inform governance and engagement considerations |
+| Settlement geography | Statistics Canada and regional datasets | Identify communities and townsites |
+| Existing buildings | OpenStreetMap | Establish existing mapping coverage |
+| Reference building footprints | Microsoft Global ML Building Footprints or another suitable reference dataset | Identify potential mapping gaps |
+| Transportation | OpenStreetMap and other suitable sources | Identify accessibility and developed areas |
+| Hydrography | Federal, provincial and territorial datasets, OSM | Identify water bodies and drainage systems |
+| Land management | Government datasets | Identify parks, forests and protected areas |
+| Disaster evidence | Government, humanitarian and other appropriate sources | Establish operational relevance |
+| Existing mapping projects | MapSwipe and HOT Tasking Manager | Identify potential duplication |
+| Imagery information | Applicable imagery providers | Assess imagery suitability |
+
+The precise dataset inventory depends on the geographic region and humanitarian objective.
+
+## 6.3 Acquiring geographic data
+
+Different providers distribute geographic data through different technical mechanisms.
+
+Some provide downloadable files. Others provide web services that allow users to request features within a particular geographic extent. Certain large datasets are distributed as geographically partitioned files.
+
+The acquisition system accommodates these different distribution mechanisms while maintaining a consistent approach to data integrity and documentation.
+
+The implementation may use ArcGIS REST services, the Overpass API, downloadable geographic datasets and spatially indexed footprint catalogues.
+
+Detailed imagery acquisition may occur later during Step H, when the operational mapping areas are known.
+
+## 6.4 Preserving data provenance
+
+Source datasets should be preserved independently of subsequent transformations.
+
+Data provenance describes where information originated, when it was acquired and how it was obtained.
+
+For each acquisition, the system should document the source, geographic request extent, retrieval date, dataset version where available, request parameters, file integrity and known limitations.
+
+An unavailable dataset must not be interpreted as an empty dataset.
+
+Similarly, a geographically incomplete dataset must not be treated as complete simply because the download was successful.
+
+## Step 0 — Expected result
+
+At the end of Step 0, the source datasets necessary for the analysis have been acquired and preserved, and their geographic coverage and limitations have been documented.
+
+The resulting data are not yet necessarily ready for spatial analysis.
+
+They may use different coordinate reference systems, file formats, attribute structures and geographic representations.
+
+These differences are addressed in Step 1.

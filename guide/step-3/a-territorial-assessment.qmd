@@ -1,0 +1,18 @@
+---
+title: "Step A — Territorial Assessment"
+subtitle: "Which territories should be considered for the intervention?"
+---
+
+Step A evaluates candidate territorial units identified during preliminary territorial discovery.
+
+The assessment considers the complete geographic extent of each unit rather than only the portion intersecting the initial AOI.
+
+The purpose is to establish the planning territory using relevant territorial, humanitarian and operational criteria.
+
+For the flood-related methodology, these criteria include evidence of event impact, estimated building completeness, minimum building counts, hydrological relationships and applicable community governance considerations.
+
+Each territory receives a documented assessment and classification.
+
+The result may include territories proposed for mapping, validation, community engagement, separate follow-on interventions or exclusion.
+
+The complete Step A chapter defines the applicable A1–A4 procedures and R1–R4 decision rules.

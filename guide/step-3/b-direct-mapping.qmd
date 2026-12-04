@@ -1,0 +1,14 @@
+---
+title: "Step B — Direct Mapping"
+subtitle: "Which areas can proceed directly to the HOT Tasking Manager?"
+---
+
+Not all mapping activities require a preliminary MapSwipe Find Features project.
+
+Where settlement boundaries are well defined and building locations are sufficiently identifiable, direct tracing may be more efficient.
+
+Step B identifies these areas and assigns them to the appropriate mapping workflow.
+
+An area removed from the Find Features workflow is not necessarily excluded from the humanitarian intervention. It may instead be assigned to another mapping activity.
+
+All direct-mapping candidates remain subject to applicable authorization and subsequent suitability requirements.

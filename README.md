@@ -1,45 +1,67 @@
-# crc-mapswipe
+# Designing Humanitarian Mapping Projects in Canada
 
-Step-by-step Python tutorials, published as a website on GitHub Pages.
-Each tutorial is a Jupyter notebook: readers see the code and its results on the site,
-and can run it themselves in Colab, in Binder or on their own computer.
+*A methodological and technical guide to creating MapSwipe and HOT Tasking Manager projects.*
+Canadian Red Cross — Missing Maps.
+
+The guide is published as a website on GitHub Pages. Chapters are Markdown pages. Worked examples are
+Jupyter notebooks: readers see the code and its results on the site, and can run them in Colab, in Binder
+or on their own computer.
 
 **Site:** https://sophiachen-geo.github.io/crc-mapswipe/ (live once Pages is switched on, see [Publishing](#publishing))
 
 ## What's in the repo
 
 ```
-_quarto.yml                    site settings and sidebar order (= tutorial order)
-index.qmd                      home page
+_quarto.yml                    site settings and sidebar (= reading order)
+index.qmd                      title page and Introduction
+guide/                         chapters 1–5, Steps 0–2, 10 and 11
+guide/step-3/                  Step 3 overview and one page per Step A–I
 running.qmd                    "How to run the code" page for readers
-tutorials/*.ipynb              the tutorials, saved WITH their outputs
-_filters/run-buttons.lua       adds the Colab / Binder / Download buttons to each tutorial
+tutorials/*.ipynb              runnable worked examples, saved WITH their outputs
+_filters/run-buttons.lua       adds the Colab / Binder / Download buttons to each notebook page
 styles.scss                    site styling
-requirements.txt               packages the tutorials need (used by Binder and local installs)
+requirements.txt               packages the notebooks need (used by Binder and local installs)
 .github/workflows/publish.yml  builds the site and deploys it to GitHub Pages
 ```
 
-## Adding a tutorial
+## Editing a chapter
 
-1. Create a notebook in `tutorials/`, for example `tutorials/03-my-topic.ipynb`.
+Each chapter is a `.qmd` file: ordinary Markdown with a short header.
+
+```
+---
+title: "Step F — Empty Land"
+subtitle: "Where would mapping activities be unlikely to identify relevant features?"
+---
+```
+
+- `##` headings become entries in the page's "On this page" menu.
+- Boxes: `::: {.callout-note}` … `:::` (also `callout-tip`, `callout-warning`). The first `##` line inside sets the box title.
+- Link to another chapter by its file, e.g. `[Step 2](../step-2-mapping-gap-analysis.qmd)`. Quarto turns it into the right web link.
+- A new chapter must also be added to the sidebar in `_quarto.yml`.
+
+## Adding a runnable notebook
+
+1. Create a notebook in `tutorials/`, for example `tutorials/03-completeness.ipynb`.
 2. Make the **first cell a Raw cell** with the page title and summary:
    ```
    ---
-   title: "3 · My topic"
+   title: "Example 3 · Measuring estimated completeness"
    description: "One sentence on what the reader will do."
    ---
    ```
 3. Write it as steps: a Markdown cell with a `## Step N — …` heading and a short explanation,
-   then the code. Each `##` heading becomes an entry in the page's "Steps" menu.
+   then the code.
 4. Make the notebook **runnable on its own**. Colab and Binder open one notebook at a time,
    so load data from a URL or recreate it in the notebook. Don't rely on another notebook's variables.
 5. Add any new packages to `requirements.txt`. If Colab might not have a package, add a
-   `%pip install -q <package>` cell near the top (see tutorial 2, Step 0).
+   `%pip install -q <package>` cell near the top (see Example 2, Step 0).
 6. **Restart the kernel, Run All, and save.** The site shows the outputs saved in the notebook.
    The build does not re-run anything.
-7. Add the notebook to the sidebar in `_quarto.yml` under `Tutorials`, and to the table in `index.qmd`.
+7. Add the notebook to the sidebar in `_quarto.yml` under `Worked examples`.
 
 The Colab, Binder and Download buttons appear on every notebook page automatically.
+A chapter can link to a notebook the same way it links to another chapter, e.g. `[Example 1](../tutorials/01-tile-grid.ipynb)`.
 
 ### Optional cell settings
 
@@ -52,8 +74,6 @@ Put these comment lines at the very top of a code cell:
 | `#\| output: false` | Hides the cell's output (e.g. noisy install logs) |
 | `#\| echo: false` | Shows only the output, not the code |
 | `#\| fig-alt: "…"` | Alt text for a chart, read by screen readers |
-
-In Markdown cells, `::: {.callout-tip}` … `:::` makes a highlighted box (also `callout-note` and `callout-warning`).
 
 ## Previewing locally
 

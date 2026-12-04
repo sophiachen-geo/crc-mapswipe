@@ -1,0 +1,80 @@
+---
+title: "2. Understanding the mapping platforms"
+---
+
+## 2.1 OpenStreetMap
+
+OpenStreetMap is a collaborative geographic database that contains information about buildings, roads, waterways, land use, infrastructure and many other features.
+
+Unlike a static map, OpenStreetMap is continuously updated by contributors around the world.
+
+For humanitarian organizations, OSM can provide a valuable source of geographic information, particularly in locations where other accessible datasets may be incomplete or outdated.
+
+However, the absence of a building in OSM does not necessarily mean that the building does not exist in reality.
+
+It may simply mean that it has not yet been mapped.
+
+This distinction forms the basis of the mapping gap analysis presented in this guide.
+
+## 2.2 MapSwipe
+
+MapSwipe enables volunteers to contribute to humanitarian mapping through relatively simple image interpretation tasks.
+
+Instead of manually searching large geographic areas in a conventional mapping application, volunteers examine small sections of imagery and respond to specific questions.
+
+Different project types address different mapping needs.
+
+### Find Features
+
+Find Features projects help identify locations where particular geographic features, such as buildings, are visible in imagery.
+
+This approach is especially useful in rural or sparsely populated regions, where buildings may be distributed across large geographic areas.
+
+Rather than asking experienced mappers to search the entire region manually, MapSwipe helps identify locations where mapping effort may be required.
+
+### Check Completeness
+
+Check Completeness projects help assess whether visible buildings are already represented in an existing building dataset, such as OSM.
+
+This approach is particularly relevant where substantial mapping has already occurred but the completeness of that mapping remains uncertain.
+
+Find Features and Check Completeness address different questions.
+
+| Find Features | Check Completeness |
+|---|---|
+| Are there buildings here? | Are the visible buildings already mapped? |
+| Identifies locations of interest | Evaluates existing mapping coverage |
+| Useful where building locations are uncertain | Useful where mapping coverage requires verification |
+
+## 2.3 HOT Tasking Manager
+
+The HOT Tasking Manager organizes collaborative mapping activities by dividing geographic areas into smaller tasks.
+
+Volunteers select individual tasks, trace geographic features and contribute their work to OpenStreetMap. Mapping contributions can subsequently undergo validation.
+
+MapSwipe and the Tasking Manager can therefore complement each other.
+
+```text
+Large geographic area
+         │
+         ▼
+MapSwipe Find Features
+         │
+         ▼
+Locations containing relevant features
+         │
+         ▼
+HOT Tasking Manager
+         │
+         ▼
+Mapping and validation
+         │
+         ▼
+Improved OpenStreetMap coverage
+```
+
+Not every area needs to pass through MapSwipe.
+
+In a clearly defined settlement where building locations are already sufficiently identifiable, direct mapping through the Tasking Manager may be more appropriate.
+
+Selecting the appropriate workflow is one of the objectives of project design.

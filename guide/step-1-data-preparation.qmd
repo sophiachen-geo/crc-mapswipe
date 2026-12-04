@@ -1,0 +1,100 @@
+---
+title: "Step 1 — Data Preparation"
+---
+
+## 7. Introduction
+
+Geographic datasets acquired from different sources cannot necessarily be compared or analysed directly.
+
+They may represent geographic features differently, use incompatible coordinate reference systems, contain invalid geometries or employ different attribute schemas.
+
+The objective of Step 1 is to transform heterogeneous source datasets into a consistent, analysis-ready geographic database.
+
+::: {.callout-note}
+## Learning objectives
+
+By the end of Step 1, you should understand how to:
+
+- Integrate datasets distributed in different formats.
+- Validate and prepare geographic geometries.
+- Select appropriate coordinate reference systems.
+- Standardize geographic attributes and identifiers.
+- Preserve the geographic coverage required for subsequent analysis.
+:::
+
+## 7.1 Integrating heterogeneous geographic data
+
+The acquisition stage may produce Shapefiles, GeoJSON files, compressed CSV files, Overpass JSON responses and other data formats.
+
+These are converted into standardized geographic layers.
+
+The original source files remain preserved separately so that processing can be reproduced or revised without reacquiring the data.
+
+## 7.2 Geometry preparation
+
+Geographic features must be represented in a form suitable for spatial analysis.
+
+Preparation may include geometry validation, geometry repair, duplicate detection, reconstruction of multipart features and spatial indexing.
+
+For OpenStreetMap, this includes correctly handling features represented through ways and relations.
+
+Any significant geometry repair or removal of source features should be documented.
+
+## 7.3 Coordinate reference systems
+
+Geographic datasets must be brought into compatible coordinate reference systems before they can be compared.
+
+For Canadian applications, NAD83 / Statistics Canada Lambert (EPSG:3347) may provide a useful common processing projection.
+
+However, the suitability of a projection depends on the intended operation.
+
+Area calculations, local distance measurements, web imagery and geographic exports may require different coordinate reference systems or measurement methods.
+
+The methodology therefore distinguishes between data storage, analytical measurement and final geographic representation.
+
+## 7.4 Preparing the correct geographic extent
+
+The prepared datasets must cover the complete territories identified for assessment, together with any margins required by subsequent spatial operations.
+
+They must not be prematurely clipped to the initial AOI.
+
+For example, identifying land located more than one kilometre from the nearest building requires information about buildings beyond the immediate operational boundary.
+
+Premature clipping could remove those buildings and produce an incorrect result.
+
+## 7.5 Organizing the analytical database
+
+Prepared datasets are stored in a GeoPackage.
+
+A GeoPackage is a spatial database format capable of storing multiple geographic layers within a single file.
+
+A typical project database may contain the following layers.
+
+```text
+layers.gpkg
+├── aoi_initial
+├── aoi_acquisition
+├── units_candidate
+├── municipalities
+├── census_subdivisions
+├── designated_places
+├── reserve_boundaries
+├── parks
+├── forests
+├── watersheds
+├── water
+├── wetlands
+├── roads
+├── osm_buildings
+└── reference_buildings
+```
+
+These names illustrate the proposed conceptual organization; the implemented data contracts define the actual layer names and schemas.
+
+## Step 1 — Expected result
+
+At the end of Step 1, the geographic datasets are standardized, validated and organized for spatial analysis.
+
+The system now contains two principal building datasets: buildings already represented in OpenStreetMap and independently derived reference building footprints.
+
+The relationship between these datasets is examined in Step 2.

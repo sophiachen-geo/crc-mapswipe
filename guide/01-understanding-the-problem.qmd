@@ -1,0 +1,53 @@
+---
+title: "1. Understanding the problem"
+---
+
+## 1.1 Why mapping projects need to be designed
+
+Imagine that flooding has affected several rural communities in Canada.
+
+A humanitarian organization wants to improve the availability of geographic information to support its activities. A colleague provides a polygon representing the approximate area of concern.
+
+At first glance, the process may appear straightforward: upload the polygon to MapSwipe and ask volunteers to identify buildings.
+
+However, several questions arise.
+
+- Does the polygon accurately represent the affected communities?
+- Does it include areas that have already been comprehensively mapped?
+- Are there communities outside the polygon that should be considered?
+- Does the area include large lakes, forests or other territories with few relevant features?
+- Are the available satellite images recent and sufficiently detailed?
+- Are there existing mapping projects addressing the same needs?
+- Are there community engagement or authorization requirements that must be addressed?
+- Would some areas be better suited to direct mapping rather than MapSwipe?
+
+The initial polygon alone cannot answer these questions.
+
+Additional geographic information must be acquired, integrated and analysed before an appropriate mapping intervention can be designed.
+
+## 1.2 The cost of inefficient project design
+
+Consider two hypothetical mapping projects.
+
+| Characteristic | Project A | Project B |
+|---|---:|---:|
+| Geographic area | 5,000 km² | 1,000 km² |
+| Potentially missing buildings | 2,000 | 1,800 |
+| Missing buildings per km² | 0.4 | 1.8 |
+| Relative imagery inspection workload | High | Lower |
+
+Project B retains 90% of the potentially missing buildings identified in Project A while covering only 20% of its geographic area.
+
+If both projects use the same imagery inspection method and tile size, Project B may require substantially less volunteer effort.
+
+The objective of project design is not simply to minimize geographic area. Rather, it is to maximize the humanitarian and informational value of mapping activities while making effective use of available resources.
+
+This requires balancing several considerations:
+
+- Humanitarian relevance;
+- Geographic completeness;
+- Community engagement and governance;
+- Data quality;
+- Imagery suitability;
+- Volunteer workload;
+- Operational feasibility.

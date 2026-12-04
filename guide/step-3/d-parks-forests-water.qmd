@@ -1,0 +1,14 @@
+---
+title: "Step D — Parks, Forests and Water Bodies"
+subtitle: "Which geographic areas are unsuitable for the intended mapping activity?"
+---
+
+Certain geographic features may contain few relevant buildings or may otherwise be unsuitable for building-identification activities.
+
+Step D evaluates parks, forests, water bodies and other applicable land-management or environmental features.
+
+The purpose is to identify justified geographic exclusions without unintentionally removing relevant communities or infrastructure.
+
+A geographic designation alone does not establish that an area contains no buildings.
+
+Exclusions must therefore follow the applicable methodology and consider the intended mapping objective.

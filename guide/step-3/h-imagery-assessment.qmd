@@ -1,0 +1,14 @@
+---
+title: "Step H — Imagery Assessment"
+subtitle: "Can volunteers effectively perform the mapping activities?"
+---
+
+Building identification and tracing depend on the availability of suitable imagery.
+
+Step H evaluates the imagery covering the proposed operational mapping areas.
+
+Relevant characteristics include imagery availability, acquisition date, spatial resolution, cloud or snow obstruction, geographic coverage, imagery seams and consistency between imagery metadata and the imagery displayed to volunteers.
+
+Alternative imagery sources may also be considered where available and appropriate.
+
+The results establish where suitable imagery is available, where alternatives may be required and where mapping activities may need to be deferred.

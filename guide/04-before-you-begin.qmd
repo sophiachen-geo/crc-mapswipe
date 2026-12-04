@@ -1,0 +1,63 @@
+---
+title: "4. Before you begin"
+---
+
+## 4.1 Define the humanitarian objective
+
+Every mapping intervention should begin with a clearly defined purpose.
+
+The purpose determines which geographic features are relevant, what data should be acquired and which methodological rules should be applied.
+
+Examples include identifying potentially unmapped buildings in flood-affected communities, improving geographic coverage in remote communities as part of preparedness activities, or assessing existing building completeness in regions exposed to natural hazards.
+
+The same technical infrastructure may support all these objectives, but the associated project-design criteria may differ.
+
+## 4.2 Obtain an initial geographic area
+
+An initial Area of Interest (AOI) provides a geographic starting point for the analysis.
+
+The AOI may originate from:
+
+- An operational request;
+- A community request;
+- An existing MapSwipe project;
+- A disaster impact assessment;
+- A manually delineated polygon;
+- An existing geographic dataset.
+
+The AOI may be provided as a Shapefile, GeoJSON or GeoPackage.
+
+Importantly, the initial AOI is not necessarily the final project boundary.
+
+Its primary function is to communicate the intended geographic scope of the request and establish a starting point for further assessment.
+
+## 4.3 Establish the project context
+
+Before beginning the technical workflow, document the information available about the intervention.
+
+| Information | Example |
+|---|---|
+| Project name | Parkland Flood Mapping |
+| Geographic region | Manitoba |
+| Humanitarian objective | Improve building coverage in affected communities |
+| Event type | Flood |
+| Event period | Defined according to available event evidence |
+| Target geographic features | Buildings |
+| Initial AOI | Geographic polygon |
+| Relevant stakeholders | Operational teams and community representatives |
+| Applicable methodology | Flood-related building mapping |
+| Known restrictions | Community engagement, authorization or data limitations |
+
+This information provides the context necessary to interpret the analytical results.
+
+## 4.4 Prepare the technical environment
+
+The reference implementation uses Python and open-source geospatial libraries to automate data acquisition, preparation, spatial analysis and project generation.
+
+A GeoPackage is used to store intermediate geographic datasets and analytical results.
+
+The workflow can also be inspected and supported using desktop GIS software.
+
+Readers should be familiar with basic geographic concepts, including vector data, coordinate reference systems, spatial relationships and attribute tables.
+
+The installation guide and technical documentation should be consulted for the software requirements and commands associated with the implemented release.

@@ -5,22 +5,45 @@ project:
     - "tutorials/*.ipynb"   # served next to each page for the "Download notebook" button
 
 website:
-  title: "CRC MapSwipe"
-  description: "Step-by-step Python tutorials you can read here or run yourself."
+  title: "Designing Humanitarian Mapping Projects in Canada"
+  description: "A methodological and technical guide to creating MapSwipe and HOT Tasking Manager projects."
   repo-url: https://github.com/sophiachen-geo/crc-mapswipe
   repo-branch: main
   repo-actions: [source, issue]
-  page-navigation: true        # previous / next buttons between steps
+  page-navigation: true        # previous / next links follow the sidebar order
   search: true
   sidebar:
     style: docked
     contents:
-      - text: "Start here"
+      # Sidebar order = reading order.
+      - text: "Introduction"
         href: index.qmd
-      - running.qmd
-      - section: "Tutorials"
+      - guide/01-understanding-the-problem.qmd
+      - guide/02-mapping-platforms.qmd
+      - guide/03-purpose-and-scope.qmd
+      - guide/04-before-you-begin.qmd
+      - guide/05-methodological-overview.qmd
+      - guide/step-0-data-acquisition.qmd
+      - guide/step-1-data-preparation.qmd
+      - guide/step-2-mapping-gap-analysis.qmd
+      - section: "Step 3 — Mapping Project Design"
+        href: guide/step-3/index.qmd
         contents:
-          # Sidebar order = reading order. Add new notebooks here.
+          - guide/step-3/a-territorial-assessment.qmd
+          - guide/step-3/b-direct-mapping.qmd
+          - guide/step-3/c-community-consent.qmd
+          - guide/step-3/d-parks-forests-water.qmd
+          - guide/step-3/e-existing-osm-coverage.qmd
+          - guide/step-3/f-empty-land.qmd
+          - guide/step-3/g-geometric-refinement.qmd
+          - guide/step-3/h-imagery-assessment.qmd
+          - guide/step-3/i-project-division.qmd
+      - guide/10-from-evidence-to-projects.qmd
+      - guide/11-navigating-this-guide.qmd
+      - section: "Worked examples"
+        contents:
+          - running.qmd
+          # Runnable notebooks. Add new ones here.
           - tutorials/01-tile-grid.ipynb
           - tutorials/02-map-tiles.ipynb
 
@@ -36,7 +59,7 @@ format:
   html:
     theme: [cosmo, styles.scss]
     toc: true
-    toc-title: "Steps"
+    toc-title: "On this page"
     code-copy: true
     code-overflow: wrap
     code-tools: false

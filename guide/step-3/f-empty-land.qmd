@@ -1,0 +1,16 @@
+---
+title: "Step F — Empty Land"
+subtitle: "Where would mapping activities be unlikely to identify relevant features?"
+---
+
+Large rural and remote areas may contain extensive stretches of land with few or no relevant buildings.
+
+Including these areas unnecessarily can substantially increase volunteer workload.
+
+Step F identifies potentially unproductive geographic areas using the spatial distribution of buildings, roads and other relevant features.
+
+For example, the Dauphin methodology considers land located beyond specified distances from buildings and roads, subject to a minimum contiguous area.
+
+Such criteria must be applied using geographically complete and appropriate datasets.
+
+The purpose is to optimize volunteer effort without removing locations that may contain relevant features.

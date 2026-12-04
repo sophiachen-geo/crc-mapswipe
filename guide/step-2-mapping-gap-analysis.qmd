@@ -1,0 +1,110 @@
+---
+title: "Step 2 — Mapping Gap Analysis"
+---
+
+## 8. Introduction
+
+The objective of humanitarian building mapping is often to improve the completeness of existing geographic information.
+
+However, mapping completeness cannot be directly established from OpenStreetMap alone.
+
+An independent source of geographic information is required to identify locations where buildings may exist but are not represented in OSM.
+
+Step 2 compares existing OSM buildings with reference building footprints to derive information about potential mapping gaps.
+
+::: {.callout-note}
+## Learning objectives
+
+By the end of Step 2, you should understand how to:
+
+- Distinguish existing mapped buildings from reference building footprints.
+- Identify potential spatial correspondence between building datasets.
+- Classify potentially missing buildings.
+- Calculate and interpret estimated completeness.
+- Recognize the limitations of reference building datasets.
+:::
+
+## 8.1 Understanding the reference dataset
+
+Reference building footprints may be derived from satellite or aerial imagery through automated feature extraction.
+
+These footprints provide an independent representation of possible building locations.
+
+However, reference datasets are not necessarily complete or accurate. They may contain outdated buildings, false detections or omitted buildings.
+
+They should therefore be treated as evidence of potential building presence rather than definitive ground truth.
+
+## 8.2 Comparing buildings
+
+Spatial correspondence is established by comparing the geometry of a reference building with the geometry of existing OSM buildings.
+
+Depending on the adopted matching methodology, the comparison may consider geometric intersection, overlap proportion, positional differences and relationships involving multiple footprints.
+
+Each reference building receives a matching classification.
+
+| Classification | Interpretation |
+|---|---|
+| Matched | Sufficient correspondence with an existing OSM building |
+| Potentially missing | No sufficient OSM correspondence identified |
+| Uncertain | Spatial correspondence is ambiguous |
+| Not assessable | Available data are insufficient for reliable classification |
+
+## 8.3 Measuring estimated completeness
+
+Consider an example containing 1,000 assessable reference building footprints.
+
+Of these footprints, 720 correspond to existing OSM buildings and 280 have no sufficient correspondence.
+
+The estimated reference-based building completeness is:
+
+**Estimated completeness = Matched reference buildings ÷ Assessable reference buildings × 100**
+
+In this example:
+
+**720 ÷ 1,000 × 100 = 72%**
+
+The analysis therefore identifies:
+
+| Indicator | Result |
+|---|---:|
+| Assessable reference buildings | 1,000 |
+| Matched buildings | 720 |
+| Potentially missing buildings | 280 |
+| Estimated completeness | 72% |
+
+These results can be aggregated by municipality, community, settlement, watershed or another appropriate geographic unit.
+
+## 8.4 From building data to mapping gap information
+
+The result of Step 2 is derived geographic information.
+
+The original building datasets describe two representations of the geographic environment.
+
+The matching analysis establishes a relationship between those representations.
+
+```text
+OSM buildings
+       +
+Reference building footprints
+       │
+       ▼
+Spatial correspondence analysis
+       │
+       ▼
+Building-level classifications
+       │
+       ▼
+Mapping gap indicators
+```
+
+Step 2 does not determine what mapping project should be created.
+
+The same estimated completeness may lead to different operational decisions depending on the humanitarian objective, remaining building count, imagery availability and other considerations.
+
+These decisions are addressed in Step 3.
+
+## Step 2 — Expected result
+
+At the end of Step 2, the system contains a geographic inventory of matched, potentially missing and uncertain reference buildings, together with documented completeness indicators.
+
+The evidence required for project design has now been established.

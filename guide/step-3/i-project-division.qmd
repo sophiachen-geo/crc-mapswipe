@@ -1,0 +1,18 @@
+---
+title: "Step I — Project Division and Configuration"
+subtitle: "How should the mapping activities be organized into individual projects?"
+---
+
+The preceding methodological steps establish where mapping is relevant, what type of mapping is appropriate and what imagery can support the activities.
+
+Step I combines these results to generate individual proposed projects.
+
+Project division considers the mapping workflow, geographic extent, imagery characteristics, building distribution, expected volunteer workload, community authorization and other applicable operational constraints.
+
+The resulting products may include:
+
+- MapSwipe Find Features project areas;
+- MapSwipe Check Completeness project areas;
+- HOT Tasking Manager project boundaries and task grids.
+
+Each proposed project should be accompanied by documentation explaining its geographic scope, purpose, imagery configuration and relevant methodological decisions.

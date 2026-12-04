@@ -1,0 +1,42 @@
+---
+title: "10. From geographic evidence to humanitarian mapping projects"
+---
+
+The completion of Step I marks the end of the project design methodology described in this guide.
+
+The workflow has transformed an initial operational request into a documented set of proposed mapping projects.
+
+```text
+INITIAL REQUEST
+       │
+       ▼
+0 — Acquire geographic evidence
+       │
+       ▼
+1 — Prepare geographic data
+       │
+       ▼
+2 — Identify mapping gaps
+       │
+       ▼
+3 — Design mapping projects
+    │
+    ├── A — Territorial assessment
+    ├── B — Direct mapping
+    ├── C — Community consent
+    ├── D — Land and water
+    ├── E — Existing mapping coverage
+    ├── F — Empty land
+    ├── G — Geometric refinement
+    ├── H — Imagery assessment
+    └── I — Project division
+       │
+       ▼
+PROPOSED MAPPING PROJECTS
+```
+
+Throughout this process, source evidence, analytical results and operational decisions should remain distinguishable and traceable.
+
+This ensures that the proposed projects can be understood, evaluated, reproduced and revised when new information becomes available.
+
+The resulting projects must subsequently undergo appropriate quality assurance and review before publication.

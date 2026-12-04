@@ -1,0 +1,15 @@
+---
+title: "11. Navigating this guide"
+---
+
+Each methodological step is presented in a dedicated chapter containing the conceptual explanations, required inputs, geographic operations, implementation instructions, expected outputs, limitations and validation considerations associated with that step.
+
+Readers interested primarily in humanitarian mapping methodology can focus on the conceptual and operational sections.
+
+GIS analysts can additionally follow the spatial processing procedures and practical examples.
+
+Developers and system maintainers can consult the implementation documentation, data contracts, configuration specifications and automated testing procedures.
+
+The methodology is intended to evolve as new geographic data, technical capabilities, operational experience and community requirements become available.
+
+Changes should be documented and versioned so that previous analyses and project-design decisions remain understandable and reproducible.

@@ -1,0 +1,14 @@
+---
+title: "Step E — Existing OpenStreetMap Coverage"
+subtitle: "Which mapping strategy corresponds to existing coverage?"
+---
+
+Step E uses the building-matching information produced in Step 2 to evaluate existing mapping coverage within the relevant geographic areas.
+
+Depending on the estimated completeness and remaining mapping needs, an area may be assigned to Find Features, Check Completeness, attribute-oriented mapping, further assessment or another appropriate workflow.
+
+Step E translates analytical information into operational decisions.
+
+Where Step A evaluates mapping needs at the territorial-unit scale, Step E can refine mapping strategies within the selected territory.
+
+The relationship between these two assessments must be explicitly defined to ensure consistent decisions.

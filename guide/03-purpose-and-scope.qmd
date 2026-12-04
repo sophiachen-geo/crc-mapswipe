@@ -1,0 +1,29 @@
+---
+title: "3. Purpose and scope of the methodology"
+---
+
+This methodology provides a systematic approach for designing humanitarian building-mapping projects in Canada.
+
+It is intended to support applications involving disaster response, recovery, disaster risk reduction, climate change adaptation, community preparedness and other humanitarian mapping objectives.
+
+The framework is designed to be adaptable across Canada's ten provinces and three territories.
+
+Regional differences in administrative boundaries, settlement patterns, Indigenous governance, data availability, environmental conditions and imagery coverage must be considered when applying the methodology.
+
+The framework does not assume that every region or humanitarian intervention requires identical datasets, thresholds or decision rules.
+
+Instead, it provides a common processing structure through which appropriate regional and operational requirements can be applied.
+
+## What this methodology produces
+
+The primary outputs are proposed geographic projects for:
+
+- MapSwipe Find Features;
+- MapSwipe Check Completeness;
+- HOT Tasking Manager.
+
+The methodology also produces supporting geographic datasets, analytical indicators, decision records and documentation explaining how the projects were designed.
+
+These outputs support subsequent quality assurance, human review and publication.
+
+Project generation does not, by itself, constitute authorization to publish or undertake mapping activities.

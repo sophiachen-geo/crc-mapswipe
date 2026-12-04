@@ -1,0 +1,38 @@
+---
+title: "Step 3 — Mapping Project Design"
+---
+
+## 9. Introduction
+
+A geographic mapping gap does not automatically justify a mapping intervention.
+
+Project design requires interpreting geographic information in relation to humanitarian objectives, territorial context, community engagement, operational feasibility and imagery availability.
+
+Step 3 transforms the analytical evidence produced in Steps 0–2 into proposed mapping projects.
+
+The methodology is organized into nine established methodological steps, identified as Steps A–I.
+
+These steps can be understood through three complementary phases.
+
+| Phase | Steps | Objective |
+|---|---|---|
+| Territorial assessment | A | Establish the geographic and humanitarian scope |
+| Mapping strategy and geographic refinement | B–G | Determine appropriate mapping activities and operational areas |
+| Imagery assessment and project configuration | H–I | Organize the activities into individual projects |
+
+## 9.1 Understanding geographic boundaries
+
+Throughout project design, several distinct geographic representations are used.
+
+| Geographic representation | Purpose |
+|---|---|
+| Initial AOI | Express the original geographic intent |
+| Candidate territories | Identify complete units requiring assessment |
+| Planning territory | Establish the potential intervention scope |
+| Authorized territory | Identify where applicable mapping authorization has been established |
+| Operational mapping areas | Define where specific mapping activities are appropriate |
+| Individual project areas | Define the geographic extent of individual mapping projects |
+
+These boundaries represent different stages of the decision-making process.
+
+They should not be treated as interchangeable.
