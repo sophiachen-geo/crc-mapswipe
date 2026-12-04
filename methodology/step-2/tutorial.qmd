@@ -1,0 +1,71 @@
+---
+title: "Practical Tutorial"
+subtitle: "Step 2: Mapping Gap Analysis"
+---
+
+## Practical Example
+
+In the Parkland application, Microsoft's footprints showed 27,608 buildings in the final project area, of which OSM held 35%, leaving 17,872 to trace. The gap was all or nothing: it followed a 2010 import of provincial building outlines that covered the Dauphin plain and the lake shore but skipped the Swan River valley. The roads told a different story: almost all of the National Road Network was in OSM, but nine in ten road–stream crossings had no bridge, culvert or ford tag. The full analysis is in [Data Gap](../../case-studies/parkland/data-gap.qmd).
+
+![In the centre of the Town of Swan River, OSM held the streets, the river and the railway but only 35 buildings. Microsoft's footprints showed 1,254 more in the same view.](../../case-studies/parkland/images/osm-gap-swan-river.webp){.map-figure fig-alt="Two side-by-side maps of central Swan River: on the left, OSM with streets and very few buildings; on the right, the same view with many red building footprints missing from OSM."}
+
+## Technical Implementation
+
+::: {.callout-note}
+## Illustrative Code
+
+Illustrative sketches tested on synthetic data, not the reference implementation.
+:::
+
+**Match footprints to OSM.** Under the "touches an OSM building" rule, a footprint is matched when any OSM building intersects it.
+
+```python
+import geopandas as gpd
+
+ref = gpd.read_file("layers.gpkg", layer="reference_buildings")
+osm = gpd.read_file("layers.gpkg", layer="osm_buildings")
+
+matched_idx = gpd.sjoin(ref, osm[["geometry"]], predicate="intersects").index
+ref["matched"] = ref.index.isin(matched_idx)
+```
+
+**Estimate completeness per unit.** Each footprint is assigned to one unit by a point guaranteed to lie inside it, and units with fewer than 20 footprints are left unrated.
+
+```python
+units = gpd.read_file("layers.gpkg", layer="dissemination_areas")
+
+pts = ref.set_geometry(ref.representative_point())
+joined = gpd.sjoin(pts, units[["unit_id", "geometry"]], predicate="within")
+
+stats = joined.groupby("unit_id")["matched"].agg(assessable="size", matched="sum")
+stats["missing"] = stats["assessable"] - stats["matched"]
+stats["completeness"] = (100 * stats["matched"] / stats["assessable"]).round(1)
+stats = stats[stats["assessable"] >= 20]   # too few footprints to rate
+```
+
+Alternative rules change only the join: `gpd.sjoin_nearest(..., max_distance=5)` for a 5 m tolerance, or a join of footprint centroids with `predicate="within"` for the centre-inside rule.
+
+## Outputs
+
+| Output | Content |
+|---|---|
+| `reference_buildings` (updated) | One class per footprint, and the rule used |
+| `completeness_by_unit` | Assessable, matched, missing and completeness per unit |
+| `osm_unmatched` | OSM outlines with no footprint (the reverse gap) |
+| Sensitivity table | Completeness by region under each alternative rule |
+
+## Interpretation
+
+Estimated completeness describes the buildings the reference can see, as of its imagery dates, under the stated rule. The number to act on is often the count missing rather than the share; the explanation to act on is the pattern, which says whether filling the gap will also reach the people most at risk.
+
+## Validation
+
+See [Analytical Limitations](analytical-limitations.qmd#validation).
+
+## Limitations
+
+See [Analytical Limitations](analytical-limitations.qmd#when-the-method-can-mislead).
+
+## Next Step
+
+[Step 3](../step-3/index.qmd) turns the gap, together with the event record, settlement, hydrology and consent, into a project boundary and a set of projects.

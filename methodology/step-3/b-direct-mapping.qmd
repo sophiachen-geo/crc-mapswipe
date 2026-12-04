@@ -1,0 +1,79 @@
+---
+title: "Step B: Direct Mapping"
+subtitle: "Which Areas Can Proceed Directly to the HOT Tasking Manager?"
+---
+
+::: {.levels}
+**Conceptual.** Do not ask volunteers to find buildings whose location is already known.
+
+**Methodological.** Where the reference footprints already show where the missing buildings are, and the settlement is well bounded, send the area straight to tracing and remove it from Find Features; set aside what can only be mapped by hand.
+
+**Technical.** Select settlements (townsites, designated places, population centres) with missing footprints, buffer them modestly, and subtract them from the MapSwipe Find Features areas.
+:::
+
+## Introduction
+
+Not all mapping activities require a preliminary MapSwipe Find Features project.
+
+Where settlement boundaries are well defined and building locations are sufficiently identifiable, direct tracing may be more efficient.
+
+Step B identifies these areas and assigns them to the appropriate mapping workflow.
+
+An area removed from the Find Features workflow is not necessarily excluded from the humanitarian intervention. It may instead be assigned to another mapping activity.
+
+All direct-mapping candidates remain subject to applicable authorization and subsequent suitability requirements.
+
+::: {.callout-note}
+## Learning Objectives
+
+- Recognize when MapSwipe adds nothing to a tracing project.
+- Route single, scattered fixes to MapRoulette rather than to tracing.
+- Identify what must be mapped by hand by trained staff.
+:::
+
+## Conceptual Foundations
+
+Find Features exists to locate buildings where we do not know where they are. Where the reference footprints from [Step 2](../step-2/index.qmd) already show where the missing buildings are, there is nothing left for MapSwipe to find, and volunteers can trace directly in the HOT Tasking Manager.
+
+## Methodological Rationale
+
+Towns concentrate both buildings and people. Sending them straight to tracing saves a MapSwipe stage and maps more people per hour of volunteer time.
+
+## Inputs
+
+Settlement geography (designated places, population centres, townsites), classified footprints, the planning territory from Step A.
+
+## Procedure
+
+1. Select settlements in the planning territory that contain missing footprints.
+2. Assign them to direct tracing in the Tasking Manager and remove them from the Find Features areas.
+3. Route single fixes scattered over a large area, such as a road crossing with no bridge or culvert tag, to MapRoulette, one point at a time.
+4. Set aside for **mapping by hand** what imagery cannot show: buildings too new to appear on it or hidden under trees. When plans exist, such as a municipality's plans for a new development of chalets, staff can digitize them from paper, with the municipality's permission, so that the new lots and roads are on the map before the imagery catches up.
+
+## Practical Example
+
+In Parkland, about 3,750 of the buildings to trace stood in townsites. An hour of tracing in town mapped about 53 people, against 15 to 22 in the country, so the towns went first ([Project Design](../../case-studies/parkland/project-design.qmd#townsites-first)).
+
+## Technical Implementation
+
+Settlement polygons are subtracted from the MapSwipe area with a geometric difference; the removed parts become Tasking Manager project areas. People per building, from census population divided by reference buildings, gives the yield of an hour of tracing.
+
+## Outputs
+
+Direct-tracing areas, MapRoulette challenge points, a list of areas for mapping by hand, and a reduced Find Features area.
+
+## Interpretation
+
+Removal from MapSwipe is a choice of tool, not a judgement that an area matters less.
+
+## Validation
+
+Every missing footprint in the planning territory belongs to exactly one workflow: Find Features, direct tracing, MapRoulette, mapping by hand, or a later step.
+
+## Limitations
+
+Footprints are only as recent as their imagery; a town that grew since then still hides buildings the reference does not show.
+
+## Next Step
+
+[Step C](c-community-consent.qmd) separates where mapping may proceed from where it must wait.

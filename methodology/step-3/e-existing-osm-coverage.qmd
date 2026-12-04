@@ -1,0 +1,86 @@
+---
+title: "Step E: Existing OpenStreetMap Coverage"
+subtitle: "Which Mapping Strategy Corresponds to Existing Coverage?"
+---
+
+::: {.levels}
+**Conceptual.** What the map already holds decides which question volunteers should be asked.
+
+**Methodological.** Assign each part of the territory a MapSwipe project type, or none, according to what is uncertain: where the buildings are, whether existing outlines are right, whether a mapped area is complete, or what changed.
+
+**Technical.** Classify areas by completeness, reverse-gap density and existing project coverage, and subtract areas already covered by other projects.
+:::
+
+## Introduction
+
+Step E uses the building-matching information produced in Step 2 to evaluate existing mapping coverage within the relevant geographic areas.
+
+Depending on the estimated completeness and remaining mapping needs, an area may be assigned to Find Features, Check Completeness, attribute-oriented mapping, further assessment or another appropriate workflow.
+
+Step E translates analytical information into operational decisions.
+
+Where Step A evaluates mapping needs at the territorial-unit scale, Step E can refine mapping strategies within the selected territory.
+
+The relationship between these two assessments must be explicitly defined to ensure consistent decisions.
+
+::: {.callout-note}
+## Learning Objectives
+
+- Match a MapSwipe project type to the uncertainty that remains.
+- Put checking before tracing where old outlines exist.
+- Remove areas already covered by other projects.
+:::
+
+## Conceptual Foundations
+
+At the territorial scale, rule [R2](a/r2-data-gap.qmd) decides between tracing and attribute work. Within the selected territory, the MapSwipe project type follows from what is uncertain.
+
+| Situation | MapSwipe project type |
+|---|---|
+| We do not know where the missing buildings are | Find Features |
+| Outlines are already in OSM, such as an old import, but may be wrong or gone | Validate Footprints |
+| An area is mapped, but may still be missing buildings | Check Completeness |
+| We need to see what changed between two images, such as new construction or damage | Compare Dates |
+
+## Methodological Rationale
+
+Checking comes before tracing, so that volunteers do not trace beside data that may be wrong. Areas that OSM already covers well, and areas another organization is already mapping, are taken out of the new projects, since a second project over the same ground would only duplicate the first.
+
+## Inputs
+
+Completeness by dissemination area, the reverse gap, existing MapSwipe and Tasking Manager project outlines (including paused ones), the operational areas from Steps A–D.
+
+## Procedure
+
+1. Map completeness and the reverse gap at a fine scale (dissemination areas or grid cells).
+2. Assign each area a workflow from the table above, or attributes only where it is well mapped.
+3. Subtract the outlines of existing projects that already cover the same question.
+4. Record attribute work that imagery cannot do (building use, addresses, damage) for field or direct mapping.
+
+## Practical Example
+
+Parkland held three kinds of coverage: a city 90% mapped, needing attributes only; a plain and lake shore covered by a 2010 import, where 9,473 old outlines matched no footprint and needed Validate Footprints first; and a valley skipped by the import, 6% mapped, needing tracing ([Project Design](../../case-studies/parkland/project-design.qmd#three-kinds-of-coverage)).
+
+## Technical Implementation
+
+Completeness classes and reverse-gap densities are joined to the operational areas; a lookup table maps each class to a project type; existing project outlines are removed with a geometric difference.
+
+## Outputs
+
+Operational areas labelled with their workflow, and the list of existing projects taken into account.
+
+## Interpretation
+
+Two areas with the same completeness can need different workflows: 60% from a recent campaign calls for Check Completeness, 60% from an old import calls for Validate Footprints first.
+
+## Validation
+
+No new MapSwipe area overlaps an existing project asking the same question; every operational area has exactly one workflow.
+
+## Limitations
+
+Coverage is also a matter of description: buildings tagged only as "building", with no type or address, are mapped but not fully useful, and imagery cannot fix that.
+
+## Next Step
+
+[Step F](f-empty-land.qmd) removes the empty land that remains inside the operational areas.

@@ -1,0 +1,52 @@
+---
+title: "Building Matching"
+subtitle: "Step 2: Mapping Gap Analysis"
+---
+
+::: {.levels}
+**Conceptual.** A reference building is missing from OSM when no OSM building corresponds to it.
+
+**Methodological.** Classify every reference footprint as matched, potentially missing, uncertain or not assessable under a stated matching rule, and test how sensitive the result is to that rule.
+
+**Technical.** Spatially join reference footprints to OSM buildings with a predicate (intersects, within a distance, centroid inside, overlap share), and record each footprint's class.
+:::
+
+## Comparing Buildings
+
+Spatial correspondence is established by comparing the geometry of a reference building with the geometry of existing OSM buildings.
+
+Depending on the adopted matching methodology, the comparison may consider geometric intersection, overlap proportion, positional differences and relationships involving multiple footprints.
+
+Each reference building receives a matching classification.
+
+| Classification | Interpretation |
+|---|---|
+| Matched | Sufficient correspondence with an existing OSM building |
+| Potentially missing | No sufficient OSM correspondence identified |
+| Uncertain | Spatial correspondence is ambiguous |
+| Not assessable | Available data are insufficient for reliable classification |
+
+## Matching Rules and Their Sensitivity
+
+A different matching rule gives a different number, so the rule must be stated and its sensitivity tested.
+
+| Matching rule | Spatial predicate | Tends to |
+|---|---|---|
+| Touches an OSM building | Intersects | Count offset or simplified outlines as matched |
+| Within a set distance of an OSM building | Nearest, with a maximum distance | Tolerate positional offsets between imagery and OSM |
+| Centre inside an OSM building | Footprint centroid within OSM polygon | Be strict where outlines are offset |
+| At least half covered by OSM | Overlap area ÷ footprint area ≥ 0.5 | Be strict where OSM outlines are small or partial |
+| One OSM building per footprint | One-to-one assignment | Avoid one large OSM outline matching several footprints |
+
+A robust result is one whose conclusions, such as the order of regions from least to most complete, do not change when the rule changes. In the Parkland application, five rules moved the project-wide completeness between 30% and 37% and never changed the order of the regions ([case study](../../case-studies/parkland/data-gap.qmd#the-matching-rule-and-its-sensitivity)).
+
+## The Reverse Gap
+
+The comparison also runs the other way. OSM outlines that match no reference footprint may be sheds or bins the reference misses, or buildings that no longer exist, particularly when they come from an old import. They are counted separately, because tracing new buildings beside outlines that may be wrong compounds the error; these outlines are checked first, for example with a MapSwipe Validate Footprints project ([Step E](../step-3/e-existing-osm-coverage.qmd)).
+
+## Procedure
+
+1. Choose the primary matching rule and record it.
+2. Join reference footprints to OSM buildings with that rule; classify each footprint.
+3. Repeat with alternative rules and compare the results by region.
+4. Join OSM buildings to the reference to find the reverse gap; flag outlines far from any footprint.

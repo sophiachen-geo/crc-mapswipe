@@ -1,0 +1,29 @@
+---
+title: "Changelog"
+---
+
+Methodology versions and site changes. Where a later version of the methodology would produce different results from an earlier application, the difference is recorded here rather than silently applied to the earlier case study.
+
+## Methodology Versions
+
+| Version | Applied in | Status | Notes |
+|---|---|---|---|
+| Historical Dauphin implementation | Earlier Dauphin-area work | Recorded separately | Predates this site; its method, parameters and results are to be documented here, and are not recomputed with the newer rules |
+| 2026 Parkland methodology | [Manitoba: Dauphin and Parkland](case-studies/parkland/index.qmd) | Draft for review | Governing units as the frame; boundary rules R1–R5; data gap measured against reference footprints; Steps A–I |
+
+::: {.status-pending}
+**Differences to document.** Where the two versions disagree (project boundary, completeness figures, task design), each difference should be listed here with its cause before release.
+:::
+
+## Site
+
+### December 2026: Methodology Reference
+
+- Restructured the site as a methodology reference: Getting Started, Methodology (Steps 0–3, with one page per topic and a practical tutorial per step), Case Studies, Technical Reference and Developer Documentation.
+- Separated the Parkland application from the general methodology into its own case study.
+- Added the preliminary regional maps, the data gap figures and the project design maps from the Parkland analysis.
+- Added a draft notice: the site describes the intended methodology, not formally approved Canadian Red Cross requirements.
+
+### December 2026: First Publication
+
+- First publication of the guide as a Quarto site with runnable worked examples (Colab, Binder, download).

@@ -1,0 +1,41 @@
+---
+title: "Reference Building Footprints"
+subtitle: "Step 2: Mapping Gap Analysis"
+---
+
+::: {.levels}
+**Conceptual.** To know what the map is missing, compare it with something that stands for what is on the ground.
+
+**Methodological.** Choose, region by region, a reference layer independent of OSM, with known coverage, date and licence, and treat it as evidence of potential presence rather than as truth.
+
+**Technical.** Acquire the reference for the full extent, record its imagery dates and licence, and keep it in the analytical database beside the OSM layer.
+:::
+
+## Understanding the Reference Dataset
+
+Reference building footprints may be derived from satellite or aerial imagery through automated feature extraction.
+
+These footprints provide an independent representation of possible building locations.
+
+However, reference datasets are not necessarily complete or accurate. They may contain outdated buildings, false detections or omitted buildings.
+
+They should therefore be treated as evidence of potential building presence rather than definitive ground truth.
+
+## Choosing a Reference Dataset in Canada
+
+No official building inventory covers all of Canada, so the reference must be chosen region by region, and its licence checked against OSM's ODbL before any of it enters OSM.
+
+| Candidate | Coverage in Canada | Notes |
+|---|---|---|
+| Statistics Canada Open Database of Buildings | Only where municipalities or provinces contributed data | Official outlines where present; coverage is patchy, and rural areas are often absent |
+| Microsoft Global ML Building Footprints | National | Machine-learning detections from imagery of several years; CDLA Permissive 2.0 licence |
+| Provincial or municipal building layers | Varies | Often the most accurate locally; licence and date must be checked |
+| Google Open Buildings | Not available north of Mexico | Not an option in Canada |
+
+## A Reference for Roads
+
+For roads, the reference is usually the National Road Network (NRN), Canada's official road layer, released under the Open Government Licence – Canada. Many OSM roads in rural Canada were imported from it through CanVec, so the two often match almost exactly; the road gap is then less about missing roads than about what official data leave out: informal roads and driveways, crossings without a bridge or culvert tag, names, and anything built since the NRN was surveyed.
+
+## Choosing Well
+
+A good reference is independent of OSM, covers the whole extent, is recent enough to show the buildings that matter, and has a known licence. When no single reference meets all four, the analysis may use one reference for the gap and a second, independent measure, such as a population grid, to check it ([Analytical Limitations](analytical-limitations.qmd)).

@@ -1,0 +1,70 @@
+---
+title: "Manitoba: Dauphin and Parkland"
+subtitle: "Overview and Timeline of the 2026 Floods"
+---
+
+In June and July 2026, two rounds of heavy rain flooded west-central Manitoba and the neighbouring part of Saskatchewan. This case study follows the methodology through that response, from the first news to a project plan that volunteers can work on. It is the continuous practical example of the methodology pages, which link here wherever they say "in Parkland".
+
+The example covers three areas.
+
+- **Parkland** is the wider region of west-central Manitoba around Dauphin, Swan River and Roblin. It runs from Riding Mountain north to the Porcupine Hills, and from the Saskatchewan border east to Lake Winnipegosis and Dauphin Lake.
+- **The Swan Valley** is the valley of the Swan River in the north-west of Parkland, around the Town of Swan River, Minitonas, Bowsman and Benito, between the Porcupine Hills and Duck Mountain.
+- **Western Lake Winnipegosis** is the west shore of the lake, from the Northern Affairs communities of Duck Bay and Camperville down to Winnipegosis, including Pine Creek First Nation (Minegoziibe Anishinabe).
+
+::: {.callout-note}
+## Versions
+
+This case study reports the analysis of October 2026, made with the methodology described on this site. The historical Dauphin implementation and this newer methodology are versioned separately wherever their results differ; see the [Changelog](../../changelog.qmd).
+:::
+
+## How to Read This Case Study
+
+| Page | Methodology applied |
+|---|---|
+| Overview and Timeline (this page) | [Where a project starts](../../getting-started/methodological-overview.qmd#where-a-project-starts); [Prerequisites](../../getting-started/prerequisites.qmd) |
+| [The Region in Nine Maps](region.qmd) | Mapping needs assessment, Steps 0–1 ([Preliminary Regional Maps](../../methodology/step-1/preliminary-maps.qmd)) |
+| [Data Gap](data-gap.qmd) | [Step 2](../../methodology/step-2/index.qmd) |
+| [Boundary Decisions](boundary.qmd) | Steps [A](../../methodology/step-3/a/index.qmd) and [C](../../methodology/step-3/c-community-consent.qmd) |
+| [Project Design](project-design.qmd) | Steps [B](../../methodology/step-3/b-direct-mapping.qmd) and [D](../../methodology/step-3/d-land-and-water.qmd)–[I](../../methodology/step-3/i-project-division.qmd) |
+| [Data Used](data.qmd) | Steps [0](../../methodology/step-0/index.qmd) and [1](../../methodology/step-1/index.qmd) |
+
+## The 2026 Flood Timeline
+
+These events set the mapping in motion. The third column reads each one for what it means for mapping.
+
+| When | What | Relevance for mapping |
+|---|---|---|
+| June 8, 2026 | Up to 148 mm of overnight rain at Minitonas; emergency declarations in Swan Valley West and Minitonas. ([Global News](https://globalnews.ca/news/11895959/swan-river-western-manitoba-flooding/)) | Helps explain the initial focus on the area |
+| June 9 | The Town of Swan River declared a state of local emergency as overland flooding spread through town. ([620 CKRM](https://www.620ckrm.com/2026/06/09/town-of-swan-river-declares-local-state-of-emergency-due-to-overland-flooding/)) | Shows that the town itself was hit, not only the rural valley |
+| June 6 to July 1 | Damage period covered by Manitoba's Flood Recovery Program; 29 communities on its list, 19 in the broader region considered. ([Manitoba government](https://news.gov.mb.ca/news/index.html?item=74497&posted=2026-07-10)) | Provides an administrative record of affected communities |
+| June 12 to July 7 | NRCan produced satellite-radar flood products covering several affected river and lake areas. (NRCan Emergency Geomatics Service) | Shows mapped surface water, with important limitations |
+| June 28 to July 1 | A second storm hit over Canada Day. Between June 6 and July 1, parts of western Manitoba and the Parkland received more than 200 mm of rain. ([Manitoba government](https://news.gov.mb.ca/news/index.html?item=74497&posted=2026-07-10)) | Explains why the Swan Valley flooded twice in less than a month |
+| June 30 to July 4 | In Saskatchewan, Kamsack, Togo, Norquay, Cote First Nation, Keeseekoose First Nation and four rural municipalities declared states of local emergency. Highway 49 washed out between Norquay and Pelly. ([Prince Albert Daily Herald](https://paherald.sk.ca/kamsack-and-area-hit-hard-by-flooding/)) | The Swan and Assiniboine rivers rise in Saskatchewan, so the assessment looks at both provinces |
+| July 1 | Emergency in Dauphin, where the hospital flooded and all 54 patients were moved overnight. Swan River ordered about 150 residents to leave. Up to 50 roads were damaged and Highway 10 washed out at Pine River. ([The Globe and Mail](https://www.theglobeandmail.com/canada/article-mayor-of-flood-ravaged-manitoba-town-asks-for-military-help/)) | Shows consequences for people and essential access |
+| Early July | Minegoziibe Anishinabe (Pine Creek First Nation) declared a state of emergency after washouts cut it off from essential services. ([CBC News](https://www.cbc.ca/news/canada/manitoba/minegoziibe-anishinabe-state-of-emergency-parkland-flooding-9.7256080)) | Brings in the western shore of Lake Winnipegosis |
+| July 3 | Provincial warnings identified rivers and lakes in both the Parkland and Assiniboine systems. ([Manitoba flood alerts](https://www.manitoba.ca/floodinfo/floodoutlook/forecast_centre/daily_reports/2026/20260703-Flood%20Alerts%20Report.pdf)) | Helps divide the work into hydrologically meaningful projects |
+| July 10 | Manitoba announced Disaster Financial Assistance and the Flood Recovery Program. The Canadian Red Cross opened its 2026 Manitoba Floods Appeal. ([Canadian Red Cross](https://www.redcross.ca/about-us/media-news/news-releases/canadian-red-cross-opens-appeal-to-support-people-impacted-by-flooding-in-manitoba)) | Creates a need to locate households and determine geographic eligibility for assistance |
+| July 13 to 14 | The Canadian Red Cross published its first MapSwipe projects for the floods, over the Swan Valley and around Dauphin. (MapSwipe [3234](https://mapswipe.org/en/projects/01KXCV7WKSBNGP2QNA3YX9D4TV/) and [3253](https://mapswipe.org/en/projects/01KXGEBK32Q6WR1GXVQBRBE6MT/)) | Existing projects the design must account for |
+| July 29 | Reports described more than 300 damaged crossings or road sites and approximately 1,000 affected Dauphin homes. (CP24) | Highlights the importance of complete road networks, including rural access roads and crossings |
+| August 7 | A second Swan Valley MapSwipe project opened over the same area. By October 29 it was 54% done, with 359 volunteers. (MapSwipe [3334](https://mapswipe.org/en/projects/01KZE9VD3M0Z0TC31Q9HJ8XDMR/)) | Existing projects the design must account for |
+| September 7 | Dauphin's emergency department reopened in temporary space, while repairs to the rest of the health centre went on. ([bdnmb.ca](https://bdnmb.ca/emergency-department-reopens-following-major-flooding-at-dauphin-hospital/)) | Prolonged disruption to health services means residents may travel farther for care, which makes complete road mapping more important for assessing access and alternative routes |
+
+## Starting Points
+
+The three things known at the start ([Where a Project Starts](../../getting-started/methodological-overview.qmd#where-a-project-starts)) took a concrete form.
+
+**Something had happened.** The timeline above.
+
+**A general description of the area.** From the communities named in the news, a starting polygon of approximately 15,800 km² was drawn by hand over the Swan River valley, Dauphin and the western shore of Lake Winnipegosis. It is where the assessment started, not the project boundary.
+
+::: {layout-ncol=2}
+![The starting polygon, drawn by hand around the first communities named. Its west edge follows the Manitoba–Saskatchewan border and its east edge the shores of Lake Winnipegosis and Dauphin Lake.](images/starting-polygon.webp){.map-figure fig-alt="Map of west-central Manitoba with a magenta polygon of about 15,800 square kilometres around the Swan River valley, Dauphin and the west shore of Lake Winnipegosis."}
+
+![Where each place is: the municipalities, towns, reserves and parks of the study region, with the three areas of the example named in magenta and the starting polygon as a thin magenta line.](images/where-each-place-is.webp){.map-figure fig-alt="Reference map of the Parkland study region showing municipality names, towns, numbered reserves and parks, rivers and highways, on both sides of the Manitoba–Saskatchewan border."}
+:::
+
+**The area was not completely mapped in OSM.** In the centre of the Town of Swan River, OpenStreetMap had the streets, the river and the railway but only 35 buildings. Microsoft's building footprints, detected by machine learning from imagery, showed 1,254 more in the same view.
+
+![What OpenStreetMap showed in Swan River on October 28, 2026 (left), and the buildings that were really there (right, in red: in the imagery but not in OSM).](images/osm-gap-swan-river.webp){.map-figure fig-alt="Two maps of central Swan River side by side. Left: OSM streets with few buildings. Right: the same streets with over a thousand red building footprints missing from OSM."}
+
+From these three starting points, the next step was the mapping needs assessment: [The Region in Nine Maps](region.qmd).

@@ -1,0 +1,71 @@
+---
+title: "Completeness Indicators"
+subtitle: "Step 2: Mapping Gap Analysis"
+---
+
+::: {.levels}
+**Conceptual.** Completeness is the share of what exists that the map already holds, and its pattern matters as much as its size.
+
+**Methodological.** Divide matched reference buildings by assessable reference buildings, per aggregation unit, leaving out units with too few buildings to rate; then compare the share missing across territorial and social factors.
+
+**Technical.** Assign each footprint to a unit by its representative point, aggregate counts per unit, apply a minimum count, and cross-tabulate the share missing by factor.
+:::
+
+## Measuring Estimated Completeness
+
+Consider an example containing 1,000 assessable reference building footprints.
+
+Of these footprints, 720 correspond to existing OSM buildings and 280 have no sufficient correspondence.
+
+The estimated reference-based building completeness is:
+
+**Estimated completeness = Matched reference buildings ÷ Assessable reference buildings × 100**
+
+In this example:
+
+**720 ÷ 1,000 × 100 = 72%**
+
+The analysis therefore identifies:
+
+| Indicator | Result |
+|---|---:|
+| Assessable reference buildings | 1,000 |
+| Matched buildings | 720 |
+| Potentially missing buildings | 280 |
+| Estimated completeness | 72% |
+
+These results can be aggregated by municipality, community, settlement, watershed or another appropriate geographic unit.
+
+## Choosing the Aggregation Unit
+
+Two scales serve different purposes.
+
+- **Governing units** carry the decisions of [Step A](../step-3/a/index.qmd): whether a unit is traced, validated, offered or left out.
+- **Dissemination areas**, the smallest areas for which the census reports, show the pattern inside units and connect the gap to census measures of need.
+
+A rate computed from a handful of buildings is noise. Areas below a minimum number of footprints (20 in the Parkland application) are left unrated rather than shown as 0% or 100%.
+
+Both the share and the count matter. A unit 90% complete with 3,000 buildings still has 300 to trace; a unit 10% complete with 30 buildings has 27. Decision rules therefore usually combine a completeness threshold with a minimum number missing ([R2](../step-3/a/r2-data-gap.qmd)).
+
+## Reading the Pattern of the Gap
+
+The pattern of the gap matters as much as its size. Knowing why some places are mapped and others are not helps choose the right tools later.
+
+Comparing the share of missing buildings across factors shows what the gap follows.
+
+| Factor | Question |
+|---|---|
+| Region | Is the gap concentrated in one part of the area? |
+| Elevation or terrain | Does it follow a physical boundary? |
+| Settlement | Is it higher in farmyards and lone buildings than in towns? |
+| Distance to services | Is it higher far from hospitals and towns? |
+| Income, housing condition, Indigenous identity | Does it follow need, or ignore it? |
+| Distance to the hazard | Is it higher near the event, or no different? |
+| Building size and land use | Does it follow what the reference detects well? |
+| Edit history | Does it follow a past import, or a past mapping campaign? |
+
+A gap that follows an old import or a past campaign says little about need or hazard. In that case, mapping the emptiest places first will not, on its own, reach the people most at risk, and exposure and need must be written into the order of the work deliberately ([Step I](../step-3/i-project-division.qmd)).
+
+## Completeness Is Also Description
+
+A building with no type or address, or a road crossing with no bridge or culvert tag, is only partly useful. Alongside geometric completeness, record attribute completeness: the share of buildings with a type, the share with an address, the share of road length with a name, and the share of road–stream crossings with a bridge, culvert or ford tag.

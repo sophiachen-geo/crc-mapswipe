@@ -1,0 +1,24 @@
+---
+title: "Automated Testing"
+---
+
+## What Runs Today
+
+| Check | Where | What it catches |
+|---|---|---|
+| Site build | GitHub Actions on every pull request and push to `main` | Broken Quarto syntax, missing pages in the sidebar, unreadable notebooks |
+| Link and anchor check | Before review, on the rendered site | Links to pages or headings that do not exist |
+| Notebook execution | By the author: Restart, Run All, save | Code that no longer runs; outputs out of date |
+
+The illustrative code on the method pages is tested on synthetic data before publication but is not executed by the site build.
+
+## Planned for the Reference Implementation
+
+::: {.status-pending}
+To be defined with the first tested release.
+:::
+
+- **Unit tests** for each algorithm, on small synthetic geometries with known answers (for example, a footprint exactly half covered by an OSM outline).
+- **Contract tests** checking each stage's outputs against its [data contract](data-contracts.qmd).
+- **Regression tests** on a frozen extract, so that a change in results can be attributed to code rather than data.
+- **Sensitivity tests** confirming that documented conclusions, such as the order of regions by completeness, hold under alternative matching rules.

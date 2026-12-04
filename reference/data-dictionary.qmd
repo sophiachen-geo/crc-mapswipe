@@ -1,0 +1,54 @@
+---
+title: "Data Dictionary"
+---
+
+::: {.status-pending}
+**Proposed schema.** Layer and attribute names describe the intended analytical database. The released implementation's [data contracts](../developers/data-contracts.qmd) are authoritative once published.
+:::
+
+## Layers
+
+| Layer | Geometry | Created in | Content |
+|---|---|---|---|
+| `aoi_initial` | Polygon | [Step 0](../methodology/step-0/index.qmd) | The starting area as received |
+| `aoi_acquisition` | Polygon | [Step 0](../methodology/step-0/acquisition-extent.qmd) | The extent used for every download |
+| `units_candidate` | Polygon | [Step 0](../methodology/step-0/territorial-discovery.qmd) | Every governing unit touching the study region |
+| `municipalities`, `census_subdivisions`, `designated_places`, `reserve_boundaries` | Polygon | [Step 1](../methodology/step-1/geometry-preparation.qmd) | Territorial frames, reserve land cut out of municipal polygons |
+| `parks`, `forests`, `watersheds`, `water`, `wetlands` | Polygon | [Step 1](../methodology/step-1/geometry-preparation.qmd) | Land and water context |
+| `roads` | Line | [Step 1](../methodology/step-1/geometry-preparation.qmd) | OSM roads; reference roads kept separately |
+| `osm_buildings` | Polygon | [Step 1](../methodology/step-1/geometry-preparation.qmd) | OSM buildings at the retrieval time |
+| `reference_buildings` | Polygon | [Step 1](../methodology/step-1/geometry-preparation.qmd) | Reference footprints, never uploaded to OSM |
+| `buildings_matched` | Polygon | [Step 2](../methodology/step-2/building-matching.qmd) | Reference footprints with their match class |
+| `completeness_units` | Polygon | [Step 2](../methodology/step-2/completeness-indicators.qmd) | Completeness by aggregation unit |
+| `units_scored` | Polygon | [Step 3, A](../methodology/step-3/a/index.qmd) | Units with rule results and decisions |
+| `operational_areas` | Polygon | [Steps D–G](../methodology/step-3/f-empty-land.qmd) | Project area less empty land, water and protected land |
+| `projects`, `tasks`, `priority_areas` | Polygon | [Step I](../methodology/step-3/i-project-division.qmd) | Proposed projects and their task grids |
+
+## Key Attributes
+
+| Attribute | Layer | Type | Meaning |
+|---|---|---|---|
+| `unit_id`, `unit_name`, `unit_kind` | Unit layers | Text | Identifier, name and kind (municipality, reserve, Northern Affairs community, park) |
+| `authority` | Unit layers | Text | Who governs the unit and can be contacted |
+| `is_community` | `units_scored` | Boolean | First Nation reserve or Northern Affairs community; triggers consent first (R5) |
+| `buildings`, `matched`, `missing` | `completeness_units`, `units_scored` | Integer | Reference footprints, those matched in OSM, those potentially missing |
+| `completeness` | `completeness_units`, `units_scored` | Percent | `matched ÷ buildings × 100`; null below the minimum count |
+| `match_class` | `buildings_matched` | Text | Matched, potentially missing, uncertain or not assessable |
+| `event_record` | `units_scored` | Text | Evidence for R1, with its source; null when none was found |
+| `share_in_hazard_system` | `units_scored` | Fraction | Share of the unit inside the hazard system, for R4 |
+| `r1` … `r4` | `units_scored` | Boolean | Result of each boundary rule |
+| `decision` | `units_scored` | Text | See below |
+| `imagery_date`, `imagery_resolution`, `zoom` | `operational_areas`, `projects` | Date, metres, integer | From [Step H](../methodology/step-3/h-imagery-assessment.qmd) |
+| `task_buildings` | `tasks` | Integer | Reference footprints in the task |
+
+## Decision Labels
+
+| Label | Meaning |
+|---|---|
+| Trace | In the project area; buildings are traced |
+| Attributes and validation | In the project area; geometry is largely complete |
+| Consent first | In the project area; no task starts before the community agrees |
+| Offer | Outside the boundary but in the same system; offered on the community's terms |
+| Separate project | Passes the event and settlement rules but belongs to another hazard system |
+| Out | Fails a rule; recorded with the rule it failed |
+| Candidate | Passes all rules on rescoring; listed for a decision rather than added |

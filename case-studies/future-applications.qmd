@@ -1,0 +1,31 @@
+---
+title: "Future Canadian Applications"
+---
+
+The methodology was first applied to a flood response on the Prairies. Its structure, evidence first, then boundary rules, then design decisions, is meant to travel; its thresholds and datasets are not. This page records where it is expected to be applied next and what each setting would change. None of these applications has been carried out with this methodology yet.
+
+## Applications Already Identified
+
+| Application | Origin | What changes in the method |
+|---|---|---|
+| Assiniboine follow-on | Parkland boundary decisions | Same method and rules; R4 applied to the Assiniboine basin; consent first for Waywayseecappo First Nation and the Cote and Keeseekoose reserves |
+| Multi-hazard blue-sky list (for example Val-d'Or and Malartic, Quebec) | Planning-ahead approach | No event record: R1 is replaced by hazard exposure; the starting point is a town, not a polygon |
+| Mini Maps for rural communities | Special initiative | Small units, often under 5,000 people; Step F and task splitting dominate |
+| Watershed-based flood mapping | Special initiative | The watershed is the frame from the start; R4 becomes the boundary itself |
+| Coastal infrastructure mapping | Special initiative | Features beyond buildings and roads: wharves, breakwaters, shoreline access |
+
+## Adapting to Other Regions
+
+| Setting | Considerations |
+|---|---|
+| Wildfire responses | Fire perimeters and fuel types replace flood water; evacuation routes and single-access communities rise in priority; post-fire imagery may arrive quickly |
+| Quebec | French-language sources and place names; municipal regional county municipalities (MRC) as an additional level of authority |
+| British Columbia and the North | Very large units and unorganized territory; steep terrain and dense forest limit imagery; many small First Nation reserves |
+| Atlantic Canada | Coastal hazards; dispersed settlement along roads |
+| Territories | Few governing units, very large areas; imagery availability and community consent dominate the design |
+
+## What Each New Application Should Record
+
+- The thresholds used for each rule, and why they differ from earlier applications.
+- The reference datasets, their dates and licences.
+- Where results differ from an earlier version of the method, a note in the [Changelog](../changelog.qmd).

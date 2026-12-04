@@ -1,0 +1,85 @@
+---
+title: "Step H: Imagery Assessment"
+subtitle: "Can Volunteers Effectively Perform the Mapping Activities?"
+---
+
+::: {.levels}
+**Conceptual.** Volunteers can only map what the imagery shows clearly.
+
+**Methodological.** For each operational area, compare the available imagery for date, resolution, cloud, season and alignment; set the zoom; defer what cannot be mapped remotely; and draw project lines where the best source changes.
+
+**Technical.** Query imagery metadata (for example Esri World Imagery Wayback) by area, tabulate capture date and resolution, and inspect sample locations in the editor at the candidate zoom levels.
+:::
+
+## Introduction
+
+Building identification and tracing depend on the availability of suitable imagery.
+
+Step H evaluates the imagery covering the proposed operational mapping areas.
+
+Relevant characteristics include imagery availability, acquisition date, spatial resolution, cloud or snow obstruction, geographic coverage, imagery seams and consistency between imagery metadata and the imagery displayed to volunteers.
+
+Alternative imagery sources may also be considered where available and appropriate.
+
+The results establish where suitable imagery is available, where alternatives may be required and where mapping activities may need to be deferred.
+
+::: {.callout-note}
+## Learning Objectives
+
+- Assess imagery for date, clarity, season and alignment.
+- Choose the zoom level for MapSwipe and for tracing.
+- Recognize what pre-event imagery can and cannot support.
+:::
+
+## Conceptual Foundations
+
+Match the imagery to the land.
+
+- Forested areas need imagery from the fall, winter or early spring, when the leaves are off and what stands under the trees shows. Farmland and towns can be mapped from imagery of any season.
+- What is available varies widely from place to place, so a very large region may have no single source that is clear and recent across all of it.
+- Imagery taken before a disaster suits a building baseline but cannot show damage. Damage mapping, for example with MapSwipe Compare Dates, waits until post-disaster imagery is released.
+
+## Methodological Rationale
+
+Drawing project lines where the best imagery changes lets each project use one source ([Step I](i-project-division.qmd)); a project that mixes sources confuses volunteers and produces offsets between tasks.
+
+## Inputs
+
+Operational areas from Step G; imagery metadata from the providers available in the editors and in MapSwipe.
+
+## Procedure
+
+In the editor, compare the available sources for date, clarity, cloud and alignment, and find the highest zoom at which buildings are still sharp: usually **17 or 18 for MapSwipe** and **18 or more for tracing**. Gravel roads and driveways show well at zoom 17 or 18, but culverts and small bridges often need the highest zoom available, or street-level photos where they exist. An area with no clear or recent imagery cannot be mapped remotely.
+
+1. Tabulate the newest capture date and resolution for each area.
+2. Check a sample of locations at the candidate zoom, including where metadata say the source changes.
+3. Flag areas where an older orthophoto appears at the highest zoom, which changes the zoom to use.
+4. Where the imagery is old, list the areas whose newer buildings are checked in the field.
+
+## Practical Example
+
+In Parkland, every image predated the June 2026 floods, from 2021 in the oldest areas to 2025 in the newest. A building baseline could proceed; damage mapping had to wait for post-flood imagery ([Project Design](../../case-studies/parkland/project-design.qmd#imagery-dates-by-area)).
+
+## Technical Implementation
+
+Imagery metadata services return capture date and resolution per footprint polygon; intersecting them with the operational areas gives the table. Visual checks remain manual.
+
+## Outputs
+
+An imagery table per area (source, date, resolution, season, zoom), areas to defer, and areas whose newer buildings need field checks.
+
+## Interpretation
+
+Imagery age caps what the project can claim: a map traced from 2021 imagery is complete as of 2021.
+
+## Validation
+
+The zoom chosen shows buildings sharply at sample locations in every area, and metadata match what the editor displays.
+
+## Limitations
+
+Metadata describe the source, not the view: seams, haze and offsets show up only on inspection.
+
+## Next Step
+
+[Step I](i-project-division.qmd) divides the work into projects and tasks.

@@ -1,0 +1,57 @@
+---
+title: "Step 1: Data Preparation"
+subtitle: "Introduction and Objectives"
+---
+
+## Introduction
+
+Geographic datasets acquired from different sources cannot necessarily be compared or analysed directly.
+
+They may represent geographic features differently, use incompatible coordinate reference systems, contain invalid geometries or employ different attribute schemas.
+
+The objective of Step 1 is to transform heterogeneous source datasets into a consistent, analysis-ready geographic database.
+
+Step 1 also completes the mapping needs assessment. Once the data are consistent, they are read together as a set of preliminary regional maps, which show what the territory is like and what the project will need to account for.
+
+::: {.callout-note}
+## Learning Objectives
+
+By the end of Step 1, you should understand how to:
+
+- Integrate datasets distributed in different formats.
+- Validate and prepare geographic geometries.
+- Select appropriate coordinate reference systems.
+- Standardize geographic attributes and identifiers.
+- Preserve the geographic coverage required for subsequent analysis.
+- Read the region through preliminary maps, and relate each map to the decisions it informs.
+:::
+
+## Inputs
+
+The source datasets, candidate units, acquisition extent and provenance record produced in [Step 0](../step-0/index.qmd).
+
+## Chapter Map
+
+| Page | Sections covered |
+|---|---|
+| [Data Formats](data-formats.qmd) | Concepts: integrating heterogeneous formats |
+| [Coordinate Reference Systems](coordinate-reference-systems.qmd) | Concepts and rationale: storage, measurement and display |
+| [Geometry Preparation](geometry-preparation.qmd) | Procedure: validity, duplicates, reconciling territorial layers |
+| [GeoPackage Structure](geopackage-structure.qmd) | Outputs: the analytical database |
+| [Preliminary Regional Maps](preliminary-maps.qmd) | Interpretation: reading the region before deciding |
+| [Practical Tutorial](tutorial.qmd) | Example, implementation, validation, limitations |
+
+## Outputs
+
+At the end of Step 1, the geographic datasets are standardized, validated and organized for spatial analysis.
+
+The system now contains two principal building datasets: buildings already represented in OpenStreetMap and independently derived reference building footprints.
+
+Together, Steps 0 and 1 deliver the two outcomes of the mapping needs assessment:
+
+1. **An understanding of the region**, in the form of preliminary maps of governance, people, terrain, hydrology, land use, buildings, access and hazards.
+2. **Data ready for project design**, in a single analytical database.
+
+## Next Step
+
+The relationship between the two building datasets is examined in [Step 2](../step-2/index.qmd).

@@ -1,0 +1,44 @@
+---
+title: "Contributing"
+---
+
+## Editing a Page
+
+Each page is a `.qmd` file: Markdown with a short header.
+
+```text
+---
+title: "Empty Land"
+subtitle: "Step 3: Project Design"
+---
+```
+
+- Titles and headings use title case, with a colon rather than a dash between a step and its name, for example `Step F: Empty Land`.
+- `##` headings appear in the page's "On this page" menu and become link anchors.
+- Link to another page by its relative `.qmd` path; Quarto converts it. Do not start links with `/`.
+- A new page must also be added to the sidebar in `_quarto.yml`.
+
+## Writing Method Pages
+
+- Follow the chapter structure in the [Methodological Overview](../getting-started/methodological-overview.qmd#how-each-chapter-is-structured), and open with the three levels of explanation in a `{.levels}` box.
+- Keep the general method separate from any one application: thresholds are parameters, and case numbers belong in a case study.
+- Code comes after the objective and the method, and is labelled as illustrative unless it belongs to a tested release.
+- Mark anything not yet implemented or approved with a `{.status-pending}` box.
+- Do not include internal file paths, internal operational records or unpublished community-specific information.
+
+## Adding a Runnable Notebook
+
+1. Create the notebook in `tutorials/`, for example `tutorials/03-completeness.ipynb`.
+2. Make the first cell a Raw cell with the page title and a one-sentence description in YAML.
+3. Write it as steps: a Markdown cell with a `## Step N: …` heading, then the code.
+4. Make it runnable on its own; Colab and Binder open one notebook at a time.
+5. Add new packages to `requirements.txt`, and a `%pip install -q` cell if Colab may lack them.
+6. Restart the kernel, Run All, and save before committing.
+
+## Images
+
+Store figures beside the page that uses them, as WebP at most 1,600 pixels wide, with a caption that matches the map legend and an `fig-alt` description. Check that each image's labels are cleared for publication.
+
+## Review
+
+Open a pull request. The site build must pass, and every new link and anchor should resolve on the rendered site.

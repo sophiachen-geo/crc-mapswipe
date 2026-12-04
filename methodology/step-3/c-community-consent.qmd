@@ -1,0 +1,111 @@
+---
+title: "Step C: Indigenous Territories and Community Consent"
+subtitle: "Where Can Mapping Activities Proceed?"
+---
+
+::: {.levels}
+**Conceptual.** Being relevant to a response does not make a community's land available to map.
+
+**Methodological.** Apply consent as a boundary rule: no task on reserve or community-governed land before the community agrees, and the community decides what is mapped and how data are shared.
+
+**Technical.** Keep community land as separate polygons, excluded from every operational layer until consent is recorded, and track consent status per unit.
+:::
+
+## Introduction
+
+Step C addresses applicable community engagement, governance and authorization considerations.
+
+A territory may be relevant to a humanitarian intervention without being immediately available for mapping activities.
+
+Geographic evidence can support the identification of territories where engagement may be required, but cannot establish community consent.
+
+The methodology therefore distinguishes planning inclusion from operational authorization.
+
+Areas awaiting applicable authorization must remain identifiable and must not be included in operational projects prematurely.
+
+The relevant requirements must be established with the appropriate communities and organizational authorities rather than inferred solely from geographic datasets.
+
+::: {.callout-note}
+## Learning Objectives
+
+- Explain why consent is a rule of the boundary and not only a step of the plan.
+- Distinguish "consent first" from "offer".
+- Apply different permission levels to different kinds of features.
+:::
+
+## Conceptual Foundations
+
+Mapping from imagery needs no permission, but mapping a community's land without its agreement breaks trust and, for First Nations, the OCAP principles of data sovereignty (ownership, control, access and possession). The CARE principles for Indigenous data governance (collective benefit, authority to control, responsibility and ethics) point the same way.
+
+## Methodological Rationale
+
+This is why consent is a rule of the boundary and not only a step of the plan. Consent is the fifth boundary criterion, applied to every reserve and community-governed unit, whatever the data gap.
+
+- Consent comes before any task.
+- The community decides what is mapped and how the data are shared.
+- Its land is left out of the municipal task areas, and stays out of every polygon until consent is given.
+
+An existing Canadian Red Cross agreement with a First Nation can be the way to first ask about mapping, but it is not consent to map, and consent is still sought on its own.
+
+## Inputs
+
+Units of kind First Nation reserve, Métis settlement, Northern Affairs or other community government; the decisions of Step A; Canadian Red Cross agreement boundaries.
+
+## Procedure
+
+Communities reach Step C in two ways.
+
+- **Consent first:** the community lies inside the project area and passes the other rules. It is part of the planning territory, but no task starts on its land before it agrees.
+- **Offer:** the community lies in the same river system but has no event record of its own. The project is offered to it on its own terms rather than included.
+
+### Permission Levels by Feature
+
+Consent is not all or nothing. Agreements can distinguish what may be mapped freely, what needs the community's approval, and what must not be mapped at all. The following levels are an example used in practice; each community sets its own.
+
+| Permission level | Feature types |
+|---|---|
+| Permitted | Highways and public roads, including sections crossing reserve land; bridges, culverts and fords; rail and transmission corridors; lakes, rivers, streams and drainage features; land cover and fuel types; parks, forests and published administrative boundaries |
+| Requires community approval | Internal roads; band offices, schools, nursing stations, fire halls, community halls and arenas; airstrips, docks and barge landings; water treatment plants, powerhouses and fuel storage facilities |
+| Do not map | Dwellings, addresses and unit numbers; sacred, ceremonial and burial sites; traplines and harvesting or medicine gathering areas; fire hydrants and similar assets; assembly and muster points |
+
+### Roads Are Different
+
+Unlike buildings, the roads that cross or serve First Nation land are part of the public network that everyone travels, so they can usually be mapped. The consent rule written for buildings may therefore not apply to roads in the same way, and a road project needs its own boundary.
+
+## Practical Example
+
+In Parkland, three Northern Affairs communities were in the project area with consent first, and eight First Nation and Northern Affairs communities in the same river system were offered the project. A 2022 flood evacuation in one offered community showed that it does flood, one more reason to offer the mapping on its own terms ([Boundary Decisions](../../case-studies/parkland/boundary.qmd#consent-and-offers)).
+
+## Technical Implementation
+
+Community polygons are kept as a separate layer with a `consent_status` attribute (not asked, asked, agreed with conditions, declined). Operational layers are computed as the planning territory minus every community polygon whose status is not "agreed"; agreed communities are added back with the feature permissions they set.
+
+## Outputs
+
+Consent status per community, the authorized territory, and the feature permissions that apply in each community.
+
+## Interpretation
+
+A community outside the authorized territory is not out of the project. It is waiting, or it has chosen.
+
+## Validation
+
+No operational polygon, task or MapSwipe group intersects community land without recorded agreement.
+
+## Limitations
+
+Geographic data identify where engagement may be required; they cannot say who speaks for a community or what it will accept.
+
+## Governance Checklist
+
+| Consideration | Question to answer |
+|---|---|
+| Indigenous data sovereignty | Have the First Nations in and next to the area agreed, and how do the OCAP and CARE principles apply? |
+| Métis and Northern Affairs communities | Have the community councils, in the core and among the offers, been asked what to map and how data are shared? |
+| Local OSM community | Has the Canadian OSM community been told, per the OSMF Organised Editing Guidelines? |
+| Government partners | Which municipalities and provincial offices want the data, and on what terms? |
+| Do no harm | Which features or attributes must not be mapped or published? |
+
+## Next Step
+
+[Step D](d-land-and-water.qmd) removes land with nothing to map.

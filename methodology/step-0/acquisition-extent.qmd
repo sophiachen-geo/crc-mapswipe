@@ -1,0 +1,69 @@
+---
+title: "Defining the Acquisition Extent"
+subtitle: "Step 0: Data Acquisition"
+---
+
+::: {.levels}
+**Conceptual.** Data must cover every place the analysis will speak about, in full, or the analysis will describe a fragment as if it were the whole.
+
+**Methodological.** Acquire data for the complete territorial units that the initial AOI touches, plus the margins required by later distance-based operations.
+
+**Technical.** Select every unit that intersects the AOI, dissolve the selection, and buffer it by the largest distance used downstream.
+:::
+
+## Conceptual Foundations
+
+The geographic area initially supplied by a requester may intersect several municipalities, communities or other territorial units without containing them entirely.
+
+Where the methodology requires complete territorial units to be assessed, the acquisition extent must include those units in their entirety.
+
+The initial AOI is therefore used to identify candidate territorial units before comprehensive data acquisition takes place.
+
+```text
+Initial AOI
+      +
+Territorial boundary datasets
+      │
+      ▼
+Candidate territorial units
+      │
+      ▼
+Complete assessment extent
+      │
+      ▼
+Acquisition extent with analytical margins
+```
+
+## Methodological Rationale
+
+Consider a hypothetical municipality containing 1,000 buildings.
+
+If the initial AOI intersects only a small portion of that municipality containing 40 buildings, acquiring data exclusively within the initial AOI would provide an incomplete representation of the municipality.
+
+A subsequent analysis might incorrectly conclude that the municipality contains fewer than 50 buildings.
+
+The geographic scope of acquisition must therefore correspond to the geographic scope of the intended analysis.
+
+## Analytical Margins
+
+Some operations look beyond the boundary of the area they describe. Identifying land located more than one kilometre from the nearest building ([Step F](../step-3/f-empty-land.qmd)) requires the buildings within one kilometre outside the boundary; without them, the edge of every unit looks emptier than it is. The margin should therefore be at least the largest distance used by any later operation.
+
+| Operation | Distance that sets the margin |
+|---|---|
+| Empty land (Step F) | Distance from buildings and roads |
+| Matching tolerance (Step 2) | Matching distance, if any |
+| Access to services | Road distance to the nearest facility, which may lie well outside the area |
+
+Access measures are the exception to a fixed margin: the nearest hospital may be 50 km away, so facilities are acquired for a wider region than buildings.
+
+## Procedure
+
+1. Read the initial AOI and the territorial boundary datasets in a common projected CRS.
+2. Select every unit that touches the AOI ([Territorial Discovery](territorial-discovery.qmd)).
+3. Dissolve the selected units into the complete assessment extent.
+4. Buffer the assessment extent by the analytical margin to obtain the acquisition extent.
+5. Use the acquisition extent, not the AOI, for every data request.
+
+## Limitations
+
+A larger extent costs more to download and process, and very large units, such as northern municipalities or unorganized territories, can make the extent far larger than the area of interest. In those cases a unit may be subdivided, for example by census subdivision or dissemination area, provided the subdivision is recorded and applied consistently in later steps.

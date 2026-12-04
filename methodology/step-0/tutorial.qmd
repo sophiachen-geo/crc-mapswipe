@@ -1,0 +1,94 @@
+---
+title: "Practical Tutorial"
+subtitle: "Step 0: Data Acquisition"
+---
+
+## Practical Example
+
+The 2026 Parkland floods began with a starting polygon of about 15,800 km² drawn around the first communities named in the news. It cut through five municipalities and took in about 4,000 km² of provincial forest and Crown land holding only 123 buildings. Territorial discovery replaced it with 100 complete governing units on both sides of the Manitoba–Saskatchewan border, and the data were acquired for those units rather than for the polygon.
+
+![The Parkland starting polygon, drawn by hand around the first communities named. It is where the assessment starts, not the project boundary.](../../case-studies/parkland/images/starting-polygon.webp){.map-figure fig-alt="Map of west-central Manitoba with a hand-drawn magenta polygon around the Swan River valley, Dauphin and the west shore of Lake Winnipegosis." width="70%"}
+
+The full sequence, and the datasets acquired, are in the case study: [Overview and Timeline](../../case-studies/parkland/index.qmd) and [Data Used](../../case-studies/parkland/data.qmd).
+
+## Technical Implementation
+
+::: {.callout-note}
+## Illustrative Code
+
+The snippets below show the operations with GeoPandas. They are illustrative sketches tested on synthetic data, not the reference implementation, whose interfaces are documented once released ([Installation](../../getting-started/installation.qmd#reference-implementation)).
+:::
+
+**Candidate units and the acquisition extent.** Every unit that touches the AOI is kept whole, then the union is buffered by the analytical margin. Both layers are in NAD83 / Statistics Canada Lambert (EPSG:3347), so distances are in metres.
+
+```python
+import geopandas as gpd
+
+aoi = gpd.read_file("aoi_initial.geojson").to_crs(3347)
+units = gpd.read_file("boundaries.gpkg", layer="governing_units").to_crs(3347)
+
+# Candidate units: every unit that touches the AOI, kept whole
+candidates = units[units.intersects(aoi.union_all())]
+
+# Acquisition extent: the complete units plus an analytical margin
+margin_m = 2_000
+extent = candidates.union_all().buffer(margin_m)
+```
+
+**A provenance entry for each acquired file.** The entry is appended to a log stored with the data.
+
+```python
+import datetime as dt
+import hashlib
+import json
+from pathlib import Path
+
+def record_provenance(path, source, url, extent, version=None, params=None):
+    data = Path(path).read_bytes()
+    entry = {
+        "file": str(path),
+        "source": source,
+        "url": url,
+        "retrieved_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "version": version,
+        "request_extent": list(extent.bounds),
+        "parameters": params or {},
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "bytes": len(data),
+    }
+    with open("provenance.jsonl", "a") as f:
+        f.write(json.dumps(entry) + "\n")
+    return entry
+```
+
+In desktop GIS, the same selection is *Select by Location* with the *intersect* predicate, followed by *Dissolve* and *Buffer*.
+
+## Outputs
+
+| Output | Format |
+|---|---|
+| `units_candidate` | Polygon layer of candidate governing units |
+| `aoi_acquisition` | Polygon of the acquisition extent |
+| Source files | As received, in a read-only folder |
+| `provenance.jsonl` | One entry per acquired file |
+
+## Interpretation
+
+The candidate list says only that each unit touches the area of interest. A long list is not a sign of a large project: most candidates in a response are usually left out or offered rather than mapped, once [Step A](../step-3/a/index.qmd) applies the boundary rules.
+
+## Validation
+
+- Every candidate unit lies whole inside the acquisition extent.
+- No candidate is a fragment of a unit cut by the AOI.
+- Units of every kind of authority appear, on both sides of any provincial or territorial border.
+- Each dataset covers the whole extent, and each file has a provenance entry.
+
+## Limitations
+
+- Boundary files have vintages. A 2021 census subdivision may not match a municipality amalgamated since, and cartographic boundary files follow the shoreline rather than the legal limit.
+- Event records are uneven. News reports favour towns; rural and First Nation impacts may be under-reported.
+- A margin chosen too small silently biases distance-based results at the edges of the extent.
+
+## Next Step
+
+The acquired data are prepared, integrated and read as preliminary regional maps in [Step 1](../step-1/index.qmd).

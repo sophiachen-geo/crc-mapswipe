@@ -1,0 +1,11 @@
+---
+title: "Command-Line Reference"
+---
+
+::: {.status-pending}
+**Not yet published.** No command-line tool has been released with this methodology. Commands will be documented here once they correspond to a tested, integrated software release. Until then, the runnable material on this site is limited to the [worked examples](../getting-started/installation.qmd#worked-examples) and the illustrative code on the method pages.
+:::
+
+## Intended Scope
+
+The command-line interface is expected to expose one command per pipeline stage described in the [Software Architecture](architecture.qmd): acquire, prepare, analyse, design and export, each reading the project configuration and the project GeoPackage. This page will list each command with its arguments, inputs, outputs and exit codes.

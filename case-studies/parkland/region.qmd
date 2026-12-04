@@ -1,0 +1,100 @@
+---
+title: "The Region in Nine Maps"
+subtitle: "Manitoba: Dauphin and Parkland"
+---
+
+The mapping needs assessment of Steps 0 and 1 ended with two things: data ready for project design, and an understanding of the region in nine maps. The maps cover the whole study region, 100 governing units, 65 in Manitoba and 35 in Saskatchewan, from open data. They carry no project boundary, because at this stage the boundary was still open; the dashed line on each map is the starting polygon. Figures quoted below refer to the final project area, described in [Boundary Decisions](boundary.qmd).
+
+The general method, and what each map contributes to the boundary and to the plan, is in [Preliminary Regional Maps](../../methodology/step-1/preliminary-maps.qmd).
+
+## 1. Governance and Land Tenure
+
+![Map 1: municipalities, Northern Affairs communities, First Nation reserves, provincial forests and parks, and Riding Mountain National Park.](images/map-1-governance.webp){.map-figure fig-alt="Map of governing units: white municipalities, orange First Nation reserves, purple Northern Affairs communities, light green provincial forests and dark green Riding Mountain National Park." width="80%"}
+
+**What the data show.** Four kinds of authority share the region. On the Manitoba side the study region holds 25 municipalities, 15 Northern Affairs communities, 13 First Nation reserve parcels and 8 provincial parks outside municipalities. In Saskatchewan it holds 14 rural municipalities, 6 towns, 8 villages and 7 reserve parcels of the Cote, Keeseekoose and The Key First Nations. Provincial forests and Riding Mountain National Park hold few buildings but surround the valleys where people live.
+
+**What it means for mapping.** This map says whom to contact and who must agree before anything is mapped. Each First Nation and Northern Affairs community decides before any task on its land, on either side of the border.
+
+## 2. People
+
+![Map 2: people per km² by 2021 dissemination area, population centres and the population ecumene.](images/map-2-people.webp){.map-figure fig-alt="Map of population density by dissemination area in shades of purple, with Dauphin and Swan River as the darkest areas and population centres outlined in red." width="80%"}
+
+**What the data show.** About 27,800 people live in the project area. A quarter are 65 or older, a quarter are Indigenous, 19% live below the low-income measure, and 8% of homes need major repairs. Dauphin and Swan River, the only population centres, hold about 41% of them; the rest live on farms and in villages. Need is higher in some places than others: in the nearby reserves and Northern Affairs communities, half of homes need major repairs, and around Kamsack in Saskatchewan the share is twice that of the project area.
+
+**What it means for mapping.** Since most people live outside the two towns, tracing rural farmsteads is most of the work. The census rates also show where need is highest, which later helps decide what to map first.
+
+## 3. Terrain and the Escarpment
+
+![Map 3: elevation above sea level, with rivers, showing the Porcupine Hills, Duck Mountain and Riding Mountain above the lake plain.](images/map-3-terrain.webp){.map-figure fig-alt="Shaded relief map in greens and browns, with three upland blocks in the west falling to a low green plain around Dauphin Lake and Lake Winnipegosis." width="80%"}
+
+**What the data show.** The Porcupine Hills, Duck Mountain and Riding Mountain rise to between 745 and 814 m and drop along the Manitoba Escarpment to the lake plain, falling from 749 to 261 m over 71 km between Duck Mountain and Dauphin Lake. More than half of the project area and 70% of its buildings lie below 350 m, on the plain where the 2026 water spread. Only 4% of the buildings stand above 500 m.
+
+**What it means for mapping.** The map shows where water comes from and where it collects. The buildings most needed on the map are on the low plain, which is also where most of them stand.
+
+## 4. Hydrology at Every Level
+
+![Map 4: drainage basins, Manitoba watershed districts and subdistricts, rivers and gauges.](images/map-4-hydrology.webp){.map-figure fig-alt="Map of drainage areas in blues for the Lake Winnipegosis and Lake Manitoba systems and oranges for the Assiniboine system to the south-west, with watershed district boundaries and river gauges." width="80%"}
+
+**What the data show.** Nearly all of the project area (95%) drains to Lake Winnipegosis and Lake Manitoba, and the other 5% to the Assiniboine River. Upland water reaches Lake Winnipegosis through Swan Lake, the Pine River, or Dauphin Lake and the Mossy River. On Manitoba's own map, most of the area lies in the Swan Lake and Inter-Mountain watershed districts.
+
+**What it means for mapping.** The map says which water system each place belongs to. Places in the Assiniboine basin flooded from a different river system, so they became a separate project ([R4](../../methodology/step-3/a/r4-hazard-system.qmd)).
+
+## 5. Land Use
+
+![Map 5: AAFC land use, showing forest, annual crops, hay and grassland, wetland and water.](images/map-5-land-use.webp){.map-figure fig-alt="Land-use map with dark green forest on the uplands, orange cropland on the plains, and blue lakes." width="80%"}
+
+**What the data show.** Forest (36%) and wetland (16%) cover half of the project area, mostly on the uplands. Annual crops take 28% and hay and grassland 16%. The plain of the Valley, Vermilion and Wilson rivers is grain country, while the Dauphin Lake shore keeps more hay than grain, a cattle landscape of scattered yards. Settlement and roads cover under 3% of the land.
+
+**What it means for mapping.** The buildings to trace are farmsteads spread thinly across farmland. Grain country also comes with many grain bins, which mappers must not tag as houses.
+
+## 6. Buildings and the OSM Gap
+
+![Map 6: share of reference buildings already in OSM, by 3 km cell, sized by the number of buildings.](images/map-6-buildings.webp){.map-figure fig-alt="Grid of coloured squares: red where under 20% of buildings are in OSM, blue where over 80%. The Swan River valley is red; the Dauphin plain and lake shore are mostly blue." width="80%"}
+
+**What the data show.** Microsoft's building footprints show 27,608 buildings in the project area. OSM holds 35% of them, leaving 17,872 to trace. The gap is very uneven: OSM has 90% of the buildings in the City of Dauphin and 52% around Dauphin Lake, but 36% on the Valley, Vermilion and Wilson plain and only 6% in the Swan River valley, where 9,486 are missing.
+
+**What it means for mapping.** This map says where the tracing work is. [Data Gap](data-gap.qmd) explains why the gap has this shape.
+
+## 7. Access and Critical Services
+
+![Map 7: roads by surface, road–stream crossings without a bridge, culvert or ford tag, hospitals, fire halls, schools and the 2026 washouts.](images/map-7-access.webp){.map-figure fig-alt="Road map showing a grid of gravel roads in orange and paved highways in black, with red dots at untagged road–stream crossings and symbols for hospitals and other services in the towns." width="80%"}
+
+**What the data show.** The project area has more than 8,100 km of public road, 85% of it unpaved where the surface is tagged, laid out as a gravel grid with a few paved highways. Roads cross streams 1,976 times, and 1,771 of those crossings have no bridge, culvert or ford in OSM. Hospitals, fire halls and schools cluster in Dauphin, Swan River and a few towns.
+
+**What it means for mapping.** One washed-out crossing can cut a farm off from all of these services, as the 2026 washouts on Highway 49, Highway 10 and the Duck Mountain roads showed. Roads therefore matter as much as buildings, especially where they cross streams.
+
+## 8. Floods, 2026 and Earlier
+
+![Map 8: units on the Flood Recovery Program list, the July 3 warnings, radar-mapped flood water in June and July 2026, and earlier floods mapped by radar.](images/map-8-floods.webp){.map-figure fig-alt="Map of the 2026 flood record with blue units on the recovery list, dark blue radar flood water along the Swan River and the Valley and Vermilion rivers, and small panels of earlier floods mapped by radar." width="80%"}
+
+**What the data show.** Every unit in the project area has a 2026 flood record. Satellite radar mapped 200 km² of flood water on land in June and July 2026, mostly in the Swan River valley and along the Valley, Vermilion and Wilson rivers. Only 8 buildings stand inside that water, because radar sees flooded fields, not flooded basements. Earlier records place floods in the same area in 1986, 1988, 1993, 2011, 2017 and 2022, from spring melt or heavy rain.
+
+**What it means for mapping.** Satellite flood maps cannot say which homes were damaged, so damage is located through the administrative record, such as the recovery program's list of communities. Since floods return every few years, a complete building map will serve the next flood as well as this one.
+
+## 9. Wildfire
+
+![Map 9: burned areas by decade from the National Burned Area Composite, and 2026 fire perimeters.](images/map-9-wildfire.webp){.map-figure fig-alt="Map of burned areas in shades of orange and red, concentrated on the forest edge north of the Swan River valley." width="80%"}
+
+**What the data show.** Fire is the region's second hazard. Since 2000, 494 km² of the project area has burned, three quarters of it on the forest edge of the Swan River valley, and 127 buildings stand inside those burns.
+
+**What it means for mapping.** The same building map serves wildfire planning too, which is a reason to finish the forest-edge tasks in the RM of Mountain and Swan Valley West completely.
+
+## Reading the Maps Together
+
+Read together, the maps show farmsteads spread thinly over farmland, a lake plain where the 2026 water spread and most buildings stand, two river systems, and four kinds of authority over the land. These features shape both the boundary and the tools.
+
+## What the Flood Asked of the Map
+
+Reading each event of the [timeline](index.qmd#the-2026-flood-timeline) for what it asks of the map leads to buildings and roads, and to the parts of each that matter most in this flood.
+
+| What happened | What it asks of the map |
+|---|---|
+| About 1,000 homes were affected in Dauphin, and Swan River ordered about 150 residents to leave. | **Every building**, so that responders can see where people live and which homes stand near the water |
+| The province opened Disaster Financial Assistance and the Flood Recovery Program, and the Canadian Red Cross opened its appeal. | **Buildings matched to a place**, so that assistance and eligibility can be checked by location |
+| More than 300 road, bridge and culvert sites were damaged in the Swan River valley, and highways washed out at Pine River and between Norquay and Pelly. | **The road network**, and above all the places where roads cross streams, since that is where the roads failed |
+| Pine Creek First Nation was cut off from essential services, and about 200 visitors were stranded in Duck Mountain Provincial Park. | **Which places depend on a single road**, so that it is clear who is cut off if one crossing fails |
+| Dauphin's hospital was evacuated, and its emergency department stayed closed until September 7. | **Hospitals and the routes to them**, to see how far people must travel for care |
+
+For Parkland, then, buildings and roads were both priorities. Buildings say who is affected; roads, with their crossings, say whether people can get out and help can get in. Building use, civic addresses and flood damage were needed too, but imagery cannot show them, so they wait for field work and for post-flood imagery later in the project.
+
+Next: [Data Gap](data-gap.qmd).

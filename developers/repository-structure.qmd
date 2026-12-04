@@ -1,0 +1,35 @@
+---
+title: "Repository Structure"
+---
+
+The repository holds this site. Methodology pages are Markdown; worked examples are Jupyter notebooks saved with their outputs. The reference implementation, once released, will live alongside it or in its own repository.
+
+```text
+_quarto.yml                 site settings and sidebar (= reading order)
+index.qmd                   home page
+getting-started/            introduction, platforms, prerequisites, overview, installation
+methodology/
+├── step-0/                 data acquisition, one page per topic + tutorial
+├── step-1/                 data preparation, preliminary maps + tutorial
+├── step-2/                 data gap analysis + tutorial
+└── step-3/                 project design: overview, A (with A1–A4, R1–R4), B–I
+case-studies/
+├── parkland/               Manitoba: Dauphin and Parkland, with images/
+└── future-applications.qmd
+reference/                  architecture, data sources, configuration, dictionary, algorithms, CLI
+developers/                 this section
+tutorials/*.ipynb           runnable worked examples
+_filters/run-buttons.lua    Colab, Binder and download buttons on notebook pages
+styles.scss                 site styling
+requirements.txt            packages the notebooks need
+.github/workflows/          build and publish to GitHub Pages
+```
+
+## Separation of Content
+
+| Folder | Holds | Does not hold |
+|---|---|---|
+| `methodology/` | The general method, with short illustrative examples | Case-specific decisions, community names, internal records |
+| `case-studies/` | One application, its figures and its numbers | Rules presented as general requirements |
+| `reference/` | Lookup material: parameters, schemas, algorithms, sources | Narrative explanation |
+| `tutorials/` | Self-contained runnable notebooks | Dependencies on other notebooks or private data |

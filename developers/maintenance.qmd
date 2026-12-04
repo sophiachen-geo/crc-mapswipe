@@ -1,0 +1,22 @@
+---
+title: "Maintenance"
+---
+
+The methodology depends on data that change on known schedules. A result is valid as of its data; maintenance keeps that dependence visible.
+
+## Data Vintages to Watch
+
+| Source | Changes | Action |
+|---|---|---|
+| OpenStreetMap | Continuously | Every analysis records its retrieval time; rerun before reusing a gap result |
+| Statistics Canada census | Every five years; 2026 census results released from 2027 | Update boundary and profile sources; note changed units in the Changelog |
+| Reference building footprints | New releases at irregular intervals | Record the release used; re-test matching rules on a new release |
+| Provincial boundary layers | Municipal amalgamations, new watershed districts | Re-run territorial discovery for affected regions |
+| Imagery | New captures by area | Re-run Step H before a new project phase |
+| Platform defaults (MapSwipe, Tasking Manager) | With platform releases | Check group sizes and project types still match the Configuration Reference |
+
+## Site Maintenance
+
+- Check external links in the [Data Sources Catalogue](../reference/data-sources.qmd) at least once a year; government services move.
+- Re-run every notebook when dependencies change, and save outputs.
+- Keep case-study numbers fixed to their date; update a case study only by adding a dated version, never by silently changing results.

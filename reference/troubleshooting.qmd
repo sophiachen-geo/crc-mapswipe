@@ -1,0 +1,45 @@
+---
+title: "Troubleshooting"
+---
+
+Problems that recur when applying the methodology, grouped by step. Software-specific issues will be added once an implementation is released.
+
+## Data Acquisition
+
+| Symptom | Likely cause | What to do |
+|---|---|---|
+| Overpass request times out or returns partial data | Area too large or server busy | Split the request by unit, or download a Geofabrik extract and clip it; record the method in the provenance log |
+| ArcGIS REST service returns 1,000 or 2,000 features exactly | Server-side record limit | Page through results with `resultOffset`, and check the total with `returnCountOnly` |
+| Footprint tiles do not cover the whole extent | Tiles selected by centre, not by intersection | Select every tile intersecting the acquisition extent |
+
+## Data Preparation
+
+| Symptom | Likely cause | What to do |
+|---|---|---|
+| Areas look about 2.4 times too large | Measured in Web Mercator | Reproject to an equal-area CRS before measuring ([Coordinate Reference Systems](../methodology/step-1/coordinate-reference-systems.qmd)) |
+| Overlay or union fails with a topology error | Invalid geometries | Repair with `make_valid` and record repaired features ([Geometry Preparation](../methodology/step-1/geometry-preparation.qmd)) |
+| Buildings on a reserve counted twice | Reserve land not cut out of the municipal polygon | Subtract reserve polygons from the municipal layer before counting |
+| Census unit outlines stop at the shoreline | Cartographic boundary file used | Expected; use the digital boundary file where the full legal limit matters |
+
+## Data Gap Analysis
+
+| Symptom | Likely cause | What to do |
+|---|---|---|
+| Completeness of 0% or 100% in many small areas | Too few footprints | Apply the minimum count and leave those areas unrated |
+| Completeness changes a lot between matching rules | Offset or merged outlines | Report the range; base decisions on what the rules agree on |
+| Many OSM outlines with no footprint | Old import, sheds, demolished buildings | Count the reverse gap separately and validate before tracing beside it |
+
+## Project Design
+
+| Symptom | Likely cause | What to do |
+|---|---|---|
+| MapSwipe volunteers report empty groups | Empty land not removed | Apply [Step F](../methodology/step-3/f-empty-land.qmd) and check groups hold features |
+| Tasks too long to finish in one session | Grid by area, not by workload | Split by building count ([Step I](../methodology/step-3/i-project-division.qmd)) |
+| Buildings blurred at the chosen zoom | Older orthophoto at the highest zoom | Trace one level lower, or defer the area ([Step H](../methodology/step-3/h-imagery-assessment.qmd)) |
+
+## Building This Site
+
+| Symptom | Likely cause | What to do |
+|---|---|---|
+| A notebook page shows no output | Notebook saved without running | Restart, Run All, save and commit ([Contributing](../developers/contributing.qmd)) |
+| A link works locally but not on GitHub Pages | Absolute link starting with `/` | Use relative links to the `.qmd` file |

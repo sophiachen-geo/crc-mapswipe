@@ -3,9 +3,12 @@
 *A methodological and technical guide to creating MapSwipe and HOT Tasking Manager projects.*
 Canadian Red Cross — Missing Maps.
 
-The guide is published as a website on GitHub Pages. Chapters are Markdown pages. Worked examples are
-Jupyter notebooks: readers see the code and its results on the site, and can run them in Colab, in Binder
-or on their own computer.
+A Canadian humanitarian mapping methodology reference, published as a website on GitHub Pages.
+Methodology pages are Markdown. Worked examples are Jupyter notebooks: readers see the code and its results
+on the site, and can run them in Colab, in Binder or on their own computer.
+
+**Status:** draft for review. The site describes the intended methodology and tutorial structure; it is not a
+statement of formally approved Canadian Red Cross requirements, nor a claim that the full pipeline is implemented.
 
 **Site:** https://sophiachen-geo.github.io/crc-mapswipe/ (live once Pages is switched on, see [Publishing](#publishing))
 
@@ -13,10 +16,16 @@ or on their own computer.
 
 ```
 _quarto.yml                    site settings and sidebar (= reading order)
-index.qmd                      title page and Introduction
-guide/                         chapters 1–5, Steps 0–2, 10 and 11
-guide/step-3/                  Step 3 overview and one page per Step A–I
-running.qmd                    "How to run the code" page for readers
+index.qmd                      home page
+getting-started/               introduction, platforms, why design matters, overview, prerequisites, installation
+methodology/step-0 … step-3/   the general method: one page per topic, a practical tutorial per step;
+                               step-3/a/ holds A1–A4 and the boundary rules R1–R4, then one page per Step B–I
+case-studies/parkland/         Manitoba: Dauphin and Parkland, with its figures in images/
+case-studies/future-applications.qmd
+reference/                     architecture, data sources catalogue, configuration, data dictionary,
+                               algorithms, command-line reference, troubleshooting
+developers/                    repository structure, data contracts, dependencies, testing, maintenance, contributing
+glossary.qmd, references.qmd, changelog.qmd
 tutorials/*.ipynb              runnable worked examples, saved WITH their outputs
 _filters/run-buttons.lua       adds the Colab / Binder / Download buttons to each notebook page
 styles.scss                    site styling
@@ -24,22 +33,27 @@ requirements.txt               packages the notebooks need (used by Binder and l
 .github/workflows/publish.yml  builds the site and deploys it to GitHub Pages
 ```
 
-## Editing a Chapter
+## Editing a Page
 
-Each chapter is a `.qmd` file: ordinary Markdown with a short header.
+Each page is a `.qmd` file: ordinary Markdown with a short header.
 
 ```
 ---
-title: "Step F: Empty Land"
-subtitle: "Where Would Mapping Activities Be Unlikely to Identify Relevant Features?"
+title: "Empty Land"
+subtitle: "Step 3: Project Design"
 ---
 ```
 
-- `##` headings become entries in the page's "On this page" menu.
-- Titles and headings use title case, with a colon (not a dash) between a step number and its name, e.g. `Step F: Empty Land`.
-- Boxes: `::: {.callout-note}` … `:::` (also `callout-tip`, `callout-warning`). The first `##` line inside sets the box title.
-- Link to another chapter by its file, e.g. `[Step 2](../step-2-mapping-gap-analysis.qmd)`. Quarto turns it into the right web link.
-- A new chapter must also be added to the sidebar in `_quarto.yml`.
+- `##` headings become entries in the page's "On This Page" menu.
+- Titles and headings use title case, with a colon (not a dash) between a step and its name, e.g. `Step F: Empty Land`.
+- Method pages open with a `::: {.levels}` box (conceptual, methodological, technical). Mark anything not yet
+  implemented or approved with `::: {.status-pending}`.
+- Keep the general method free of case-specific numbers, internal paths and unpublished community information;
+  those belong in a case study, if anywhere.
+- Link to another page by its relative file path, e.g. `[Step F](../step-3/f-empty-land.qmd)`. Quarto turns it into the right web link.
+- A new page must also be added to the sidebar in `_quarto.yml`.
+
+Full conventions: `developers/contributing.qmd`.
 
 ## Adding a Runnable Notebook
 
@@ -59,7 +73,7 @@ subtitle: "Where Would Mapping Activities Be Unlikely to Identify Relevant Featu
    `%pip install -q <package>` cell near the top (see Example 2, Step 0).
 6. **Restart the kernel, Run All, and save.** The site shows the outputs saved in the notebook.
    The build does not re-run anything.
-7. Add the notebook to the sidebar in `_quarto.yml` under `Worked examples`.
+7. Add the notebook to the sidebar in `_quarto.yml`, under Technical Reference → Algorithms.
 
 The Colab, Binder and Download buttons appear on every notebook page automatically.
 A chapter can link to a notebook the same way it links to another chapter, e.g. `[Example 1](../tutorials/01-tile-grid.ipynb)`.

@@ -1,0 +1,78 @@
+---
+title: "Step D: Parks, Forests and Water Bodies"
+subtitle: "Which Geographic Areas Are Unsuitable for the Intended Mapping Activity?"
+---
+
+::: {.levels}
+**Conceptual.** Leave out land and water where there is nothing to map, but never on the strength of a label alone.
+
+**Methodological.** Remove water bodies, and parks, forests and protected areas, from the operational areas only where the building and road data confirm they hold nothing to map.
+
+**Technical.** Subtract water polygons; for each land-management polygon, count reference buildings and road length inside it and subtract it only below a threshold.
+:::
+
+## Introduction
+
+Certain geographic features may contain few relevant buildings or may otherwise be unsuitable for building-identification activities.
+
+Step D evaluates parks, forests, water bodies and other applicable land-management or environmental features.
+
+The purpose is to identify justified geographic exclusions without unintentionally removing relevant communities or infrastructure.
+
+A geographic designation alone does not establish that an area contains no buildings.
+
+Exclusions must therefore follow the applicable methodology and consider the intended mapping objective.
+
+::: {.callout-note}
+## Learning Objectives
+
+- Remove water and empty managed land from operational areas.
+- Test each exclusion against buildings and roads rather than designation.
+- Anticipate what land cover means for the imagery volunteers will see.
+:::
+
+## Conceptual Foundations
+
+Large areas with no buildings and no roads, such as mountains, lakes, wetlands and national or provincial parks, come out of the project region boundaries. This matters most for MapSwipe, where volunteers stay engaged only while they keep finding something to mark (see [Step F](f-empty-land.qmd)).
+
+## Methodological Rationale
+
+At the territorial scale, the settlement rule of [Step A](a/r3-settlement.qmd) already removes forest, Crown land and empty parcels. Inside the units that remain, Step D removes the parks, forests and water bodies that hold nothing to map. It works on named, managed areas; [Step F](f-empty-land.qmd) then removes unnamed empty land by distance.
+
+## Inputs
+
+Water bodies and wetlands, parks, forests and protected areas, reference buildings and roads, the operational areas from Steps A–C.
+
+## Procedure
+
+1. Subtract permanent water bodies from the operational areas.
+2. For each park, forest or protected area, count reference buildings and road length inside it.
+3. Subtract it only if it holds nothing to map; otherwise keep it, and let Step F trim its empty parts.
+
+## Practical Example
+
+In Parkland, about 4,000 km² of provincial forest and Crown land holding 123 buildings left the project area, while Duck Mountain Provincial Park stayed in: it held 276 buildings and all four routes out had washed out ([Project Design](../../case-studies/parkland/project-design.qmd#a-park-that-stayed-in)).
+
+## Technical Implementation
+
+A spatial join counts buildings per managed polygon; a geometric difference removes those below the threshold. Water is removed first, so that later area calculations describe land only.
+
+## Outputs
+
+Operational areas without water or empty managed land, and a list of each exclusion with its building and road counts.
+
+## Interpretation
+
+Land cover also shapes what volunteers will see. Forested areas need leaf-off imagery from the fall, winter or early spring, when what stands under the trees shows (see [Step H](h-imagery-assessment.qmd)), and cropland comes with grain bins that are easy to mistake for houses.
+
+## Validation
+
+No reference building or mapped road lies inside an excluded polygon, unless it was reviewed and its exclusion justified.
+
+## Limitations
+
+Reference footprints miss buildings under tree cover, so a forest can look emptier than it is; seasonal cabins and campgrounds may matter to a response even when few.
+
+## Next Step
+
+[Step E](e-existing-osm-coverage.qmd) chooses a workflow according to existing coverage.

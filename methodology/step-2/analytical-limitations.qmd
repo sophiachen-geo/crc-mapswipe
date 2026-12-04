@@ -1,0 +1,43 @@
+---
+title: "Analytical Limitations"
+subtitle: "Step 2: Mapping Gap Analysis"
+---
+
+::: {.levels}
+**Conceptual.** A completeness figure is a measurement with known biases, not a fact about the ground.
+
+**Methodological.** Record the limits of the reference with the results, test the result against an independent measure, and state which buildings the figure describes.
+
+**Technical.** Compare the per-unit gap with an independent indicator, such as people per OSM building from a population grid, using a rank correlation; flag units where the two disagree.
+:::
+
+## Known Limits of the Reference
+
+Every reference has limits, and they should be recorded with the results.
+
+| Limit | Effect | Mitigation |
+|---|---|---|
+| Imagery age | Buildings built since the imagery was taken are missing from both layers | Check well-mapped towns for newer buildings |
+| False detections | Grain bins, bales and other structures counted as buildings; about 1% in North America, often more on farmland | Measure the local rate with a MapSwipe sample |
+| Missed small buildings | Most small sheds are not detected | State that the figure describes houses and larger buildings |
+| Uneven census coverage | Rates by dissemination area may be unavailable or flagged for some areas | Leave those areas unrated |
+| Cross-border differences | Reference and census data differ in date or coverage between provinces | Compare like with like; note the difference |
+
+## Checking the Result Independently
+
+The gap can be checked against a measure that uses no footprints. Dividing a population estimate, such as Kontur's population grid, by the number of OSM buildings in each unit gives the number of people per mapped building: where it is far above the regional household size, buildings are missing. If the units rank in the same order under both measures, the gap is unlikely to be an artefact of the reference.
+
+## When the Method Can Mislead
+
+- **Where OSM is newer than the reference**, recent buildings are in OSM but not in the reference; they appear as the reverse gap, not as completeness above 100%.
+- **Where OSM outlines are old**, an import may match footprints of buildings that no longer exist, inflating completeness.
+- **Where a matching rule is loose**, one large OSM outline can match several footprints.
+- **Where the unit is small**, one or two buildings swing the rate; hence the minimum count.
+- **Where the reference is missing tiles**, areas look empty; check reference coverage before reading any zero.
+
+## Validation
+
+- The matching rule, the minimum count and the reference release are recorded with the results.
+- Totals reconcile: matched plus missing plus uncertain plus not assessable equals all footprints.
+- The ranking of units is stable under alternative matching rules and agrees with an independent measure.
+- A sample of matched and missing buildings is inspected on imagery.

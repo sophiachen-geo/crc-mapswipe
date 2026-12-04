@@ -1,0 +1,35 @@
+---
+title: "R3: Settlement"
+subtitle: "Step A: Territorial Assessment"
+---
+
+::: {.levels}
+**Conceptual.** Map where people live and work, not empty land.
+
+**Methodological.** A unit passes R3 when it holds at least a minimum number of buildings; a community where people live passes whatever its size.
+
+**Technical.** Compare the unit's reference building count with the minimum; set the rule to true for every inhabited reserve or community-governed unit.
+:::
+
+## Boundary Criterion
+
+Settlement, or where human activity is concentrated.
+
+## Test
+
+At least a minimum number of reference buildings in the unit. Inhabited First Nation reserves and community-governed units skip the test: a small community is still a community, and its inclusion is decided through consent ([Step C](../c-community-consent.qmd)), not through a count.
+
+## What Happens Otherwise
+
+The unit is out, as forest, Crown land and empty parcels are.
+
+## Parkland Application
+
+At least 50 buildings. R3 removed provincial forests and Crown land that held almost no buildings, about 4,000 km² of the starting polygon.
+
+## Edge Cases
+
+- Parks and forests can hold seasonal settlements, cabins and campgrounds that a response needs; Duck Mountain Provincial Park passed R3 with 276 buildings.
+- Within units that pass, empty land is removed later, at a finer scale ([Steps D](../d-land-and-water.qmd) and [F](../f-empty-land.qmd)).
+
+Next: [R4: Hazard System](r4-hazard-system.qmd).

@@ -1,0 +1,39 @@
+---
+title: "R4: Hazard System"
+subtitle: "Step A: Territorial Assessment"
+---
+
+::: {.levels}
+**Conceptual.** Places flooded by the same river belong together; places flooded by another river are a different project.
+
+**Methodological.** A unit passes R4 when most of it lies in the river system (or, for wildfire, the fire region) of the event; affected units in another system form a separate project with the same method.
+
+**Technical.** Overlay each unit with watershed districts or drainage areas, compute the share of its area in each system, and assign it to the system holding the majority.
+:::
+
+## Boundary Criterion
+
+The river system or other natural system: where the river or the fire might go next.
+
+## Test
+
+Most of the unit lies in the hazard system of the event: the watershed districts or drainage areas named in the warnings, or, where no such districts exist, the drainage basin.
+
+## What Happens Otherwise
+
+Units in a neighbouring system that also have an event record form a **separate follow-on project**, designed with the same method. Units in neither system are out.
+
+## Why It Is a Boundary Rule
+
+A project is easier to plan, explain and prioritize when it follows one system: the same warnings, the same rivers, the same timing. Splitting by system also keeps a project to a size volunteers can finish.
+
+## Parkland Application
+
+Most of the unit in the Swan Lake or Inter-Mountain watershed district, or named in the Parkland Region flood warnings. In Saskatchewan, which has no watershed districts, most of the unit draining to Lake Winnipegosis. Units in the Assiniboine basin, such as Roblin and Russell-Binscarth, flooded too, but from a different river system, so they became a separate follow-on project.
+
+## Edge Cases
+
+- A unit split almost evenly between two systems should be reviewed, and may be divided between projects.
+- For wildfire, the "system" is better described by fire regions, fuel continuity and evacuation routes than by watersheds.
+
+Next: [Step B: Direct Mapping](../b-direct-mapping.qmd).

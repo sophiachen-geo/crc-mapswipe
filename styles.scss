@@ -56,3 +56,28 @@ main h2 {
 .callout.callout-note .callout-header {
   border-bottom: 0;
 }
+
+/* Three levels of explanation: conceptual, methodological, technical */
+.levels {
+  margin: 1rem 0 2rem;
+  padding: .9rem 1.1rem;
+  border: 1px solid #d8dee8;
+  border-radius: .5rem;
+  background: #f8fafc;
+  p { margin: .35rem 0; }
+  strong { color: #2b3445; }
+}
+
+/* Status labels for pages that await the reference implementation */
+.status-pending {
+  margin: 1rem 0 1.5rem;
+  padding: .75rem 1rem;
+  border: 1px dashed #b8c2d1;
+  border-radius: .5rem;
+  background: #fbfcfd;
+  color: #3c4656;
+}
+
+/* Case-study maps */
+.map-figure img { border: 1px solid #e5e9f0; border-radius: .25rem; }
+.quarto-announcement { font-size: .9rem; }

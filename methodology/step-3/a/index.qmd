@@ -1,0 +1,115 @@
+---
+title: "Step A: Territorial Assessment"
+subtitle: "Which Territories Should Be Considered for the Intervention?"
+---
+
+::: {.levels}
+**Conceptual.** Decide which places belong in the project using whole territories with an authority, not a line drawn around the news.
+
+**Methodological.** Score every candidate governing unit on documented rules (an event record, a data gap, settlement and the hazard system), give each a decision, and draw the planning territory from the units that pass.
+
+**Technical.** Attach unit-level evidence to the candidate layer, evaluate each rule as a boolean column, derive the decision from the combination, and dissolve the passing units.
+:::
+
+## Introduction
+
+Step A evaluates candidate territorial units identified during preliminary territorial discovery.
+
+The assessment considers the complete geographic extent of each unit rather than only the portion intersecting the initial AOI.
+
+The purpose is to establish the planning territory using relevant territorial, humanitarian and operational criteria.
+
+For the flood-related methodology, these criteria include evidence of event impact, estimated building completeness, minimum building counts, hydrological relationships and applicable community governance considerations.
+
+Each territory receives a documented assessment and classification.
+
+The result may include territories proposed for mapping, validation, community engagement, separate follow-on interventions or exclusion.
+
+::: {.callout-note}
+## Learning Objectives
+
+By the end of Step A, you should understand how to:
+
+- Build a boundary from governing units rather than a drawn polygon.
+- Apply boundary rules unit by unit and record the evidence behind each decision.
+- Distinguish decisions to trace, validate, seek consent, offer, separate or exclude.
+- Rescore all candidates to test the boundary.
+:::
+
+## Conceptual Foundations
+
+It may be tempting to draw a polygon around the flooded area and map everything inside it. That would be quick, but not necessarily useful. A drawn line can split a municipality in two, include a large forest with no buildings, or cross onto land whose community has not agreed to the work.
+
+The assessment therefore starts from **governing units**: municipalities, Northern Affairs communities, First Nation reserve lands and relevant park units. These units have identifiable authorities, known boundaries and associated data, which makes it easier to answer practical questions. Who should we contact? Who needs this data? Who is responsible for the place? Where do we stop?
+
+## Methodological Rationale
+
+Because the boundary comes from rules rather than a drawn line, it can be scored again whenever the evidence changes, and every edge of the project area belongs to a council, First Nation or park authority that can be contacted.
+
+## Inputs
+
+Candidate units ([Step 0](../../step-0/territorial-discovery.qmd)); per-unit completeness ([Step 2](../../step-2/completeness-indicators.qmd)); the event record; census, terrain, land use, watershed, flood and fire layers (Step 1).
+
+## Procedure
+
+Step A has four procedures (A1–A4) and four decision rules (R1–R4). The fifth boundary criterion, consent, is applied in [Step C](../c-community-consent.qmd).
+
+| Procedure | Purpose |
+|---|---|
+| [A1: List the Governing Units](a1-list-governing-units.qmd) | Every unit that touches the study region, whole |
+| [A2: Measure the Data Gap](a2-measure-the-data-gap.qmd) | Buildings in OSM and missing, per unit |
+| [A3: Attach the Evidence](a3-attach-the-evidence.qmd) | Event, census, terrain, land use, hydrology and hazard records, per unit and per building |
+| [A4: Score, Draw and Rescore](a4-score-and-draw.qmd) | Apply the rules, draw the boundary, test it |
+
+| Rule | Boundary criterion | Typical test |
+|---|---|---|
+| [R1: Event Record](r1-event-record.qmd) | A recent flood or wildfire | A documented impact in the unit during the event |
+| [R2: Data Gap](r2-data-gap.qmd) | The OSM data gap | Completeness below a threshold, and enough buildings missing |
+| [R3: Settlement](r3-settlement.qmd) | Where human activity is concentrated | A minimum number of buildings |
+| [R4: Hazard System](r4-hazard-system.qmd) | The river or natural system | Most of the unit in the hazard system of the event |
+
+Other factors do not move the boundary. Farmland, where the buildings sit within each unit, flood history and wildfire shape the plan instead.
+
+## Outputs
+
+Each unit receives one decision.
+
+| Decision | Meaning |
+|---|---|
+| Trace | Passes all rules; buildings are traced |
+| Attributes and validation | Passes all rules except R2; already well mapped |
+| Consent first | In the project area, but no task starts before the community agrees |
+| Offer | In the same river system without its own event record; the project is offered on the community's terms |
+| Separate project | Affected, but from another hazard system; handled as a follow-on with the same method |
+| Candidate for a decision | Passes all rules when rescored, but lies outside the area first assessed |
+| Out | No event record, or almost no buildings |
+
+The project area is the union of the units that pass all the rules, so every edge of it belongs to a council, First Nation or park authority that can be contacted.
+
+## Practical Example
+
+In Parkland, 100 candidate units were scored; 16 formed the project area, 8 communities were offered the project, 5 units became a separate Assiniboine project, and 12 units outside the area were listed as candidates for a decision. Compared with the starting polygon, the area was 2.5% smaller but held almost 30% more buildings. See [Boundary Decisions](../../../case-studies/parkland/boundary.qmd).
+
+## Technical Implementation
+
+Each rule is evaluated as a boolean column on the unit table, and the decision is derived from the combination of columns, in the order of the decision table above; see [A4](a4-score-and-draw.qmd#technical-implementation).
+
+## Interpretation
+
+A decision describes the evidence available at the time, not a judgement of the community. "Out" means the rules did not support including a unit in this response; it does not mean the unit does not need mapping.
+
+## Validation
+
+- Every candidate has exactly one decision and the evidence for each rule.
+- Rescoring all candidates, including those first left aside, reproduces the boundary or lists the units that would change it.
+- No unit is partly inside the project area.
+
+## Limitations
+
+- Event records are uneven between places and provinces, and a unit with no reported impact may still have been affected.
+- Thresholds are choices; a unit near a threshold should be reviewed rather than decided mechanically.
+- Very large units can include land that the rules would treat differently if it were divided.
+
+## Next Step
+
+[Step B](../b-direct-mapping.qmd) decides which parts of the planning territory can go straight to tracing.

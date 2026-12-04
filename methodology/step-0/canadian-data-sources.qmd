@@ -1,0 +1,58 @@
+---
+title: "Canadian Data Sources"
+subtitle: "Step 0: Data Acquisition"
+---
+
+::: {.levels}
+**Conceptual.** Each question the project must answer, about people, land, hazard or the map itself, needs a dataset that can answer it.
+
+**Methodological.** Organize the inventory by the geographic information each dataset provides, and record for each its role: evidence for the analysis only, or data that may enter OSM.
+
+**Technical.** Keep one inventory table listing category, source, version, licence, coverage and use, and acquire each dataset for the acquisition extent.
+:::
+
+## Identifying the Required Datasets
+
+The datasets required for project design can be organized according to the geographic information they provide.
+
+| Information category | Potential Canadian data sources | Purpose |
+|---|---|---|
+| Administrative geography | Provincial and territorial governments, Statistics Canada | Identify territorial units |
+| Indigenous land and governance-related information | NRCan and appropriate community or government sources | Inform governance and engagement considerations |
+| Settlement geography | Statistics Canada and regional datasets | Identify communities and townsites |
+| Existing buildings | OpenStreetMap | Establish existing mapping coverage |
+| Reference building footprints | Microsoft Global ML Building Footprints or another suitable reference dataset | Identify potential mapping gaps |
+| Transportation | OpenStreetMap and other suitable sources | Identify accessibility and developed areas |
+| Hydrography | Federal, provincial and territorial datasets, OSM | Identify water bodies and drainage systems |
+| Land management | Government datasets | Identify parks, forests and protected areas |
+| Disaster evidence | Government, humanitarian and other appropriate sources | Establish operational relevance |
+| Existing mapping projects | MapSwipe and HOT Tasking Manager | Identify potential duplication |
+| Imagery information | Applicable imagery providers | Assess imagery suitability |
+
+The precise dataset inventory depends on the geographic region and humanitarian objective.
+
+## Datasets for the Preliminary Maps
+
+The preliminary regional maps of [Step 1](../step-1/preliminary-maps.qmd) each draw on a specific family of sources.
+
+| Map | Typical Canadian sources |
+|---|---|
+| Governance and land tenure | Provincial municipal, forest and park layers; Statistics Canada census subdivisions; CIRNAC Aboriginal Lands |
+| People | Statistics Canada Census Profile by dissemination area; population centres; population ecumene |
+| Terrain | Elevation tiles or the Canadian Digital Elevation Model; OSM rivers and streams |
+| Hydrology | Water Survey of Canada drainage areas and gauges; provincial watershed districts |
+| Land use | AAFC Land Use and Annual Crop Inventory |
+| Buildings and the OSM gap | Reference footprints; OSM buildings |
+| Access and critical services | OSM roads, waterways and facilities; National Road Network; washout and closure reports |
+| Floods | Provincial recovery program lists and flood warnings; emergency declarations; NRCan Emergency Geomatics Service; NRCan Historical Flood Events |
+| Wildfire | CWFIS National Burned Area Composite and current fire perimeters |
+
+## Data That Enter OSM and Data That Do Not
+
+Most datasets serve the analysis only. Before anything enters OSM, its licence must be compatible with OSM's Open Database Licence (ODbL), and it enters feature by feature through an editor rather than as a bulk import unless an import has been separately approved by the OSM community. Recording this role for each dataset at acquisition time prevents analysis data from leaking into the map.
+
+## Choosing a Building Reference
+
+No single building inventory covers Canada. Statistics Canada's Open Database of Buildings covers only the municipalities and provinces that contributed data, and Google's Open Buildings does not reach north of Mexico. Microsoft's machine-learning footprints cover the country, under the CDLA Permissive 2.0 licence. The reference must be chosen region by region; [Reference Building Footprints](../step-2/reference-footprints.qmd) discusses the choice.
+
+The full catalogue with links is kept in the [Data Sources Catalogue](../../reference/data-sources.qmd).

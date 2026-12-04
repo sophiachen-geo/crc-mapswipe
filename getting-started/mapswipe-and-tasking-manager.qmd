@@ -1,0 +1,109 @@
+---
+title: "Understanding MapSwipe and HOT Tasking Manager"
+---
+
+## OpenStreetMap
+
+OpenStreetMap is a collaborative geographic database that contains information about buildings, roads, waterways, land use, infrastructure and many other features.
+
+Unlike a static map, OpenStreetMap is continuously updated by contributors around the world.
+
+For humanitarian organizations, OSM can provide a valuable source of geographic information, particularly in locations where other accessible datasets may be incomplete or outdated.
+
+However, the absence of a building in OSM does not necessarily mean that the building does not exist in reality.
+
+It may simply mean that it has not yet been mapped.
+
+This distinction forms the basis of the mapping gap analysis presented in this guide.
+
+## MapSwipe
+
+MapSwipe enables volunteers to contribute to humanitarian mapping through relatively simple image interpretation tasks.
+
+Instead of manually searching large geographic areas in a conventional mapping application, volunteers examine small sections of imagery and respond to specific questions.
+
+Different project types address different mapping needs.
+
+### Find Features
+
+Find Features projects help identify locations where particular geographic features, such as buildings, are visible in imagery.
+
+This approach is especially useful in rural or sparsely populated regions, where buildings may be distributed across large geographic areas.
+
+Rather than asking experienced mappers to search the entire region manually, MapSwipe helps identify locations where mapping effort may be required.
+
+### Check Completeness
+
+Check Completeness projects help assess whether visible buildings are already represented in an existing building dataset, such as OSM.
+
+This approach is particularly relevant where substantial mapping has already occurred but the completeness of that mapping remains uncertain.
+
+Find Features and Check Completeness address different questions.
+
+| Find Features | Check Completeness |
+|---|---|
+| Are there buildings here? | Are the visible buildings already mapped? |
+| Identifies locations of interest | Evaluates existing mapping coverage |
+| Useful where building locations are uncertain | Useful where mapping coverage requires verification |
+
+### Other MapSwipe Project Types
+
+Two further project types are used in Canadian Red Cross projects.
+
+- **Validate Footprints** checks outlines already in OSM, such as an old import, so that volunteers do not trace beside data that may be wrong.
+- **Compare Dates** shows what changed between two images, such as new construction or damage after a disaster.
+
+For roads, **View Streets** can check road conditions where street-level photos exist.
+
+## HOT Tasking Manager
+
+The HOT Tasking Manager organizes collaborative mapping activities by dividing geographic areas into smaller tasks.
+
+Volunteers select individual tasks, trace geographic features and contribute their work to OpenStreetMap. Mapping contributions can subsequently undergo validation.
+
+MapSwipe and the Tasking Manager can therefore complement each other.
+
+```text
+Large geographic area
+         │
+         ▼
+MapSwipe Find Features
+         │
+         ▼
+Locations containing relevant features
+         │
+         ▼
+HOT Tasking Manager
+         │
+         ▼
+Mapping and validation
+         │
+         ▼
+Improved OpenStreetMap coverage
+```
+
+Not every area needs to pass through MapSwipe.
+
+In a clearly defined settlement where building locations are already sufficiently identifiable, direct mapping through the Tasking Manager may be more appropriate.
+
+Selecting the appropriate workflow is one of the objectives of project design.
+
+## Other Mapping Tools
+
+Each tool suits a different kind of task.
+
+| Tool | Suited to |
+|---|---|
+| MapSwipe | Showing many volunteers small pieces of imagery: checking, sampling, and finding where something is |
+| HOT Tasking Manager | Dividing an area into tasks and organizing tracing and validation in OSM editors such as iD, Rapid and JOSM |
+| MapRoulette | Sending volunteers to single points that each need one fix, such as a road crossing with no bridge or culvert tag |
+| Field and community tools (Field-TM with ODK, the Sketch Map Tool) | Adding what imagery cannot show, such as building use, names and local knowledge |
+
+To choose among them, ask four questions of each gap.
+
+- Can the feature be seen on the imagery?
+- Is it spread across the whole area, or gathered in a few places?
+- Does fixing it need local knowledge or a community's agreement?
+- How many volunteers, at what skill level, can we count on?
+
+The steps are then put in order. Checking comes before tracing, so that volunteers do not trace beside data that may be wrong. Remote mapping comes before field work, so that field teams arrive with a map to complete.

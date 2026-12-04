@@ -1,0 +1,80 @@
+---
+title: "Prerequisites"
+subtitle: "What to Establish Before the Technical Workflow"
+---
+
+## Define the Humanitarian Objective
+
+Every mapping intervention should begin with a clearly defined purpose.
+
+The purpose determines which geographic features are relevant, what data should be acquired and which methodological rules should be applied.
+
+Examples include identifying potentially unmapped buildings in flood-affected communities, improving geographic coverage in remote communities as part of preparedness activities, or assessing existing building completeness in regions exposed to natural hazards.
+
+The same technical infrastructure may support all these objectives, but the associated project-design criteria may differ.
+
+## Obtain an Initial Geographic Area
+
+An initial Area of Interest (AOI) provides a geographic starting point for the analysis.
+
+The AOI may originate from:
+
+- An operational request;
+- A community request;
+- An existing MapSwipe project;
+- A disaster impact assessment;
+- A manually delineated polygon;
+- An existing geographic dataset.
+
+The AOI may be provided as a Shapefile, GeoJSON or GeoPackage.
+
+Importantly, the initial AOI is not necessarily the final project boundary.
+
+Its primary function is to communicate the intended geographic scope of the request and establish a starting point for further assessment.
+
+## Establish the Project Context
+
+Before beginning the technical workflow, document the information available about the intervention.
+
+| Information | Example |
+|---|---|
+| Project name | Parkland Flood Mapping |
+| Geographic region | Manitoba |
+| Humanitarian objective | Improve building coverage in affected communities |
+| Event type | Flood |
+| Event period | Defined according to available event evidence |
+| Target geographic features | Buildings |
+| Initial AOI | Geographic polygon |
+| Relevant stakeholders | Operational teams and community representatives |
+| Applicable methodology | Flood-related building mapping |
+| Known restrictions | Community engagement, authorization or data limitations |
+
+This information provides the context necessary to interpret the analytical results.
+
+The [Parkland case study](../case-studies/parkland/index.qmd) shows how this record was assembled for the 2026 floods, from news reports, emergency declarations and recovery programs.
+
+## Prepare the Technical Environment
+
+The reference implementation uses Python and open-source geospatial libraries to automate data acquisition, preparation, spatial analysis and project generation.
+
+A GeoPackage is used to store intermediate geographic datasets and analytical results.
+
+The workflow can also be inspected and supported using desktop GIS software.
+
+Readers should be familiar with basic geographic concepts, including vector data, coordinate reference systems, spatial relationships and attribute tables.
+
+The installation guide and technical documentation should be consulted for the software requirements and commands associated with the implemented release.
+
+## Knowledge and Tools
+
+| Prerequisite | Needed for |
+|---|---|
+| Vector data, attribute tables, spatial relationships | Every step |
+| Coordinate reference systems and projected measurement | Steps 1, 2 and F |
+| Desktop GIS (QGIS or ArcGIS) | Inspecting layers and checking results |
+| Python with GeoPandas and Shapely | Following the technical implementation sections |
+| Familiarity with OSM editors (iD, Rapid, JOSM) and with MapSwipe | Steps E, H and I |
+| Awareness of OCAP and CARE principles | Step C |
+
+The worked examples can be run without installing anything; see [Installation](installation.qmd).
+

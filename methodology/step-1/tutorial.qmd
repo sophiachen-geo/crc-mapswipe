@@ -1,0 +1,72 @@
+---
+title: "Practical Tutorial"
+subtitle: "Step 1: Data Preparation"
+---
+
+## Practical Example
+
+In the Parkland application, all layers were brought to a common projection, reserve land was cut out of the municipal polygons that contained it, and Statistics Canada's data-quality flags on several small Northern Affairs communities were carried into the tables. The nine preliminary maps were drawn in Canada Albers Equal Area, while the files shared with mappers used longitude and latitude. See [Data Used](../../case-studies/parkland/data.qmd) and [The Region in Nine Maps](../../case-studies/parkland/region.qmd).
+
+## Technical Implementation
+
+::: {.callout-note}
+## Illustrative Code
+
+Illustrative sketches tested on synthetic data, not the reference implementation.
+:::
+
+**Reproject, repair and store.** Each layer is brought to the processing CRS, invalid geometries are repaired and counted, and the layer is written to the project GeoPackage.
+
+```python
+import geopandas as gpd
+
+layers = {
+    "osm_buildings": gpd.read_file("sources/osm_buildings.geojson"),
+    "reference_buildings": gpd.read_file("sources/reference_buildings.geojson"),
+    "governing_units": gpd.read_file("sources/governing_units.shp"),
+}
+
+for name, gdf in layers.items():
+    gdf = gdf.to_crs(3347)
+    invalid = ~gdf.is_valid
+    gdf.loc[invalid, "geometry"] = gdf.loc[invalid].geometry.make_valid()
+    print(f"{name}: {invalid.sum()} geometries repaired")
+    gdf.to_file("layers.gpkg", layer=name, driver="GPKG")
+```
+
+**Cut reserve land out of municipal polygons.** Each place then belongs to exactly one unit.
+
+```python
+units = gpd.read_file("layers.gpkg", layer="governing_units")
+community = units[units["unit_kind"].isin(["First Nation reserve", "Northern Affairs community"])]
+municipal = units[units["unit_kind"] == "Municipality"].overlay(
+    community[["geometry"]], how="difference"
+)
+```
+
+In QGIS, the equivalents are *Fix Geometries*, *Difference* and *Package Layers*.
+
+## Outputs
+
+The analytical database `layers.gpkg` ([GeoPackage Structure](geopackage-structure.qmd)), a log of repairs and removals, and the preliminary regional maps.
+
+## Interpretation
+
+Preparation changes geometry, never meaning. A repaired polygon still represents the same building; a reserve cut out of a municipality is still counted, once, in its own unit. The preliminary maps are an interpretation of the region, but not yet a decision about it.
+
+## Validation
+
+- Every layer opens in the processing CRS, with no invalid geometries left.
+- Feature counts before and after preparation differ only by documented repairs and removals.
+- Municipal and community polygons no longer overlap, and their areas add up to the area of the units before the cut.
+- Buildings near the edges of the assessment extent are still present (no premature clipping).
+
+## Limitations
+
+- Automatic repair can change a self-intersecting polygon into a shape its source did not intend; large repairs should be inspected.
+- Census values for small or incompletely enumerated communities can be suppressed or flagged; maps of rates for those places should say so.
+- The preliminary maps reflect the data available at the time; event records in particular keep changing during a response.
+
+## Next Step
+
+With both building datasets prepared, [Step 2](../step-2/index.qmd) measures how much of the reference OSM already holds.

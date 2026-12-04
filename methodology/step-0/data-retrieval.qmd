@@ -1,0 +1,50 @@
+---
+title: "Data Retrieval"
+subtitle: "Step 0: Data Acquisition"
+---
+
+::: {.levels}
+**Conceptual.** Data arrive in different ways, but every acquisition must end in the same state: a complete, preserved copy of what was requested.
+
+**Methodological.** Match the retrieval method to the distribution mechanism, request the acquisition extent, and check completeness before accepting the result.
+
+**Technical.** Download files, page through web services, or select the partitions of a tiled catalogue that intersect the extent; then compare feature counts and coverage against the request.
+:::
+
+## Acquiring Geographic Data
+
+Different providers distribute geographic data through different technical mechanisms.
+
+Some provide downloadable files. Others provide web services that allow users to request features within a particular geographic extent. Certain large datasets are distributed as geographically partitioned files.
+
+The acquisition system accommodates these different distribution mechanisms while maintaining a consistent approach to data integrity and documentation.
+
+The implementation may use ArcGIS REST services, the Overpass API, downloadable geographic datasets and spatially indexed footprint catalogues.
+
+| Mechanism | Examples | What can go wrong |
+|---|---|---|
+| Downloadable files | Statistics Canada boundary files, Census Profile tables, AAFC rasters | Wrong vintage; cartographic rather than legal boundaries |
+| Feature services (ArcGIS REST) | Provincial municipal, watershed and park layers | Record limits silently truncate results unless the request pages through them |
+| Query APIs (Overpass) | OSM buildings, roads, waterways, amenities | Timeouts and memory limits on large areas; a partial answer can look like a complete one |
+| Regional extracts | Geofabrik OSM extracts | Extract date differs from the query date; the extract must be clipped |
+| Partitioned catalogues | Microsoft footprints, distributed by map tile | Missing tiles leave holes that look like empty land |
+| Platform exports | MapSwipe project exports, HOT Tasking Manager projects | Paused and archived projects may be listed separately |
+
+Detailed imagery acquisition may occur later during [Step H](../step-3/h-imagery-assessment.qmd), when the operational mapping areas are known.
+
+## Procedure
+
+1. For each dataset in the inventory, choose the retrieval method its provider supports.
+2. Request the acquisition extent, never the initial AOI.
+3. For services with record limits, page through results until the service reports no more.
+4. For partitioned catalogues, list every partition that intersects the extent and confirm that each was retrieved.
+5. Save the response exactly as received, before any transformation.
+6. Record provenance ([Data Integrity and Provenance](data-provenance.qmd)).
+
+## Validation
+
+An unavailable dataset must not be interpreted as an empty dataset.
+
+Similarly, a geographically incomplete dataset must not be treated as complete simply because the download was successful.
+
+Simple checks catch most failures: the feature count is plausible for the area; the features cover the whole extent, with no rectangular holes; the most recent timestamp matches the expected date; and two independent retrievals of the same data, such as an Overpass query and a regional extract, agree.

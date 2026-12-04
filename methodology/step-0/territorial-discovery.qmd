@@ -1,0 +1,55 @@
+---
+title: "Territorial Discovery"
+subtitle: "Step 0: Data Acquisition"
+---
+
+::: {.levels}
+**Conceptual.** Before deciding where to map, list every place with an authority that the request might concern.
+
+**Methodological.** Identify every governing unit, of every kind, that touches the initial AOI, and treat each as a candidate for assessment rather than as part of the project.
+
+**Technical.** Combine the boundary layers of each kind of authority, intersect them with the AOI, and record each unit's kind, province and identifier.
+:::
+
+## Conceptual Foundations
+
+A drawn polygon can split a municipality in two, include a large forest with no buildings, or cross onto land whose community has not agreed to the work. The methodology therefore starts from **governing units**: municipalities, Northern Affairs communities, First Nation reserve lands, Métis settlements, unorganized territories and relevant park units. These units have identifiable authorities, known boundaries and associated data, which makes it easier to answer practical questions. Who should we contact? Who needs this data? Who is responsible for the place? Where do we stop?
+
+The kinds of unit differ by province and territory. A complete discovery combines every layer that can hold an authority in the region, not only municipal boundaries.
+
+| Kind of authority | Typical Canadian source |
+|---|---|
+| Municipalities, rural municipalities, towns, villages | Provincial and territorial boundary layers; Statistics Canada census subdivisions |
+| First Nation reserves and settlement lands | CIRNAC Aboriginal Lands; census subdivisions |
+| Northern Affairs, Métis and other community governments | Provincial and territorial layers |
+| Provincial and national parks, provincial forests | Provincial layers; Parks Canada |
+| Unorganized territory and Crown land | Census subdivisions; provincial layers |
+
+## Territorial Discovery Is Not Territorial Selection
+
+At this stage, the identified territories are candidates for assessment.
+
+Their identification does not establish that they are affected by a disaster, require mapping or are authorized for mapping activities.
+
+Those decisions are made later, during [Step 3](../step-3/index.qmd).
+
+## Canadian Red Cross Boundaries
+
+Two kinds of Canadian Red Cross boundaries should also be checked at the start of every project, because either can change the decision.
+
+- **Evacuation boundaries**, the areas under evacuation orders or alerts, and the geographic eligibility areas later drawn from them to decide which households can receive assistance. An evacuation order is strong evidence of impact, and it marks the homes and roads a response will ask about first. Eligibility checks also go faster where homes and named roads are already on the map, which matters most for rural addresses.
+- **Agreement boundaries**, the areas covered by Canadian Red Cross agreements with First Nations, municipalities, provinces and health partners. They show where a relationship and a contact already exist, someone likely to use the map once it is made. For a First Nation, an existing agreement can be the way to first ask about mapping, but it is not consent to map (see [Step C](../step-3/c-community-consent.qmd)).
+
+Where no public evacuation boundary exists, each evacuation can be attached to the governing unit where it happened, with its date, scale and source.
+
+## Procedure
+
+1. Assemble the boundary layer of each kind of authority for the region, in both provinces or territories where the AOI crosses a border.
+2. Cut reserve and community land out of any municipal polygon that contains it, so that each place belongs to one unit ([Geometry Preparation](../step-1/geometry-preparation.qmd)).
+3. Select every unit that intersects the AOI, kept whole.
+4. Record, for each candidate: identifier, name, kind, province or territory, and the source layer.
+5. Attach the Canadian Red Cross boundaries and the evacuation record to the candidates.
+
+## Outputs
+
+A candidate unit layer and its table, which become the units scored in [Step A](../step-3/a/index.qmd). In the Parkland application, discovery produced 100 candidate units on both sides of the Manitoba–Saskatchewan border ([case study](../../case-studies/parkland/boundary.qmd)).
