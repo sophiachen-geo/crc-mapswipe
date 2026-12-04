@@ -1,0 +1,59 @@
+---
+title: "Software Architecture"
+---
+
+::: {.status-pending}
+**Proposed architecture.** This page describes the intended structure of the reference implementation. It is not a description of released software; module and function names will follow the tested release.
+:::
+
+## Design Principles
+
+- **One stage per methodological step.** Acquisition, preparation, gap analysis and design are separate stages with separate outputs, so that evidence, information and decisions stay distinguishable ([Methodological Overview](../getting-started/methodological-overview.qmd#evidence-information-and-decisions)).
+- **One analytical database per project.** Every stage reads from and writes to the project GeoPackage; nothing passes between stages except through it.
+- **Parameters outside the code.** Thresholds and choices live in a configuration file, so that a new region or event changes configuration, not code ([Configuration Reference](configuration.qmd)).
+- **Provenance by default.** Every acquisition writes a provenance entry; every decision keeps the evidence that produced it.
+- **Rerunnable.** Each stage can be run again on new data and produce a comparable result.
+
+## Data Flow
+
+```text
+configuration ─────────────────────────────────────────────┐
+                                                           ▼
+ AOI ──► [0 Acquire] ──► sources/ + provenance.jsonl
+                              │
+                              ▼
+                         [1 Prepare] ──► layers.gpkg (prepared layers)
+                              │                 │
+                              │                 └──► preliminary maps
+                              ▼
+                         [2 Analyse] ──► layers.gpkg (+ matches, completeness)
+                              │
+                              ▼
+                         [3 Design A–I] ──► layers.gpkg (+ decisions, operational areas)
+                              │
+                              ▼
+                         [Export] ──► MapSwipe areas, Tasking Manager projects and task grids,
+                                      decision record
+```
+
+## Stages
+
+| Stage | Reads | Writes |
+|---|---|---|
+| Acquire | Configuration, AOI | Source files, provenance log |
+| Prepare | Source files | Prepared layers, repair log |
+| Analyse | Prepared building and road layers, aggregation units | Building classes, completeness by unit, reverse gap, sensitivity table |
+| Design | All of the above, event record | Unit decisions, operational areas, projects, tasks, priority areas |
+| Export | Projects and tasks | GeoJSON in EPSG:4326 for the platforms; a decision record |
+
+## Interfaces with External Systems
+
+| System | Interaction |
+|---|---|
+| Overpass API, Geofabrik | Read OSM data |
+| Provincial ArcGIS REST services | Read territorial and hydrological layers |
+| Footprint catalogues | Read reference buildings |
+| MapSwipe and HOT Tasking Manager | Read existing projects; project creation stays a manual, reviewed step |
+| Imagery metadata services | Read capture dates |
+
+Publishing to MapSwipe or the Tasking Manager is deliberately outside the pipeline: generated projects are proposals that require review and authorization.

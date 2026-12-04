@@ -1,0 +1,47 @@
+---
+title: "Geometry Preparation"
+subtitle: "Step 1: Data Preparation"
+---
+
+::: {.levels}
+**Conceptual.** Spatial operations assume clean geometry and territories that do not overlap.
+
+**Methodological.** Validate and repair geometries, remove duplicates, assemble OSM features correctly, reconcile overlapping territorial layers, and keep the full extent.
+
+**Technical.** Test validity, apply a make-valid repair, deduplicate by geometry, compute differences between nested territorial polygons, and build spatial indexes.
+:::
+
+## Geometry Preparation
+
+Geographic features must be represented in a form suitable for spatial analysis.
+
+Preparation may include geometry validation, geometry repair, duplicate detection, reconstruction of multipart features and spatial indexing.
+
+For OpenStreetMap, this includes correctly handling features represented through ways and relations.
+
+Any significant geometry repair or removal of source features should be documented.
+
+## Reconciling Territorial Layers
+
+Territorial layers also need to be reconciled with each other. Where a reserve lies inside a municipal polygon, its land is cut out of the municipal polygon and its buildings are counted once, in the community's own unit, so that the reserve stays out of the municipal tasks.
+
+Census figures carry their own quality flags. Statistics Canada flags the data quality of several small communities, so their counts should be treated as indicative only.
+
+## Preparing the Correct Geographic Extent
+
+The prepared datasets must cover the complete territories identified for assessment, together with any margins required by subsequent spatial operations.
+
+They must not be prematurely clipped to the initial AOI.
+
+For example, identifying land located more than one kilometre from the nearest building requires information about buildings beyond the immediate operational boundary.
+
+Premature clipping could remove those buildings and produce an incorrect result.
+
+## Procedure
+
+1. Reproject each layer to the processing CRS.
+2. Test every geometry for validity; repair invalid ones and count the repairs.
+3. Remove exact duplicates, and flag near-duplicates for review rather than deleting them.
+4. Assemble OSM multipolygon relations into polygons, keeping their element IDs.
+5. Cut reserve and community land out of the municipal polygons that contain it.
+6. Build spatial indexes and write each layer to the analytical database.

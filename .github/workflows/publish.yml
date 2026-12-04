@@ -1,0 +1,50 @@
+# Builds the Quarto site and publishes it to GitHub Pages.
+#   push to main      → build + deploy
+#   pull request      → build only (catches broken pages before merging)
+#   manual run        → build + deploy (Actions tab → "Publish site" → Run workflow)
+#
+# Notebooks are NOT re-executed here: Quarto renders the outputs saved in each .ipynb,
+# so the build needs no Python packages. Run "Restart & Run All" and save before committing.
+
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Render site
+        run: quarto render
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

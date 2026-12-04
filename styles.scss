@@ -1,0 +1,83 @@
+/*-- scss:defaults --*/
+$primary: #1f6feb;
+$body-color: #1d2330;
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$code-block-bg: #f6f8fa;
+$code-block-border-left: #1f6feb;
+
+/*-- scss:rules --*/
+.run-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin: .25rem 0 1.75rem;
+  padding: .75rem 1rem;
+  border: 1px solid #d8dee8;
+  border-radius: .5rem;
+  background: #f8fafc;
+}
+.run-label {
+  font-size: .85rem;
+  font-weight: 600;
+  color: #4a5568;
+  margin-right: .25rem;
+}
+.run-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem .75rem;
+  border: 1px solid #c5cdd8;
+  border-radius: 999px;
+  background: #fff;
+  color: $body-color;
+  font-size: .85rem;
+  text-decoration: none;
+  &:hover, &:focus-visible {
+    border-color: $primary;
+    color: $primary;
+  }
+}
+/* Step headings read as numbered stages in the tutorials */
+main h2 {
+  margin-top: 2.5rem;
+  padding-bottom: .3rem;
+  border-bottom: 1px solid #e5e9f0;
+}
+
+/* Note boxes (Learning Objectives, Parkland examples, Try It): no blue lines */
+.callout.callout-note,
+.callout.callout-note.callout-style-default,
+.callout.callout-note.callout-titled {
+  border: 1px solid #d8dee8 !important;
+  border-left: 1px solid #d8dee8 !important;
+}
+.callout.callout-note .callout-header {
+  border-bottom: 0;
+}
+
+/* Three levels of explanation: conceptual, methodological, technical */
+.levels {
+  margin: 1rem 0 2rem;
+  padding: .9rem 1.1rem;
+  border: 1px solid #d8dee8;
+  border-radius: .5rem;
+  background: #f8fafc;
+  p { margin: .35rem 0; }
+  strong { color: #2b3445; }
+}
+
+/* Status labels for pages that await the reference implementation */
+.status-pending {
+  margin: 1rem 0 1.5rem;
+  padding: .75rem 1rem;
+  border: 1px dashed #b8c2d1;
+  border-radius: .5rem;
+  background: #fbfcfd;
+  color: #3c4656;
+}
+
+/* Case-study maps */
+.map-figure img { border: 1px solid #e5e9f0; border-radius: .25rem; }
+.quarto-announcement { font-size: .9rem; }

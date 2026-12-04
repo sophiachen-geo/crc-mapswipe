@@ -1,0 +1,220 @@
+---
+title: "Step I: Project Division and Configuration"
+subtitle: "How Should the Mapping Activities Be Organized into Individual Projects?"
+---
+
+::: {.levels}
+**Conceptual.** Turn the territory into projects a volunteer can understand and tasks a volunteer can finish, starting where the need is greatest.
+
+**Methodological.** Divide the area into regions with one workflow and one imagery source each, cut tasks by building count, estimate the workload, order the work by exposure and need, and record what remote mapping leaves for later.
+
+**Technical.** Group operational areas by workflow and imagery, split map tiles recursively until each holds a maximum number of buildings, and mark priority tasks from building-level exposure and need.
+:::
+
+## Introduction
+
+The preceding methodological steps establish where mapping is relevant, what type of mapping is appropriate and what imagery can support the activities.
+
+Step I combines these results to generate individual proposed projects.
+
+Project division considers the mapping workflow, geographic extent, imagery characteristics, building distribution, expected volunteer workload, community authorization and other applicable operational constraints.
+
+The resulting products may include:
+
+- MapSwipe Find Features project areas;
+- MapSwipe Check Completeness project areas;
+- HOT Tasking Manager project boundaries and task grids.
+
+Each proposed project should be accompanied by documentation explaining its geographic scope, purpose, imagery configuration and relevant methodological decisions.
+
+::: {.callout-note}
+## Learning Objectives
+
+- Divide a territory into project regions.
+- Cut tasks by building count rather than by area.
+- Estimate workload and order the work by need.
+:::
+
+## Conceptual Foundations
+
+The governing units of [Step A](a/index.qmd) make the statistics easy, but they are not project boundaries. A project region can join several units, and a single unit can be split into parts that go into different projects, such as a town inside a rural municipality or a lake shore at the edge of farmland. Watershed districts, flood extents, evacuation areas, agreement areas and the outlines of existing MapSwipe projects can draw the lines too.
+
+## Methodological Rationale
+
+Three things usually decide where the lines go.
+
+1. **One workflow per region.** Each region follows the same tools in the same order from start to finish, so a change of treatment means a change of region. One region may need MapSwipe Validate Footprints first and then MapRoulette or the Tasking Manager to fix what volunteers flagged; another may go straight to the Tasking Manager; a third may start with Check Completeness, and a fourth with Find Features, before tracing.
+2. **No land with nothing to map** ([Steps D](d-land-and-water.qmd) and [F](f-empty-land.qmd)).
+3. **One imagery source per region** ([Step H](h-imagery-assessment.qmd)).
+
+Existing projects must be accounted for. Outlines already covered by a MapSwipe project, including paused ones, are removed from new MapSwipe designs, since a second project over the same ground would only duplicate the first.
+
+## Inputs
+
+Operational areas with their workflow (Step E) and imagery (Step H); missing buildings; building-level exposure, need and access measures (Step A3); existing project outlines.
+
+## Procedure
+
+### Cutting Tasks by Building Count
+
+Inside each region, cut tasks by the number of buildings they hold rather than by area, so that each task takes a volunteer about the same time. Splitting map tiles until each holds a set maximum of buildings keeps rural tasks from being empty and town tasks from being too large.
+
+### Estimating the Workload
+
+Workload follows from the number of buildings to trace and an assumed tracing rate. At 25 to 50 buildings per mapper-hour, every 1,000 buildings take 20 to 40 mapper-hours, and reviewing every task adds up to a third more. Both rates are assumptions to check at the first mapathon.
+
+### Setting the Order of the Work
+
+The planning factors of [Step 3](index.qmd#boundary-criteria-and-planning-factors) decide what comes first. Ordering the work by completeness alone does not necessarily reach the people most at risk ([Completeness Indicators](../step-2/completeness-indicators.qmd#reading-the-pattern-of-the-gap)), so exposure and need are written into the task order on purpose, for example as priority areas in the Tasking Manager.
+
+| Priority signal | Building-level measure |
+|---|---|
+| Exposure | Near the event's water or fire, or a river |
+| Need | In an area of high census need (low income, homes needing major repairs, older population) |
+| Isolation | Far by road from the nearest hospital, or cut off if a single crossing fails |
+| Yield | People per building, which is higher in towns |
+
+### Recording What Remote Mapping Leaves for Later
+
+The plan also records what remote mapping cannot do, so that the next kind of mapping knows where to start.
+
+- **Direct mapping by staff** covers what exists only on paper or in plans, such as new developments, and the road names and civic addresses that municipalities can share.
+- **Field mapping** covers what only people on the ground can see, such as building use, flood damage and the condition of crossings. If an opportunity comes up later, for example when search and rescue volunteers or local firefighters reach out, or when the work continues under another Canadian Red Cross program, this list tells them what to collect first.
+
+## Practical Example
+
+In Parkland, the project area split along its river systems into three tracing regions, with the City of Dauphin and the consent communities handled apart. Splitting map tiles until each held 50 buildings or fewer gave 997 tasks with a median of 16 buildings, and 28 tasks holding half of the most exposed buildings in high-need areas became priority areas ([Project Design](../../case-studies/parkland/project-design.qmd#regions-tasks-and-order)).
+
+## Technical Implementation
+
+::: {.callout-note}
+## Illustrative Code
+
+An illustrative sketch tested on synthetic data, not the reference implementation. It splits a square recursively, as map tiles split into four children at the next zoom level.
+:::
+
+```python
+import geopandas as gpd
+from shapely.geometry import box
+
+def split_tasks(bounds, pts, max_buildings=50, min_size=250):
+    """Split a square into quadrants until each holds max_buildings or fewer."""
+    x0, y0, x1, y1 = bounds
+    inside = pts[(pts.x >= x0) & (pts.x < x1) & (pts.y >= y0) & (pts.y < y1)]
+    if len(inside) == 0:
+        return []                                  # empty: no task
+    if len(inside) <= max_buildings or (x1 - x0) <= min_size:
+        return [(box(*bounds), len(inside))]
+    xm, ym = (x0 + x1) / 2, (y0 + y1) / 2
+    quads = [(x0, y0, xm, ym), (xm, y0, x1, ym), (x0, ym, xm, y1), (xm, ym, x1, y1)]
+    return [t for q in quads for t in split_tasks(q, inside, max_buildings, min_size)]
+
+missing = ref.loc[~ref["matched"]].representative_point()
+x0, y0, x1, y1 = missing.total_bounds
+side = max(x1 - x0, y1 - y0) + 1
+tasks = split_tasks((x0, y0, x0 + side, y0 + side), missing)
+tasks = gpd.GeoDataFrame(
+    {"buildings": [n for _, n in tasks]}, geometry=[g for g, _ in tasks], crs=ref.crs
+)
+```
+
+The task grid is then clipped to the region and exported in longitude and latitude for the Tasking Manager.
+
+## Outputs
+
+For each proposed project: boundary, workflow, imagery source and zoom, task grid, priority areas, workload estimate, and a decision record explaining the division.
+
+## Interpretation
+
+The order of the work is a humanitarian decision expressed in geometry; it should be explainable to the communities concerned.
+
+## Validation
+
+- Every missing building in the operational areas falls in exactly one task.
+- No task is empty, and none exceeds the maximum except where the minimum size stopped the split.
+- No new MapSwipe project overlaps an existing one.
+
+## Limitations
+
+Tracing rates vary with mapper experience, imagery and building type; the workload estimate should be revised after the first mapathon.
+
+## Next Step
+
+The proposed projects proceed to quality assurance and review ([From Evidence to Projects](#from-evidence-to-projects)).
+
+## From Evidence to Projects
+
+The completion of Step I marks the end of the project design methodology described in this guide.
+
+The workflow has transformed an initial operational request into a documented set of proposed mapping projects.
+
+```text
+INITIAL REQUEST
+       │
+       ▼
+0: Acquire geographic evidence
+       │
+       ▼
+1: Prepare geographic data
+       │
+       ▼
+2: Identify mapping gaps
+       │
+       ▼
+3: Design mapping projects
+    │
+    ├── A: Territorial assessment
+    ├── B: Direct mapping
+    ├── C: Community consent
+    ├── D: Land and water
+    ├── E: Existing mapping coverage
+    ├── F: Empty land
+    ├── G: Geometric refinement
+    ├── H: Imagery assessment
+    └── I: Project division
+       │
+       ▼
+PROPOSED MAPPING PROJECTS
+```
+
+Throughout this process, source evidence, analytical results and operational decisions should remain distinguishable and traceable.
+
+This ensures that the proposed projects can be understood, evaluated, reproduced and revised when new information becomes available.
+
+The resulting projects must subsequently undergo appropriate quality assurance and review before publication.
+
+### Project Plan Checklist
+
+A mapping project is only worth creating when it answers a stated need, fills a measured gap, and has the consent of the people mapped. Use this checklist to make sure a project plan answers every question before review.
+
+| Theme | Consideration | Question to answer |
+|---|---|---|
+| Purpose | Requester and decision | Who asked, and which decision, such as preparedness, response, recovery or disaster risk reduction, will the data serve? |
+| Purpose | End users and format | Who uses the data, in which tool (OSM, ArcGIS, HDX export), at what scale? |
+| Purpose | Timing | What deadline matters (next spring freshet, wildfire season, a mapathon date)? |
+| Purpose | Duplication | Is another Missing Maps member, HOT, a government or a local group already mapping here? |
+| Area | Boundary frame | Which frame defines the area: statistical, municipal, Indigenous, watershed, flood extent, wildfire area, service area? |
+| Area | Vintage and authority | Which release is current (2021 census, 2025 intercensal CSD), and who is the authority for each line? |
+| Area | Cartographic or digital file | Should the edge follow the shoreline (cartographic) or the full limit (digital)? |
+| Area | Inhabited land | How much of the area is forest, water or farmland with no buildings to map? |
+| Area | Project split | How should the area divide into projects and tasks that a volunteer can finish? |
+| People | Population and dwellings | How many people and dwellings, and where (CSD, DA, DB)? |
+| People | Enumeration gaps | Are any reserves incompletely enumerated or data suppressed? |
+| People | Vulnerability | What do age, income, remoteness and housing indicators show? |
+| People | Critical services | Where are health, schools, water, shelters and stores, and who depends on them? |
+| Hazard | Event history | Which recent events (floods, fires) hit which communities, and how far did they reach? |
+| Hazard | Hazard layers | Are flood extents, flood susceptibility, watershed and wildfire layers available? |
+| Hazard | Access | Which communities rely on a single road, and which roads failed? |
+| Data | OSM coverage | How complete are buildings, roads, facilities, waterways and names in OSM? |
+| Data | Reference data | Which datasets measure the gap, and is their licence compatible with ODbL? |
+| Data | Currency | When was the area last edited, and does the imagery predate the event? |
+| Data | Attributes | Do features carry names, addresses and building types, or only geometry? |
+| Data | Existing projects | Are there open or archived Tasking Manager or MapSwipe projects here? |
+| Imagery | Availability and licence | Which imagery is usable for tracing in iD and JOSM, how recent, at what resolution? |
+| Governance | Consent and partners | See the governance checklist in [Step C](c-community-consent.qmd#governance-checklist). |
+| Design | Features and tags | Which features and tags, aligned with Canadian OSM conventions? |
+| Design | Method | MapSwipe first, Tasking Manager, AI-assisted mapping, an import, or field mapping? |
+| Design | Difficulty and validation | Which mapper level, task size and validator capacity does each project need? |
+| Design | Field component | What needs local knowledge or street-level imagery? |
+| Results | Baseline and metrics | What will count as done, measured against the Step 2 baseline? |
+| Results | Delivery and upkeep | How do data reach users, and who keeps them current after the project? |

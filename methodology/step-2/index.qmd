@@ -1,0 +1,79 @@
+---
+title: "Step 2: Mapping Gap Analysis"
+subtitle: "Introduction and Objectives"
+---
+
+## Introduction
+
+The objective of humanitarian building mapping is often to improve the completeness of existing geographic information.
+
+However, mapping completeness cannot be directly established from OpenStreetMap alone.
+
+An independent source of geographic information is required to identify locations where buildings may exist but are not represented in OSM.
+
+Step 2 compares existing OSM buildings with reference building footprints to derive information about potential mapping gaps. The same logic applies to roads, with a national road network as the reference.
+
+::: {.callout-note}
+## Learning Objectives
+
+By the end of Step 2, you should understand how to:
+
+- Distinguish existing mapped buildings from reference building footprints.
+- Identify potential spatial correspondence between building datasets.
+- Classify potentially missing buildings.
+- Calculate and interpret estimated completeness.
+- Recognize the limitations of reference building datasets.
+:::
+
+## Inputs
+
+| Input | From |
+|---|---|
+| OSM buildings and roads | Step 1 |
+| Reference building footprints; reference road network | Step 1 |
+| Aggregation units (governing units, dissemination areas) | Step 1 |
+
+## Chapter Map
+
+| Page | Sections covered |
+|---|---|
+| [Reference Building Footprints](reference-footprints.qmd) | Concepts: what a reference can and cannot stand for |
+| [Building Matching](building-matching.qmd) | Procedure: matching rules and classifications |
+| [Completeness Indicators](completeness-indicators.qmd) | Outputs and interpretation: estimated completeness and the pattern of the gap |
+| [Analytical Limitations](analytical-limitations.qmd) | Limitations and validation |
+| [Practical Tutorial](tutorial.qmd) | Example and implementation |
+
+## Outputs
+
+At the end of Step 2, the system contains a geographic inventory of matched, potentially missing and uncertain reference buildings, together with documented completeness indicators.
+
+## From Building Data to Mapping Gap Information
+
+The result of Step 2 is derived geographic information.
+
+The original building datasets describe two representations of the geographic environment.
+
+The matching analysis establishes a relationship between those representations.
+
+```text
+OSM buildings
+       +
+Reference building footprints
+       │
+       ▼
+Spatial correspondence analysis
+       │
+       ▼
+Building-level classifications
+       │
+       ▼
+Mapping gap indicators
+```
+
+Step 2 does not determine what mapping project should be created.
+
+The same estimated completeness may lead to different operational decisions depending on the humanitarian objective, remaining building count, imagery availability and other considerations.
+
+## Next Step
+
+The evidence required for project design has now been established. These decisions are addressed in [Step 3](../step-3/index.qmd).

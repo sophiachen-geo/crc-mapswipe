@@ -1,0 +1,36 @@
+---
+title: "Coordinate Reference Systems"
+subtitle: "Step 1: Data Preparation"
+---
+
+::: {.levels}
+**Conceptual.** A distance or an area is only meaningful in a coordinate system built to measure it.
+
+**Methodological.** Store and analyse in one projected CRS suited to Canada, measure areas in an equal-area projection, and share files in longitude and latitude.
+
+**Technical.** Reproject every layer to the processing CRS on load, compute areas in an equal-area CRS, and export with EPSG:4326 for mapping platforms and editors.
+:::
+
+## Choosing the Right System
+
+Geographic datasets must be brought into compatible coordinate reference systems before they can be compared.
+
+For Canadian applications, NAD83 / Statistics Canada Lambert (EPSG:3347) may provide a useful common processing projection.
+
+However, the suitability of a projection depends on the intended operation.
+
+Area calculations, local distance measurements, web imagery and geographic exports may require different coordinate reference systems or measurement methods.
+
+The methodology therefore distinguishes between data storage, analytical measurement and final geographic representation.
+
+| Purpose | Suitable CRS | Reason |
+|---|---|---|
+| Storage and processing | NAD83 / Statistics Canada Lambert (EPSG:3347) | One conformal projection for the whole country, in metres |
+| Areas | An equal-area projection, such as Canada Albers Equal Area | Areas are preserved; Lambert conformal distorts them away from its standard parallels |
+| Local distances and buffers | The processing CRS, or a local UTM zone for high precision | Distortion over a few kilometres is negligible in either |
+| Exchange with mappers and platforms | Longitude and latitude (EPSG:4326) | Read directly by QGIS, JOSM, iD, MapSwipe and the HOT Tasking Manager |
+| Web imagery and tiles | Web Mercator (EPSG:3857) | The tiling scheme of MapSwipe and web maps |
+
+## Why It Matters for the Decisions
+
+Several decisions rest on measured quantities: minimum areas for empty land ([Step F](../step-3/f-empty-land.qmd)), distances to buildings and roads, task sizes and land areas in decision tables. In Web Mercator, areas at 50° north are inflated by a factor of about 2.4, enough to turn a 5 km² threshold into one of about 2 km². Measuring in the wrong system does not fail loudly; it simply changes which land is removed.

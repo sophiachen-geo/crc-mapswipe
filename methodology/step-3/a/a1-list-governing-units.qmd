@@ -1,0 +1,38 @@
+---
+title: "A1: List the Governing Units"
+subtitle: "Step A: Territorial Assessment"
+---
+
+::: {.status-pending}
+**Draft definition.** The A1–A4 labels follow the four-step procedure of Step A as written in the source guide. Replace this text with the definition in the authoritative methodology before publication.
+:::
+
+::: {.levels}
+**Conceptual.** Every place that could belong in the project must be on the list before any is chosen.
+
+**Methodological.** List every governing unit that touches the study region, whole, with reserve and community land cut out of the municipal polygons that contain it.
+
+**Technical.** Intersect the combined boundary layers with the study region, keep whole units, and apply the reserve cut-out so that units do not overlap.
+:::
+
+## Purpose
+
+A1 fixes the population of units that Step A will score. A unit missing from the list can never be included, so the list errs on the side of breadth: units of every kind of authority, on both sides of any provincial or territorial border, and units that only graze the study region.
+
+## Procedure
+
+1. Start from the candidate units of [Territorial Discovery](../../step-0/territorial-discovery.qmd).
+2. Confirm that each kind of authority in the region is represented: municipalities, First Nation reserves, Northern Affairs or other community governments, parks, unorganized territory.
+3. Cut reserve and community land out of the municipal polygons that contain it, so that each building is counted once.
+4. Give each unit a stable identifier, kind, province or territory and source.
+
+## Validation
+
+- Units do not overlap, and together they cover the study region.
+- Each unit's area matches its source, apart from documented cut-outs.
+
+## Practical Example
+
+In Parkland, A1 produced 100 units: 65 in Manitoba (municipalities, Northern Affairs communities, First Nation reserve parcels and provincial parks) and 35 in Saskatchewan (rural municipalities, towns, villages and reserve parcels). See [Boundary Decisions](../../../case-studies/parkland/boundary.qmd).
+
+Next: [A2: Measure the Data Gap](a2-measure-the-data-gap.qmd).

@@ -1,0 +1,42 @@
+---
+title: "Data Integrity and Provenance"
+subtitle: "Step 0: Data Acquisition"
+---
+
+::: {.levels}
+**Conceptual.** A result is only as trustworthy as the record of where its evidence came from.
+
+**Methodological.** Preserve every source unmodified and document, for each acquisition, its source, extent, date, version, parameters, integrity and known limitations.
+
+**Technical.** Write one provenance entry per file, with a cryptographic checksum, to an append-only log stored with the data.
+:::
+
+## Preserving Data Provenance
+
+Source datasets should be preserved independently of subsequent transformations.
+
+Data provenance describes where information originated, when it was acquired and how it was obtained.
+
+For each acquisition, the system should document the source, geographic request extent, retrieval date, dataset version where available, request parameters, file integrity and known limitations.
+
+| Field | Why it matters |
+|---|---|
+| Source and URL | Lets someone else retrieve the same data |
+| Request extent | Shows what the data can and cannot speak for |
+| Retrieval date and time | OSM and event data change daily; results are only valid as of this time |
+| Version or release | Census vintages, footprint releases and provincial layers change |
+| Request parameters | Queries, filters and tags determine what was returned |
+| Checksum and size | Proves that the file analysed is the file retrieved |
+| Licence and role | Determines whether any of it may enter OSM |
+| Known limitations | Coverage gaps, quality flags, truncation |
+
+## Why Integrity Matters for Decisions
+
+Project design produces decisions that affect communities and volunteers: which places are mapped, which are offered, which are left out. When a decision is questioned months later, the provenance record shows what was known when it was made. It also allows the analysis to be repeated with newer data, such as a new census release or a later OSM extract, and the differences to be attributed to the data rather than to the method.
+
+## Validation
+
+- Every analysed file has a provenance entry.
+- Checksums of the preserved originals still match their entries.
+- No transformation has been written over an original.
+- Known limitations recorded here reappear in the interpretation of results ([Step 2](../step-2/analytical-limitations.qmd)).

@@ -1,0 +1,70 @@
+---
+title: "A4: Score, Draw and Rescore"
+subtitle: "Step A: Territorial Assessment"
+---
+
+::: {.status-pending}
+**Draft definition.** The A1–A4 labels follow the four-step procedure of Step A as written in the source guide. Replace this text with the definition in the authoritative methodology before publication.
+:::
+
+::: {.levels}
+**Conceptual.** Apply the rules the same way to every unit, draw the boundary from those that pass, and check that the boundary would survive a fresh look.
+
+**Methodological.** Evaluate R1–R4 for every unit, derive one decision per unit, dissolve the passing units into the planning territory, and rescore every candidate, including those first set aside.
+
+**Technical.** Compute boolean rule columns, map their combination to a decision label, dissolve by decision, and compare decisions between the first scoring and the rescoring.
+:::
+
+## Purpose
+
+A4 produces the planning territory and a decision for every unit, with the evidence that led to it.
+
+## Procedure
+
+1. Evaluate each rule for each unit, keeping the evidence that justified the result.
+2. Derive the decision ([decision table](index.qmd#outputs)); communities subject to consent receive "Consent first" or "Offer" ([Step C](../c-community-consent.qmd)).
+3. Dissolve the units whose decision places them in the project area.
+4. Rescore all candidates, each as a whole. Units outside the area that now pass are listed as candidates for a decision rather than added automatically.
+5. Compare the result with the starting polygon: area, buildings and buildings missing, gained and lost.
+
+## Technical Implementation
+
+The rules become boolean columns, and the first matching condition gives the decision.
+
+```python
+import numpy as np
+
+u = units  # one row per unit, with the evidence attached in A2 and A3
+
+u["r1"] = u["event_record"].notna()
+u["r2"] = (u["completeness"] < 75) & (u["missing"] >= 100)
+u["r3"] = (u["buildings"] >= 50) | u["is_community"]
+u["r4"] = u["share_in_hazard_system"] > 0.5
+
+conditions = [
+    u["is_community"] & u["r1"] & u["r4"],
+    u["is_community"] & u["r4"],
+    u["r1"] & u["r3"] & ~u["r4"] & u["in_other_system"],
+    u["r1"] & u["r2"] & u["r3"] & u["r4"],
+    u["r1"] & u["r3"] & u["r4"],
+]
+decisions = ["Consent first", "Offer", "Separate project", "Trace", "Attributes and validation"]
+u["decision"] = np.select(conditions, decisions, default="Out")
+
+in_area = ["Trace", "Attributes and validation", "Consent first"]
+project_area = u[u["decision"].isin(in_area)].dissolve()
+```
+
+The thresholds are those of the Parkland application ([R2](r2-data-gap.qmd), [R3](r3-settlement.qmd)); column names are illustrative.
+
+## Validation
+
+- Every unit has one decision, and the decision can be reproduced from its rule columns.
+- The rescoring changes no decision inside the project area, or the change is explained.
+- Gains and losses relative to the starting polygon are reported.
+
+## Practical Example
+
+In Parkland, units were scored twice: first the 55 lying mostly inside the study window, then all 100 that touch it. The project area held, and twelve units outside it were listed as candidates for a decision. See [Boundary Decisions](../../../case-studies/parkland/boundary.qmd).
+
+Next: [R1: Event Record](r1-event-record.qmd).

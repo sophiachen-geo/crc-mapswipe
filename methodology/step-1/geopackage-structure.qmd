@@ -1,0 +1,49 @@
+---
+title: "GeoPackage Structure"
+subtitle: "Step 1: Data Preparation"
+---
+
+::: {.levels}
+**Conceptual.** All evidence for one project lives in one place, organized so that each layer has a single meaning.
+
+**Methodological.** Store prepared layers, and later the derived results, in a single spatial database with consistent layer names and schemas.
+
+**Technical.** Write each layer to a GeoPackage, an SQLite-based OGC format that holds many vector layers, attribute tables and spatial indexes in one file.
+:::
+
+## Organizing the Analytical Database
+
+Prepared datasets are stored in a GeoPackage.
+
+A GeoPackage is a spatial database format capable of storing multiple geographic layers within a single file.
+
+A typical project database may contain the following layers.
+
+```text
+layers.gpkg
+├── aoi_initial
+├── aoi_acquisition
+├── units_candidate
+├── municipalities
+├── census_subdivisions
+├── designated_places
+├── reserve_boundaries
+├── parks
+├── forests
+├── watersheds
+├── water
+├── wetlands
+├── roads
+├── osm_buildings
+└── reference_buildings
+```
+
+These names illustrate the proposed conceptual organization; the implemented data contracts define the actual layer names and schemas ([Data Contracts](../../developers/data-contracts.qmd)).
+
+## Why a Single File
+
+- It opens directly in QGIS and ArcGIS, so analysts can inspect any intermediate result.
+- Layers and their spatial indexes travel together, which makes a project reproducible and easy to archive with its provenance record.
+- Derived layers from Steps 2 and 3, such as matched buildings, completeness by unit and operational areas, can be added to the same database, so evidence and results stay side by side but distinguishable.
+
+The layer list is described attribute by attribute in the [Data Dictionary](../../reference/data-dictionary.qmd).

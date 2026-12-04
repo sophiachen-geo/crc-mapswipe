@@ -1,0 +1,105 @@
+---
+title: "Boundary Decisions"
+subtitle: "Manitoba: Dauphin and Parkland"
+---
+
+This page applies Steps [A](../../methodology/step-3/a/index.qmd) and [C](../../methodology/step-3/c-community-consent.qmd) to Parkland: how a hand-drawn polygon became a project area of 16 governing units.
+
+## From the Starting Polygon to 100 Units
+
+The starting polygon showed the problem with drawn lines. It cut through five municipalities, Grandview, Gilbert Plains, Mountain, Mossey River and the RM of Dauphin, and took in about 4,000 km² of provincial forest and Crown land that holds only 123 buildings.
+
+All governing units that touch the study region were therefore listed, 100 in all: 65 in Manitoba and 35 in Saskatchewan. On the Manitoba side they are municipalities, Northern Affairs communities, First Nation reserves and provincial parks. On the Saskatchewan side they are rural municipalities, towns, villages and reserves. Each one has an authority that can be contacted and census data that describe it ([Map 1](region.qmd#governance-and-land-tenure)).
+
+## The Rules as Applied
+
+Every unit was scored on five rules, one for each boundary criterion. A unit had to pass all five to join the project, and the rules also decided what happened to the units that did not.
+
+| Rule | Test in Parkland | What happens otherwise |
+|---|---|---|
+| **R1 Flood record** | On Manitoba's Flood Recovery Program list, named in the July 3 flood warnings, or reported flooded in the news. A high-water advisory alone does not count. In Saskatchewan, a state of local emergency reported in the news of June 30 to July 4. | No record means the unit is out, except that reserves and Northern Affairs communities in the same river system are offered the project instead. |
+| **R2 Data gap** | Under 75% of the unit's buildings in OSM, and at least 100 missing | The unit needs validation and attributes only, not tracing. |
+| **R3 Settled** | At least 50 buildings. A reserve or Northern Affairs community where people live skips this test. | The unit is out, as forest, Crown land and empty parcels are. |
+| **R4 Flood system** | Most of the unit in the Swan Lake or Inter-Mountain watershed district, or named in the Parkland Region flood warnings. In Saskatchewan, which has no watershed districts, most of the unit draining to Lake Winnipegosis. | Units in the Assiniboine basin form a separate project, and units in neither system are out. |
+| **R5 Consent** | Applies to every reserve and Northern Affairs community | Consent comes before any task, whatever the data gap. The community decides what is mapped, and its land is left out of the municipal task areas. |
+
+Other factors did not move the boundary. Farmland, where the buildings sit within each unit, flood history and wildfire shaped the plan instead.
+
+## Every Unit and Its Decision
+
+::: {layout-ncol=2}
+![Every unit and its decision: the units in the table below, with their land area.](images/units-and-decisions.webp){.map-figure fig-alt="Map of the scored units coloured by decision: blue for trace, purple for consent first, orange hatching for the separate Assiniboine project, grey for out."}
+
+![Boundary review: the project area (blue), the Assiniboine follow-on (orange), and the units outside the area that pass all five rules when rescored (hatched), against the starting polygon.](images/boundary-review.webp){.map-figure fig-alt="Map comparing the final project area in blue with the starting polygon outline, the Assiniboine follow-on in orange to the south-west, and hatched candidate units in Saskatchewan."}
+:::
+
+Sixteen units make up the final project area: 12 municipalities, Duck Mountain Provincial Park, and the Northern Affairs communities of Camperville, Barrows and Red Deer Lake, where consent comes first. Together they hold about 27,800 people and 27,608 buildings, of which OSM has 35%. Eleven of the municipalities and the park need tracing. The City of Dauphin is already 90% mapped, so it needs only attributes and validation.
+
+List means Manitoba's Flood Recovery Program list, and warning means the July 3 provincial flood warning. People come from the 2021 census, buildings from Microsoft's footprints, and OSM is as of October 28, 2026. Land area is Statistics Canada's 2021 figure, which leaves out lakes and rivers.
+
+| Unit | Decision | 2026 flood evidence | People | Buildings | In OSM | Missing | Land area (km²) |
+|---|---|---|---:|---:|---:|---:|---:|
+| Swan Valley West | Trace | List; warning (Swan River) | 2,759 | 3,838 | 1% | 3,795 | 1,717 |
+| Minitonas-Bowsman | Trace | List; warnings (Swan and Roaring rivers) | 1,587 | 2,144 | 5% | 2,033 | 1,199 |
+| RM of Mountain | Trace | List | 980 | 1,927 | 2% | 1,884 | 2,603 |
+| Town of Swan River | Trace | List; warning (Swan River) | 4,049 | 2,133 | 17% | 1,774 | 6.8 |
+| Gilbert Plains | Trace | List | 1,420 | 2,187 | 25% | 1,637 | 1,050 |
+| Grandview | Trace | List | 1,419 | 1,936 | 18% | 1,594 | 1,148 |
+| RM of Dauphin | Trace | List; warning (Dauphin Lake) | 2,136 | 3,231 | 54% | 1,474 | 1,513 |
+| Lakeshore | Trace | List; warning (Dauphin Lake) | 1,186 | 2,270 | 41% | 1,335 | 1,296 |
+| Ste. Rose | Trace | List | 1,591 | 1,594 | 44% | 893 | 630 |
+| Mossey River | Trace | List; warnings (Mossy River, Dauphin Lake) | 1,450 | 1,595 | 71% | 464 | 1,120 |
+| Ethelbert | Trace | List; warnings (Mink Creek, Garland River) | 648 | 1,226 | 66% | 411 | 1,135 |
+| Duck Mountain Provincial Park | Trace | List; all four routes out washed out | – | 276 | 12% | 242 | 1,330 |
+| City of Dauphin | Attributes and validation | List; warnings (Valley and Vermilion rivers) | 8,368 | 2,990 | 90% | 306 | 12.7 |
+| Consent communities (Camperville, Barrows, Red Deer Lake) | Consent first | List; warnings (Red Deer River, Red Deer Lake) | 193 | 262 | 88% | 31 | 18.0 |
+| **Project area, 16 units** | | | **27,786** | **27,608** | **35%** | **17,872** | **14,778** |
+| Offered communities (8 First Nation and Northern Affairs communities, including Pine Creek and Duck Bay) | Offer | None found, or a high-water advisory only | 2,392 | 761 | 76% | 182 | 150.9 |
+| Assiniboine follow-on (Roblin, Riding Mountain West, Russell-Binscarth, Rossburn, Waywayseecappo First Nation) | Separate project; Waywayseecappo consent first | List; warnings (Shell River, Lake of the Prairies, Conjuring Creek, Birdtail Creek) | 9,509 | 10,419 | 13% | 9,077 | 4,659 |
+| McCreary | Out | None found | 748 | 1,375 | 16% | 1,157 | 528 |
+| Western Lake Manitoba communities | Out | None found | 1,100 | 741 | 27% | 538 | 386 |
+| Northern communities (Dawson Bay and two reserves) | Out | None found | 153 | 72 | 25% | 54 | 59.0 |
+
+Community-level figures for First Nation and Northern Affairs communities are grouped here; the communities themselves decide what is mapped and shared.
+
+## Gains and Losses
+
+Compared with the starting polygon, the final area is 2.5% smaller but holds almost 30% more buildings, 27,608 against 21,281. It gained all of Lakeshore and Ste. Rose, both on the recovery list, and the parts of the five municipalities the polygon had cut through. It lost about 4,000 km² of provincial forest and Crown land with almost no buildings, and Roblin's share, which moved to the Assiniboine project.
+
+## Rescoring and Candidates for a Decision
+
+The units were scored twice: first the 55 lying mostly inside the study window, then all 100 that touch it, each as a whole. The project area held, but twelve units outside it now pass all five rules. They are listed for a decision rather than added.
+
+| Unit | Province | Would join | 2026 flood record | People (2021) | Buildings missing from OSM | Land area (km²) |
+|---|---|---|---|---:|---:|---:|
+| Livingston No. 331 (RM) | SK | Project area | State of local emergency | 281 | 773 | 1,326 |
+| St. Philips No. 301 (RM) | SK | Project area | State of local emergency | 200 | 717 | 648 |
+| Norquay (town) | SK | Project area | State of local emergency; Highway 49 washed out between Norquay and Pelly | 420 | 286 | 1.6 |
+| Prairie View (municipality) | MB | Follow-on | Recovery list; July 3 warning on Birdtail Creek | 2,161 | 2,920 | 1,695 |
+| Cote No. 271 (RM) | SK | Follow-on | State of local emergency; roads washed out | 616 | 1,250 | 871 |
+| Sliding Hills No. 273 (RM) | SK | Follow-on | State of local emergency | 438 | 1,187 | 821 |
+| Kamsack (town) | SK | Follow-on | State of local emergency; three streets lost | 1,779 | 1,047 | 5.7 |
+| Togo (village) | SK | Follow-on | State of local emergency; most of the village under water, 60 houses affected | 83 | 111 | 1.4 |
+| Cote and Keeseekoose reserves (4 parcels, consent first) | SK | Follow-on | States of local emergency; flood and travel advisories | 1,428 | 413 | 129.0 |
+
+The three Swan River headwaters units would add 901 people, 1,776 buildings to trace and 1,976 km² of land to the project area, and the nine Assiniboine units would add 6,928 buildings and 3,523 km² to the follow-on.
+
+## Evacuations, 2021 to 2026
+
+![Evacuations in the study region, 2021 to 2026, drawn on the governing unit where each happened and numbered by date.](images/evacuations-2021-2026.webp){.map-figure fig-alt="Map of governing units shaded where an evacuation occurred, red for 2026 and orange for 2022, with numbered markers and a table of evacuations below the map." width="80%"}
+
+No public evacuation boundary exists for the study region, so the map draws each evacuation on the governing unit where it happened and marks the place with a number. From 2021 to 2026, nine evacuations were found, all caused by floods. Two were in 2022: 17 homes at Pine Creek First Nation, and about 150 people at Ochre Beach and Crescent Cove on Dauphin Lake. The other seven were in 2026, beginning with a few streets in Minitonas and rural homes in Swan Valley West on June 8, and ending with seven streets in Swan River, the Dauphin hospital and priority residents of Cote First Nation in early July. Another 21 units declared a state of local emergency without an evacuation that could be found. In 2024 and 2025, Swan River and Dauphin instead took in people evacuated from wildfires farther north.
+
+The 2026 evacuations all fall in units that already passed the flood record rule, so they confirm the boundary rather than move it. Minitonas-Bowsman, Swan Valley West, Swan River and Dauphin are in the core, where the evacuations point to the streets and homes a response asked about first. Roblin and Cote First Nation drain to the Assiniboine and belong to the separate Assiniboine project, Cote with consent first. No Canadian Red Cross agreement boundary was part of the Parkland data.
+
+## Consent and Offers
+
+- The Northern Affairs communities of **Camperville, Barrows and Red Deer Lake** are in the project area with consent first: no task starts on their land before they agree, and their land is left out of the municipal task areas.
+- **Eight First Nation and Northern Affairs communities** in the same river system, including Pine Creek and Duck Bay, are offered the project on their own terms. For Pine Creek, where no 2026 flood record was found, the 2022 evacuation shows that the community does flood, one more reason to offer it the mapping.
+- In the **Assiniboine follow-on**, Waywayseecappo First Nation, and the Cote and Keeseekoose reserves among the candidates, come with consent first.
+
+## The Assiniboine Follow-On
+
+Roblin, Riding Mountain West, Russell-Binscarth, Rossburn and Waywayseecappo First Nation flooded too, but they lie in the Assiniboine basin. They become a separate follow-on project with the same method, with Waywayseecappo's consent first. Units with no 2026 flood record, such as McCreary and the communities west of Lake Manitoba around Waterhen and Meadow Portage, and units with almost no buildings, are out.
+
+Next: [Project Design](project-design.qmd).

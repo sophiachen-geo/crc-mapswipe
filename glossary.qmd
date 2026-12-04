@@ -1,0 +1,40 @@
+---
+title: "Glossary"
+---
+
+| Term | Definition |
+|---|---|
+| Acquisition extent | The area over which data are downloaded; larger than the area of interest so that whole governing units and their surroundings can be assessed ([Step 0](methodology/step-0/acquisition-extent.qmd)) |
+| Aggregation unit | The polygon over which completeness is counted, such as a dissemination area or a governing unit |
+| Area of interest (AOI) | The starting area of a request, often a hand-drawn polygon; not yet a project boundary |
+| Boundary criterion | A condition a governing unit must meet to join the project area; tested by a rule R1–R5 |
+| CARE principles | Collective benefit, Authority to control, Responsibility and Ethics: principles for Indigenous data governance |
+| Completeness (estimated) | The share of reference footprints that correspond to an OSM building; an estimate, because the reference is itself incomplete |
+| Consent first | A decision under which no mapping task starts on a community's land before the community agrees |
+| Coordinate reference system (CRS) | The definition that ties coordinates to places on Earth; distances and areas depend on it |
+| Data gap | The difference between features present in a reference dataset and those present in OSM |
+| Designated place | A Statistics Canada unit for a small community without municipal status |
+| Dissemination area (DA) | The smallest Statistics Canada unit for which all census data are released, typically 400–700 people |
+| Empty land | Contiguous land far enough from known buildings and roads that mapping is unlikely to find features ([Step F](methodology/step-3/f-empty-land.qmd)) |
+| Find Features | A MapSwipe project type in which volunteers mark imagery tiles that contain a feature |
+| GeoPackage | An open, SQLite-based file format holding many spatial layers in one file |
+| Governing unit | A territory with an authority that can be contacted: a municipality, First Nation reserve, Northern Affairs community, park or similar |
+| Group (MapSwipe) | The batch of tasks a volunteer receives in one session; 120 tiles by default for Find Features |
+| Hazard system | The physical system through which a hazard propagates, such as a watershed for floods ([R4](methodology/step-3/a/r4-hazard-system.qmd)) |
+| Import | Bulk addition of external data to OSM; governed by the OSM Import Guidelines |
+| Mapping needs assessment | Steps 0 and 1: understanding the region and preparing data, from the first news of an event to data ready for design |
+| Northern Affairs community | A Manitoba community administered under the Northern Affairs Act |
+| OCAP | Ownership, Control, Access and Possession: First Nations principles of data sovereignty |
+| ODbL | Open Database Licence, the licence of OSM data; external data entering OSM must be compatible with it |
+| Operational area | The part of the project area that remains after removing water, protected land and empty land |
+| Planning factor | Evidence that shapes the order and division of work without moving the boundary |
+| Preliminary maps | Thematic maps produced from prepared data to understand a region before design ([Step 1](methodology/step-1/preliminary-maps.qmd)) |
+| Project area | The union of governing units that pass the boundary criteria |
+| Provenance | The record of where, when and how each dataset was obtained |
+| Rapid | An OSM editor that lets mappers review and add AI-derived features one at a time |
+| Reference footprints | An external building dataset used to measure the OSM gap; never uploaded wholesale to OSM |
+| Representative point | A point guaranteed to lie inside a polygon, used to assign a footprint to one unit |
+| Reverse gap | OSM features with no counterpart in the reference dataset |
+| Task | The unit of work in the HOT Tasking Manager, meant to be completed in one session |
+| Tile | A square of imagery in the Web Mercator tiling scheme, identified by zoom, x and y |
+| Validate Footprints | A MapSwipe project type in which volunteers check whether existing outlines match the imagery |

@@ -1,0 +1,56 @@
+---
+title: "Data Used"
+subtitle: "Manitoba: Dauphin and Parkland"
+---
+
+Every map, table and figure in this case study comes from open data, gathered and analysed in October 2026. Each dataset was downloaded from its publisher and its counts checked against the source, and each step was scripted so that every number can be traced back to a file and the analysis run again when OSM changes. The scripts belong to the analysis archive, not yet to a published release ([Installation](../../getting-started/installation.qmd#reference-implementation)).
+
+## What Was Done, Step by Step
+
+| Stage | What was done | Methodology |
+|---|---|---|
+| 1 | Every governing unit around the starting polygon was listed, 100 in Manitoba and Saskatchewan, from Statistics Canada, Manitoba and CIRNAC boundary files, and reserve land was cut out of the municipal polygons it sits inside. | [Step 0](../../methodology/step-0/territorial-discovery.qmd), [A1](../../methodology/step-3/a/a1-list-governing-units.qmd) |
+| 2 | Every building in OSM was downloaded, first through the Overpass API and then from Geofabrik's extracts of October 28, 2026 (31,622 buildings in and around the project area), along with Microsoft's footprints; the two were matched to measure the gap. | [Step 2](../../methodology/step-2/building-matching.qmd), [A2](../../methodology/step-3/a/a2-measure-the-data-gap.qmd) |
+| 3 | The 2021 census, terrain, land use, watersheds, and the flood and fire records were added to every unit and every building. | [A3](../../methodology/step-3/a/a3-attach-the-evidence.qmd) |
+| 4 | Each unit was scored on the five boundary rules, the boundary drawn from the units that passed, and all 100 units rescored to check it. | [A4](../../methodology/step-3/a/a4-score-and-draw.qmd) |
+| 5 | The nine maps, the reference map and the boundary review map were drawn from these layers, all in Canada Albers Equal Area. | [Preliminary Regional Maps](../../methodology/step-1/preliminary-maps.qmd) |
+| 6 | Every Canadian Red Cross MapSwipe and Tasking Manager project was downloaded, with its outline, from the public exports of both platforms, and its coverage of the project area measured. | [Step E](../../methodology/step-3/e-existing-osm-coverage.qmd) |
+| 7 | OSM's roads were compared with the National Road Network, every road–stream crossing found, and every building routed to its nearest hospital to see which crossings people depend on. | [Step 2](../../methodology/step-2/reference-footprints.qmd#a-reference-for-roads), [Step I](../../methodology/step-3/i-project-division.qmd) |
+| 8 | Every layer was put into one table, with a row for each of the 27,608 buildings in the project area, and the gap compared across every factor. | [Completeness Indicators](../../methodology/step-2/completeness-indicators.qmd#reading-the-pattern-of-the-gap) |
+
+## The Datasets
+
+Only OSM's own data and the imagery volunteers trace from end up in OSM. Microsoft's footprints enter one building at a time, through the Rapid editor, and the other datasets serve the analysis only.
+
+| Data | Version | Use | Into OSM? |
+|---|---|---|---|
+| OSM buildings, roads and amenities (Overpass, Geofabrik) | October 28, 2026, 22:16 UTC | Gap, attributes, roads | Already in OSM |
+| OSM waterways (Overpass) | October 29, 2026, 04:48 UTC | Road and stream crossings | Already in OSM |
+| Microsoft Global ML Building Footprints | Release of February 3, 2026; 34 tiles and 59,018 footprints; CDLA Permissive 2.0 | Reference for the gap | Only through Rapid, building by building |
+| Statistics Canada 2021 boundary files (subdivisions, dissemination areas, designated places, population centres) | 2021 | Reserves, towns, completeness map | No |
+| Statistics Canada 2021 Census Profile | 2021 | Population, dwellings, low income, age, Indigenous identity, repairs | No |
+| Manitoba municipalities and Northern Affairs communities, watershed districts and subdistricts, provincial forests, parks | Provincial layers, October 2026 | Units, flood system, empty land | No |
+| CIRNAC Aboriginal Lands | October 2026 | Reserve land | No |
+| Manitoba Flood Recovery Program list, July 3 flood alerts, news reports | June to July 2026 | Flood record (rule R1) | No |
+| NRCan Emergency Geomatics Service flood products | 2011, 2013, 2014, 2017 and 2026 | 2026 flood water and earlier floods | No |
+| NRCan Historical Flood Events | 1986 to 2022 in the region | Earlier floods | No |
+| Esri World Imagery Wayback metadata | Release of September 24, 2026 | Imagery dates by area | The imagery is traced |
+| ohsome API | OSM history to July 1, 2026 | Edit activity | No |
+| AAFC Land Use 2020 and Annual Crop Inventory 2025 | 30 m classes | Land use | No |
+| CWFIS burned areas (NBAC) and M3 fire perimeters | 1972 to 2024, and 2026 | Wildfire record | No |
+| ECCC hydrometric stations (Water Survey of Canada) | October 29, 2026 | River gauges | No |
+| National Road Network (NRN), Manitoba 6.0 | Open Government Licence – Canada | Road gap, names, paved status | Only as a reference, road by road |
+| Kontur Population: Canada | HDX release | Cross-check of the building gap | No |
+| Mapillary street-level imagery | Viewed October 29, 2026 | Whether View Streets can run | No |
+| MapSwipe and HOT Tasking Manager public exports | October 29, 2026 | Existing projects and their outlines | No |
+| Evacuations and states of local emergency, 2021 to 2026 | Compiled October 30, 2026 from government sources and news reports | Evacuation record, flood record | No |
+
+## Preparation Notes
+
+- The census and boundary files are the 2021 release, the latest at the time. Statistics Canada's cartographic boundary files follow the shoreline rather than the full legal limit.
+- Reserve land was cut out of the municipal polygons it sits inside, and its buildings counted once, in the community's own unit.
+- Statistics Canada flags the data quality of several small Northern Affairs communities, so their counts are indicative only; Northern Affairs communities report only population and dwelling counts.
+- All maps were drawn in Canada Albers Equal Area, while files shared with mappers use longitude and latitude (EPSG:4326).
+- Duck Mountain Provincial Park is not a census unit, so its land area is the park less the lakes and ponds mapped in OSM.
+
+Links to every source are in the [Data Sources Catalogue](../../reference/data-sources.qmd).

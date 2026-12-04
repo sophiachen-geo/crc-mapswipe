@@ -1,0 +1,41 @@
+---
+title: "A3: Attach the Evidence"
+subtitle: "Step A: Territorial Assessment"
+---
+
+::: {.status-pending}
+**Draft definition.** The A1–A4 labels follow the four-step procedure of Step A as written in the source guide. Replace this text with the definition in the authoritative methodology before publication.
+:::
+
+::: {.levels}
+**Conceptual.** A decision about a place should rest on everything known about it, gathered in one record.
+
+**Methodological.** Attach the event, census, terrain, land use, hydrology, flood and fire records to every unit, and the location-based measures to every building.
+
+**Technical.** Join tables by geographic code, overlay unit polygons with watershed and hazard layers to compute shares, and sample rasters and distances at building locations.
+:::
+
+## Purpose
+
+A3 turns the preliminary maps of [Step 1](../../step-1/preliminary-maps.qmd) into attributes. Unit-level evidence feeds the rules; building-level evidence, such as distance to the flood water, elevation, land use or road distance to a hospital, feeds the planning factors used later in [Step I](../i-project-division.qmd).
+
+## Procedure
+
+| Evidence | Attached to | Used by |
+|---|---|---|
+| Event record (recovery program list, warnings, declarations, news, evacuations) | Unit | [R1](r1-event-record.qmd) |
+| Buildings, matched and missing | Unit | [R2](r2-data-gap.qmd), [R3](r3-settlement.qmd) |
+| Watershed or hazard system share | Unit | [R4](r4-hazard-system.qmd) |
+| Kind of authority | Unit | Consent ([Step C](../c-community-consent.qmd)) |
+| Census measures of need | Unit and dissemination area | Planning factors |
+| Elevation, land use, distance to water and to earlier floods | Building | Planning factors |
+| Road distance to services, single-crossing dependence | Building | Planning factors |
+
+Each attached value keeps its source and date.
+
+## Validation
+
+- Every rule input exists for every unit, or is explicitly recorded as unknown.
+- An unknown event record is not treated as "no event".
+
+Next: [A4: Score, Draw and Rescore](a4-score-and-draw.qmd).

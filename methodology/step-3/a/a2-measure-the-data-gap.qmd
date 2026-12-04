@@ -1,0 +1,37 @@
+---
+title: "A2: Measure the Data Gap"
+subtitle: "Step A: Territorial Assessment"
+---
+
+::: {.status-pending}
+**Draft definition.** The A1–A4 labels follow the four-step procedure of Step A as written in the source guide. Replace this text with the definition in the authoritative methodology before publication.
+:::
+
+::: {.levels}
+**Conceptual.** Each unit's need for mapping starts with how much of it the map already holds.
+
+**Methodological.** For each unit, count reference buildings, matched buildings and missing buildings, and compute estimated completeness.
+
+**Technical.** Join classified footprints from Step 2 to units by representative point and aggregate the counts per unit.
+:::
+
+## Purpose
+
+A2 carries the building-level results of [Step 2](../../step-2/index.qmd) up to the scale at which decisions are made. Rule [R2](r2-data-gap.qmd) uses both the share in OSM and the count missing.
+
+## Procedure
+
+1. Use the footprint classes from [Building Matching](../../step-2/building-matching.qmd).
+2. Aggregate per unit: assessable, matched, missing, completeness ([Completeness Indicators](../../step-2/completeness-indicators.qmd)).
+3. Add the reverse gap per unit: OSM outlines with no footprint.
+4. Add attribute completeness where it will inform the decision, such as the share of buildings with a type or address.
+
+## Validation
+
+The sum of missing buildings over all units equals the total for the study region, counted once.
+
+## Practical Example
+
+In Parkland, completeness by unit ranged from 1% in Swan Valley West to 90% in the City of Dauphin.
+
+Next: [A3: Attach the Evidence](a3-attach-the-evidence.qmd).

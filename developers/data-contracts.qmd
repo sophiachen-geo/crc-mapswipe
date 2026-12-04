@@ -1,0 +1,29 @@
+---
+title: "Data Contracts"
+---
+
+::: {.status-pending}
+**To be defined with the reference implementation.** This page states the principles the contracts must follow. Layer names and schemas in the [Data Dictionary](../reference/data-dictionary.qmd) are provisional until defined here.
+:::
+
+A data contract fixes what each pipeline stage promises to the next: which layers it writes, their geometry type, their CRS, their attributes and types, and what a valid layer looks like. Stages may change internally; contracts change only with a version number and a [Changelog](../changelog.qmd) entry.
+
+## Principles
+
+- **One meaning per layer.** A layer holds either source evidence, derived information or decisions, never a mix ([Methodological Overview](../getting-started/methodological-overview.qmd#evidence-information-and-decisions)).
+- **Explicit CRS.** Every layer declares its CRS; analysis layers share one processing CRS.
+- **Valid geometry.** Every geometry passes a validity check before it is written.
+- **Stable identifiers.** Units, buildings, projects and tasks keep identifiers across reruns, so that decisions can be compared over time.
+- **Nulls mean unknown.** A missing value is never encoded as zero or false; "not found" and "checked and absent" are distinct.
+- **Provenance link.** Every derived layer records which source entries it was built from.
+
+## Contract Template
+
+| Field | Content |
+|---|---|
+| Layer | Name and version |
+| Producer | Stage that writes it |
+| Consumers | Stages that read it |
+| Geometry and CRS | Type and EPSG code |
+| Attributes | Name, type, unit, nullability, allowed values |
+| Validity checks | Tests run before the layer is accepted |

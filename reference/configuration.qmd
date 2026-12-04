@@ -1,0 +1,53 @@
+---
+title: "Configuration Reference"
+---
+
+Every threshold in the methodology is a parameter, not a constant. The values below are those used in the 2026 Parkland application; they are a documented starting point, not approved defaults. A new application should state its own values and the reason for any change ([Future Canadian Applications](../case-studies/future-applications.qmd#what-each-new-application-should-record)).
+
+::: {.status-pending}
+**Parameter names are provisional.** The keys below describe the intended configuration file; the released implementation defines the actual names and format.
+:::
+
+## Acquisition and Preparation
+
+| Parameter | Parkland value | Used in | Effect of raising it |
+|---|---|---|---|
+| `acquisition.margin` | Whole governing units touching the study region | [Step 0](../methodology/step-0/acquisition-extent.qmd) | More units scored, larger downloads |
+| `crs.analysis` | EPSG:3347 (Statistics Canada Lambert) or a UTM zone for metric work | [Step 1](../methodology/step-1/coordinate-reference-systems.qmd) | — |
+| `crs.maps` | Canada Albers Equal Area | [Preliminary Maps](../methodology/step-1/preliminary-maps.qmd) | — |
+| `crs.exchange` | EPSG:4326 | Export to MapSwipe and the Tasking Manager | — |
+
+## Data Gap Analysis
+
+| Parameter | Parkland value | Used in | Effect of raising it |
+|---|---|---|---|
+| `matching.rule` | Footprint touches an OSM building (intersects); four alternatives tested | [Building Matching](../methodology/step-2/building-matching.qmd) | A stricter rule counts more buildings missing |
+| `completeness.min_footprints` | 20 per dissemination area | [Completeness Indicators](../methodology/step-2/completeness-indicators.qmd) | Fewer areas rated, less noise |
+| `reverse_gap.far_distance` | 300 m from any footprint | [Building Matching](../methodology/step-2/building-matching.qmd#the-reverse-gap) | Fewer outlines flagged |
+
+## Boundary Rules
+
+| Parameter | Parkland value | Used in | Effect of raising it |
+|---|---|---|---|
+| `r1.evidence` | Recovery program list, provincial flood warnings, news reports; advisories alone excluded | [R1](../methodology/step-3/a/r1-event-record.qmd) | — |
+| `r2.max_completeness` | 75% | [R2](../methodology/step-3/a/r2-data-gap.qmd) | More units qualify for tracing |
+| `r2.min_missing` | 100 buildings | [R2](../methodology/step-3/a/r2-data-gap.qmd) | Fewer small units qualify |
+| `r3.min_buildings` | 50; waived for inhabited reserves and Northern Affairs communities | [R3](../methodology/step-3/a/r3-settlement.qmd) | More sparse units excluded |
+| `r4.min_share` | More than 50% of the unit in the hazard system | [R4](../methodology/step-3/a/r4-hazard-system.qmd) | Fewer edge units included |
+
+## Design
+
+| Parameter | Parkland value | Used in | Effect of raising it |
+|---|---|---|---|
+| `empty_land.building_buffer` | 1 km | [Step F](../methodology/step-3/f-empty-land.qmd) | Less land removed |
+| `empty_land.road_buffer` | 300 m | [Step F](../methodology/step-3/f-empty-land.qmd) | Less land removed |
+| `empty_land.min_area` | 5 km² | [Step F](../methodology/step-3/f-empty-land.qmd) | Fewer, larger holes |
+| `imagery.zoom_mapswipe` | 17 or 18 | [Step H](../methodology/step-3/h-imagery-assessment.qmd) | Four times as many tiles per zoom level |
+| `imagery.zoom_tracing` | 18 or more | [Step H](../methodology/step-3/h-imagery-assessment.qmd) | — |
+| `mapswipe.group_size` | 120 tiles (platform default for Find Features) | [Step F](../methodology/step-3/f-empty-land.qmd) | — |
+| `tasks.max_buildings` | 50 per task | [Step I](../methodology/step-3/i-project-division.qmd) | Fewer, longer tasks |
+| `tasks.min_size` | 250 m | [Step I](../methodology/step-3/i-project-division.qmd) | Stops splitting earlier in dense towns |
+| `priority.flood_distance` | 250 m from event water, 200 m from a river | [Project Design](../case-studies/parkland/project-design.qmd#order) | More buildings counted as exposed |
+| `priority.high_need` | Top quarter of residents by low income or major repairs | [Project Design](../case-studies/parkland/project-design.qmd#order) | — |
+| `priority.isolation_distance` | 50 km by road to the nearest hospital | [Project Design](../case-studies/parkland/project-design.qmd#order) | Fewer buildings counted as isolated |
+| `workload.tracing_rate` | 25–50 buildings per mapper-hour (assumption to check) | [Step I](../methodology/step-3/i-project-division.qmd) | Smaller hour estimates |

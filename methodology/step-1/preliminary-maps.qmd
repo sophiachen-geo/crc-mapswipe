@@ -1,0 +1,72 @@
+---
+title: "Preliminary Regional Maps"
+subtitle: "Step 1: Data Preparation"
+---
+
+::: {.levels}
+**Conceptual.** Before drawing a boundary, understand the territory: who governs it, who lives there, how water and people move through it, and what the map already holds.
+
+**Methodological.** Map the whole study region, with no project boundary, through a fixed set of themes; for each, state what it implies for the boundary and for the plan.
+
+**Technical.** Symbolize the prepared layers theme by theme over the candidate units, in one equal-area projection, with the starting polygon drawn as a reference line only.
+:::
+
+## Understanding the Territory
+
+At this stage the assessment begins to understand the **geographic characteristics of the territory**. Are people concentrated in a few towns, or are buildings scattered across large rural areas? Are communities connected by a dense road network, or by only a few access roads? Are rivers, lakes, forests or agricultural lands important to understanding the area?
+
+These characteristics matter because they influence both **what needs to be mapped and how the mapping work should be organized**.
+
+The preliminary maps cover the whole study region from open data. They carry no project boundary, because the boundary is still open; the starting polygon is drawn only as a dashed reference line, so that the reader can see how far the assessment moves from it.
+
+## The Nine Map Themes
+
+Each map feeds the boundary criteria and planning factors of [Step 3](../step-3/index.qmd#boundary-criteria-and-planning-factors): first to decide whether a unit belongs in the project, then to decide how the work inside it is organized. Several maps serve both.
+
+| Map | Relevance for the boundary | Relevance for the plan |
+|---|---|---|
+| 1. Governance and land tenure | Informs *consent*. It gives the governing units the boundary is built from, and shows which land needs a community's agreement before mapping. | Tells whom to contact in each unit, and which tasks must wait for consent. |
+| 2. People | Informs *settlement*, by showing where people live and where human activity is concentrated. | Informs *exposure and need* and the *settlement pattern*: census rates show where need is highest, and the share living outside towns shows how much work lies on farmland. |
+| 3. Terrain | Informs the *river or natural system*, by showing where water comes from and where it collects. | Informs *exposure*, where buildings stand on low ground. |
+| 4. Hydrology | Informs the *river or natural system*. Places drained by a different system may flood from different causes and belong in a separate project. | Informs *exposure*, through each building's distance to a river. |
+| 5. Land use | Informs *settlement*, by showing forest and Crown land with almost no buildings, which the boundary can leave out. | Informs *land use*: what volunteers will see on the imagery, such as farmsteads among fields and grain bins easy to mistake for houses. |
+| 6. Buildings and the OSM gap | Informs the *OSM data gap*. A unit belongs in the project only if enough of its buildings are missing from OSM. | Informs the *settlement pattern* and the size of the work: building counts set the size of each task and show where the tracing is. |
+| 7. Access and critical services | Not used to draw the boundary. | Informs *access to services*: how far people live from a hospital and which crossings they depend on. |
+| 8. Floods, current and earlier | Informs the *event record*. | Informs *exposure* and *hazard history*: distance to current and earlier flood water helps decide which tasks come first. |
+| 9. Wildfire | Informs the *event record* and where fire might go next. | Informs *hazard history*: forest-edge tasks may be finished whole so that the map also serves the next fire. |
+
+Imagery, the last planning factor, has no map of its own; it is assessed in [Step H](../step-3/h-imagery-assessment.qmd).
+
+The set is a starting point, not a fixed list. A wildfire response would put fire perimeters, fuel types and evacuation routes first; a coastal project would add storm surge and shoreline change.
+
+## From Events to Map Requirements
+
+The event record already points to what the basemap must hold. Reading each event for what it asks of the map turns a timeline into a list of features.
+
+| What happened | What it asks of the map |
+|---|---|
+| Homes were affected, or residents ordered to leave | **Every building**, so that responders can see where people live and which homes stand near the hazard |
+| Assistance programs or an appeal opened | **Buildings matched to a place**, so that assistance and eligibility can be checked by location |
+| Roads, bridges and culverts were damaged or washed out | **The road network**, above all the places where roads cross streams, since that is where roads fail |
+| A community or a park was cut off | **Which places depend on a single road**, so that it is clear who is cut off if one crossing fails |
+| A hospital or other essential service closed | **Hospitals and the routes to them**, to see how far people must travel for care |
+
+## Build the Basics
+
+For an initial basemap, **buildings and roads are usually the starting priorities**. Buildings show where the built environment is and who is affected; roads show how places are connected, whether people can get out and whether help can get in. Bridges, health facilities, evacuation routes, building functions and flood exposure may be needed later, and can be assessed separately as the project develops.
+
+Not every project needs both. The [data gap analysis](../step-2/index.qmd) decides which case applies.
+
+- **Buildings only**, when OSM already has the roads but not the homes.
+- **Roads only**, when the buildings are mapped but the roads are missing, out of date or changed by the disaster.
+- **Both**, when an area is nearly empty in OSM, or when the response needs to know both where people live and how to reach them.
+
+For roads, remember the **informal ones**. Official road data usually stop at public roads, so driveways, farm and forest tracks, trails and seasonal roads are often missing. Yet they are often the only way to reach a home or leave it, and responders follow them to each farm. Rural roads are also mostly unpaved, and gravel roads and the culverts under them are the first to wash out in a flood. Without these details, the map can show a home as connected when it is not.
+
+Building use, civic addresses and damage cannot be seen on imagery; they wait for field work and for post-event imagery.
+
+## Practical Example
+
+The Parkland application produced the nine maps for 100 governing units in Manitoba and Saskatchewan. Each is reproduced, with what its data showed and what that meant for the mapping, in [The Region in Nine Maps](../../case-studies/parkland/region.qmd).
+
+![Map 6 of the Parkland set: the share of reference buildings already in OSM, by 3 km cell. Red cells hold buildings OSM lacks; blue cells are well mapped.](../../case-studies/parkland/images/map-6-buildings.webp){.map-figure fig-alt="Map of the Parkland study region with square cells coloured from red (under 20% of buildings in OSM) to blue (over 80%). Red dominates the Swan River valley in the north-west; blue dominates the Dauphin plain and lake shore." width="70%"}

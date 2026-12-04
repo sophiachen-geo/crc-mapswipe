@@ -1,0 +1,56 @@
+---
+title: "Algorithms"
+---
+
+The methodology relies on a small number of geometric operations. Each is described here once, with its inputs, its output and its known failure modes; the method pages explain why each is used.
+
+| Algorithm | Purpose | Method page | Runnable example |
+|---|---|---|---|
+| Tile enumeration | Count the imagery tiles covering an area at a zoom level | [Why Project Design Matters](../getting-started/why-project-design-matters.qmd#seeing-the-cost-in-tiles) | [Example 1](../tutorials/01-tile-grid.ipynb), [Example 2](../tutorials/02-map-tiles.ipynb) |
+| Building matching | Classify reference footprints as matched or potentially missing | [Building Matching](../methodology/step-2/building-matching.qmd) | [Step 2 Tutorial](../methodology/step-2/tutorial.qmd) |
+| Completeness aggregation | Rate completeness per unit | [Completeness Indicators](../methodology/step-2/completeness-indicators.qmd) | [Step 2 Tutorial](../methodology/step-2/tutorial.qmd) |
+| Rule scoring | Turn evidence into unit decisions | [A4](../methodology/step-3/a/a4-score-and-draw.qmd) | [A4](../methodology/step-3/a/a4-score-and-draw.qmd) |
+| Empty land | Remove land unlikely to hold features | [Step F](../methodology/step-3/f-empty-land.qmd) | [Step F](../methodology/step-3/f-empty-land.qmd) |
+| Task splitting | Divide an area into tasks of similar workload | [Step I](../methodology/step-3/i-project-division.qmd) | [Step I](../methodology/step-3/i-project-division.qmd) |
+
+## Tile Enumeration
+
+- **Input:** a bounding box in degrees and a zoom level *z*.
+- **Method:** convert the corners to Web Mercator tile indices, `x = ⌊(lon + 180) / 360 · 2^z⌋`, `y = ⌊(1 − ln(tan φ + sec φ) / π) / 2 · 2^z⌋`, and enumerate the range.
+- **Output:** a list of tiles; their count grows fourfold with each zoom level.
+- **Failure modes:** a bounding box overstates an irregular area; the tile count says nothing about content.
+
+## Building Matching
+
+- **Input:** reference footprints and OSM buildings in the same projected CRS.
+- **Method:** a spatial join with a stated predicate (intersects, distance, centroid within, overlap share, or one-to-one assignment).
+- **Output:** one class per footprint; the reverse join gives OSM outlines with no footprint.
+- **Failure modes:** imagery offsets, merged or split outlines, and differences in the date of the two datasets. Always report the result under at least two rules.
+
+## Completeness Aggregation
+
+- **Input:** classified footprints and aggregation units.
+- **Method:** assign each footprint to one unit by its representative point (not its centroid, which can fall outside an irregular outline), count, and divide.
+- **Output:** matched, missing and share by unit, null below the minimum count.
+- **Failure modes:** a footprint on a unit edge counted twice if assigned by intersection; small units producing extreme rates.
+
+## Rule Scoring
+
+- **Input:** units with the evidence attributes from A3.
+- **Method:** evaluate each rule as a Boolean column, then map rule combinations to decisions in a fixed order of precedence (consent and community conditions first).
+- **Output:** one decision per unit, with the rules that produced it.
+- **Failure modes:** missing evidence read as a negative result; record "not found" separately from "checked and absent".
+
+## Empty Land
+
+- **Input:** operational area, buildings (OSM and reference), roads, buffer distances and a minimum area.
+- **Method:** buffer buildings and roads, dissolve, subtract from the area, explode into connected parts and keep the parts above the minimum area.
+- **Output:** empty-land polygons and the remaining operational area.
+- **Failure modes:** unmapped roads and buildings missing from both datasets make land look emptier than it is; seasonal camps and cabins.
+
+## Task Splitting
+
+- **Input:** an area, building points and a maximum number per task.
+- **Method:** recursive quadtree division aligned with map tiles, stopping when a cell holds no more than the maximum or reaches a minimum size; empty cells are dropped.
+- **Output:** tasks of similar workload, small in towns and large in farmland.
+- **Failure modes:** tasks cut through a town or farmyard; a dense cluster at minimum size still above the maximum.

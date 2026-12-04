@@ -1,0 +1,35 @@
+---
+title: "Data Formats"
+subtitle: "Step 1: Data Preparation"
+---
+
+::: {.levels}
+**Conceptual.** Data from different providers must speak one language before they can be compared.
+
+**Methodological.** Convert every source to standardized geographic layers with consistent identifiers and attribute names, while preserving the originals.
+
+**Technical.** Read each format with its appropriate driver, rename and type attributes to a common schema, and write layers to a single GeoPackage.
+:::
+
+## Integrating Heterogeneous Geographic Data
+
+The acquisition stage may produce Shapefiles, GeoJSON files, compressed CSV files, Overpass JSON responses and other data formats.
+
+These are converted into standardized geographic layers.
+
+The original source files remain preserved separately so that processing can be reproduced or revised without reacquiring the data.
+
+| Source format | Typical origin | Points of attention |
+|---|---|---|
+| Shapefile | Statistics Canada, provincial portals | Field names truncated to 10 characters; encoding of French place names |
+| GeoJSON | Feature services, platform exports | Always longitude and latitude (EPSG:4326) |
+| Compressed CSV or line-delimited GeoJSON | Partitioned footprint catalogues | One file per tile; geometries as text |
+| Overpass JSON | OSM queries | Ways and relations must be assembled into polygons |
+| Census tables (CSV) | Census Profile | Joined to boundaries by geographic code; suppressed and flagged values |
+| Rasters (GeoTIFF) | Land use, crop inventory, elevation | Summarized per unit or per building rather than stored as layers |
+
+## Standardizing Identifiers and Attributes
+
+Each layer keeps a stable identifier from its source, such as a census geographic code or an OSM element ID, so that every result can be traced back to the record it came from. Attributes used later are renamed to a common schema, for example `unit_id`, `unit_name`, `unit_kind` and `province` for every territorial layer, whatever the source calls them. The [Data Dictionary](../../reference/data-dictionary.qmd) lists the proposed names.
+
+Census values need particular care. Statistics Canada suppresses some values for small areas and flags the data quality of others, so a missing value must stay missing rather than become zero.

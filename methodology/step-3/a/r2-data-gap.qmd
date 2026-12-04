@@ -1,0 +1,35 @@
+---
+title: "R2: Data Gap"
+subtitle: "Step A: Territorial Assessment"
+---
+
+::: {.levels}
+**Conceptual.** Tracing is worth organizing only where enough buildings are missing.
+
+**Methodological.** A unit passes R2 when its estimated completeness is below a threshold and the number of buildings missing is above a minimum.
+
+**Technical.** Compare the unit's completeness and missing count from A2 with the two thresholds.
+:::
+
+## Boundary Criterion
+
+The OSM data gap.
+
+## Test
+
+Completeness below a threshold, **and** at least a minimum number of buildings missing. The two conditions guard against opposite errors: a share alone would send volunteers to a tiny unit with three missing buildings, and a count alone would send them to a large, well-mapped town.
+
+## What Happens Otherwise
+
+The unit is not traced. If it passes the other rules, it receives **attributes and validation**: checking the outlines OSM holds and adding what imagery cannot show.
+
+## Parkland Application
+
+Under 75% of the unit's buildings in OSM, and at least 100 missing. The City of Dauphin, 90% mapped, failed R2 and received attributes and validation; every other municipality in the project area passed.
+
+## Edge Cases
+
+- A unit just above the threshold may still hold hundreds of missing buildings; review it rather than decide mechanically.
+- Where the OSM outlines come from an old import, completeness can be inflated by outlines of buildings that no longer exist ([reverse gap](../../step-2/building-matching.qmd#the-reverse-gap)).
+
+Next: [R3: Settlement](r3-settlement.qmd).

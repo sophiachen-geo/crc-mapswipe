@@ -1,0 +1,106 @@
+---
+title: "Step F: Empty Land"
+subtitle: "Where Would Mapping Activities Be Unlikely to Identify Relevant Features?"
+---
+
+::: {.levels}
+**Conceptual.** Volunteers should not spend unnecessary time inspecting empty land.
+
+**Methodological.** Identify contiguous areas located more than 1 km from buildings and 300 m from roads, subject to the applicable 5 km² minimum-area criterion.
+
+**Technical.** Generate proximity buffers, calculate geometric differences, identify connected polygon components and calculate their areas.
+:::
+
+## Introduction
+
+Large rural and remote areas may contain extensive stretches of land with few or no relevant buildings.
+
+Including these areas unnecessarily can substantially increase volunteer workload.
+
+Step F identifies potentially unproductive geographic areas using the spatial distribution of buildings, roads and other relevant features.
+
+For example, the Dauphin methodology considers land located beyond specified distances from buildings and roads, subject to a minimum contiguous area.
+
+Such criteria must be applied using geographically complete and appropriate datasets.
+
+The purpose is to optimize volunteer effort without removing locations that may contain relevant features.
+
+::: {.callout-note}
+## Learning Objectives
+
+- Explain why empty land costs volunteers more in MapSwipe than in tracing.
+- Apply distance and minimum-area criteria to find empty land.
+- Avoid edge effects by using buildings beyond the boundary.
+:::
+
+## Conceptual Foundations
+
+Empty land costs most in MapSwipe, where volunteers stay engaged only while they keep finding something to mark. Each session gives a volunteer one group of tasks, 120 tiles by default for Find Features, which is 20 swipes of six tiles. At zoom 18 at the latitude of the Prairies, a tile is about 95 m across, so one group covers about 1 km², and every group should hold at least a few buildings or roads rather than none.
+
+A practical test follows: **if a volunteer could swipe for 10 to 15 minutes without seeing a building or a road, the region needs to be redrawn.** [Example 1](../../tutorials/01-tile-grid.ipynb) shows how to count the tiles that cover an area at each zoom level.
+
+## Methodological Rationale
+
+Distance from known buildings and roads is a conservative proxy for emptiness: it removes only land far from anything mapped or detected. The minimum area keeps the result from being riddled with small holes, which would complicate the geometry without saving volunteers meaningful time.
+
+## Inputs
+
+All known buildings (OSM and reference, matched or not), roads, the operational areas from Step E, and the buildings and roads within the margin beyond them ([Defining the Acquisition Extent](../step-0/acquisition-extent.qmd#analytical-margins)).
+
+## Procedure
+
+1. Buffer every known building by 1 km and every road by 300 m.
+2. Subtract the union of the buffers from the operational area.
+3. Split the remainder into connected components.
+4. Keep as empty land only the components of at least 5 km².
+5. Subtract the empty land from the operational area.
+
+## Practical Example
+
+In Parkland, all 17,535 buildings to trace stood on 9% of the project area, the land within 300 m of a missing building; the other 91% held no building that needed tracing ([Project Design](../../case-studies/parkland/project-design.qmd#where-the-work-is)).
+
+## Technical Implementation
+
+::: {.callout-note}
+## Illustrative Code
+
+An illustrative sketch tested on synthetic data, not the reference implementation. Layers are in a projected CRS in metres; areas should be checked in an equal-area CRS.
+:::
+
+```python
+import geopandas as gpd
+import pandas as pd
+
+B, R, MIN_AREA = 1_000, 300, 5e6   # metres, metres, square metres
+
+near = pd.concat([buildings.geometry.buffer(B), roads.geometry.buffer(R)]).union_all()
+empty = region.union_all().difference(near)
+
+parts = gpd.GeoSeries([empty], crs=region.crs).explode(index_parts=False)
+empty_land = parts[parts.area >= MIN_AREA]
+
+operational = region.union_all().difference(empty_land.union_all())
+```
+
+## Outputs
+
+An empty-land layer, with the area of each component, and the reduced operational area.
+
+## Interpretation
+
+Empty land is a statement about known features, not about the ground: it means nothing has been detected or mapped there.
+
+## Validation
+
+- No known building lies within the removed land.
+- Buildings outside the boundary were included in the buffers.
+- A sample of removed land is inspected on imagery.
+
+## Limitations
+
+- Buildings under tree cover, too new for the reference, or missed by it make land look emptier than it is.
+- In tracing projects, empty land produces empty tasks rather than wasted swipes; it is handled by cutting tasks by building count ([Step I](i-project-division.qmd)).
+
+## Next Step
+
+[Step G](g-geometric-refinement.qmd) cleans the geometry left by the successive subtractions.

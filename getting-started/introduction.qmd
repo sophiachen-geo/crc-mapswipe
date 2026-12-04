@@ -1,0 +1,56 @@
+---
+title: "Introduction"
+subtitle: "Purpose and Scope of the Methodology"
+---
+
+This methodology provides a systematic approach for designing humanitarian building-mapping projects in Canada.
+
+It is intended to support applications involving disaster response, recovery, disaster risk reduction, climate change adaptation, community preparedness and other humanitarian mapping objectives.
+
+The framework is designed to be adaptable across Canada's ten provinces and three territories.
+
+Regional differences in administrative boundaries, settlement patterns, Indigenous governance, data availability, environmental conditions and imagery coverage must be considered when applying the methodology.
+
+The framework does not assume that every region or humanitarian intervention requires identical datasets, thresholds or decision rules.
+
+Instead, it provides a common processing structure through which appropriate regional and operational requirements can be applied.
+
+## Where This Guide Fits in Missing Maps
+
+The Canadian Red Cross produces geographic data through three complementary approaches.
+
+| Approach | When it is used |
+|---|---|
+| Remote mapping | Volunteers identify and map buildings, roads and other features from imagery, through MapSwipe and the HOT Tasking Manager. Missing Maps activities typically begin here. |
+| Participatory and field mapping | Local knowledge, community engagement or on-the-ground verification is needed and feasible. It is not conducted systematically for every project. |
+| Direct mapping by trained staff | Specialized expertise, greater precision or sensitive data handling is required. |
+
+The approaches are selected and combined according to each project's objectives, operational needs and available resources.
+
+This guide covers the initial stages of the project lifecycle, which are needed whichever approach follows: identifying the need, assessing existing data, and deciding where and how mapping should be conducted. The methods apply to all three approaches; the examples focus on remote mapping.
+
+## How Places Reach the Mapping List
+
+Requests to map come from many directions, and not everywhere can be mapped at once. Before any boundary is drawn, a place has to reach the list. The Canadian Red Cross currently uses three approaches to decide which places come first.
+
+| Approach | Period | How a place is chosen |
+|---|---|---|
+| Planning ahead with a multi-hazard approach | Blue sky | A list of candidate towns across Canada, grouped by size and ranked by the hazards they face, their population and the quality of the available imagery. Most face more than one hazard, such as flood and severe weather, or wildfire and flood. Val-d'Or and Malartic, Quebec, were the first places chosen this way. |
+| Responding to an event | Response | A place moves up the list when three things are true: something has happened recently, such as a flood or a wildfire; the Canadian Red Cross is responding or involved; and OSM data are scarce where people live. This is the approach the methodology describes in detail. |
+| Leading a special initiative or program | Both | A program chooses the places, such as Mini Maps for rural communities usually under 5,000 people, watershed-based flood mapping, or coastal infrastructure mapping. The methodology still decides the boundary and the tools. |
+
+In the response approach, the three conditions become the first boundary rules of [Step A](../methodology/step-3/a/index.qmd): an event record, a data gap, and settlement.
+
+## What This Methodology Produces
+
+The primary outputs are proposed geographic projects for:
+
+- MapSwipe Find Features;
+- MapSwipe Check Completeness;
+- HOT Tasking Manager.
+
+The methodology also produces supporting geographic datasets, analytical indicators, decision records and documentation explaining how the projects were designed.
+
+These outputs support subsequent quality assurance, human review and publication.
+
+Project generation does not, by itself, constitute authorization to publish or undertake mapping activities.

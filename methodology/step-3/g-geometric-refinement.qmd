@@ -1,0 +1,82 @@
+---
+title: "Step G: Geometric Refinement"
+subtitle: "Is the Resulting Geographic Area Technically Coherent?"
+---
+
+::: {.status-pending}
+**Content to be completed.** The source guide defines the purpose of Step G but not its operations or thresholds. The sections below describe the general approach; replace them with the authoritative definition before publication.
+:::
+
+::: {.levels}
+**Conceptual.** After many subtractions, the shape left over must still make sense as a place to map.
+
+**Methodological.** Remove slivers, close small gaps and simplify boundaries without undoing any earlier decision.
+
+**Technical.** Repair validity, filter components by area and building count, apply a small closing (buffer out, buffer in), and simplify within a tolerance.
+:::
+
+## Introduction
+
+Repeated spatial operations may produce narrow fragments, disconnected polygons, invalid geometries or other unintended geometric artifacts.
+
+Step G evaluates and refines the resulting operational mapping areas.
+
+Geometric cleanup should preserve the decisions made during the preceding methodological steps.
+
+A small isolated polygon containing a relevant building or settlement may be operationally important and should not be removed solely because of its size.
+
+The result is a technically coherent geographic representation of the proposed mapping areas.
+
+::: {.callout-note}
+## Learning Objectives
+
+- Recognize artefacts produced by repeated overlays.
+- Clean geometry without reversing earlier decisions.
+:::
+
+## Conceptual Foundations
+
+Each earlier step subtracts something: community land, settlements, water, managed land, empty land, existing projects. The result can hold slivers along shared boundaries, pinholes, and fragments too small to form a task.
+
+## Methodological Rationale
+
+Platforms reject invalid geometry, and volunteers are confused by fragments; but a fragment holding buildings is a decision, not an artefact.
+
+## Inputs
+
+The operational areas after Step F, and the buildings they contain.
+
+## Procedure
+
+1. Repair invalid geometries.
+2. Remove fragments below a minimum area **only if they hold no building to map**.
+3. Close narrow gaps and slivers with a small outward then inward buffer, without crossing community land or existing project outlines.
+4. Simplify boundaries within a tolerance smaller than a MapSwipe tile.
+
+## Practical Example
+
+To be documented from the case study once the Step G operations are confirmed.
+
+## Technical Implementation
+
+Shapely and GeoPandas provide the operations: `make_valid`, `explode` with an area and building-count filter, `buffer(d).buffer(-d)` for closing, and `simplify(tolerance, preserve_topology=True)`.
+
+## Outputs
+
+Clean, valid operational areas, with a log of what was removed and why.
+
+## Interpretation
+
+A cleaner shape changes no decision; any difference in buildings covered before and after refinement must be zero or explained.
+
+## Validation
+
+The count of buildings to map is the same before and after refinement; no refined polygon overlaps an excluded area.
+
+## Limitations
+
+A closing buffer can bridge into excluded land if the distance is too large; it should be checked against the exclusions.
+
+## Next Step
+
+[Step H](h-imagery-assessment.qmd) checks the imagery over the refined areas.

@@ -1,0 +1,132 @@
+---
+title: "Methodological Overview"
+---
+
+## Where a Project Starts
+
+A humanitarian mapping project rarely begins with an exact boundary, a list of features to map or a workflow. It usually begins with three things that are known.
+
+1. **Something has happened, or a community faces a known disaster risk.** There may have been a flood, a wildfire or another disaster, and the Canadian Red Cross may already be involved or need geographic information for its work: evacuations and emergency operations, deciding which places fall within a program's geographic eligibility area, recovery, or longer-term disaster risk reduction and community resilience. Different activities need different information, but all benefit from knowing what is located where.
+2. **There is a general description of the area of interest**, such as the communities, municipalities or regions affected. From it an approximate boundary is drawn, the initial study area. This boundary is only a starting point: it is expected to change as the assessment learns about the affected communities, the geography, the administrative boundaries and the existing OSM coverage. Areas may be added, removed or divided into separate projects.
+3. **The area is not completely mapped in OpenStreetMap.** Some buildings or roads may be missing, and others may be outdated or too poorly described to be useful. What is already there must be measured before deciding what to map.
+
+From these starting points, the work proceeds as a mapping needs assessment and a data gap analysis, followed by project design.
+
+## Two Questions Before Design
+
+The mapping needs assessment and the data gap analysis are a study of the place about to be mapped: what happened there, who lives there, what the land is like and what the map already holds. Although closely related, they answer different questions.
+
+| Assessment | Question | Typical evidence |
+|---|---|---|
+| Mapping needs assessment | What geographic information do we need, and why? | The disaster context, the communities concerned, the intended humanitarian applications, and the features that would support them |
+| Data gap analysis | What geographic information already exists, and what is missing or needs improvement? | Existing OSM data compared with a reference layer, for coverage, completeness, accuracy and usefulness |
+
+Together they move a project from a general area of interest to a clearly defined and justified mapping project.
+
+## Four Steps
+
+The project creation methodology is divided into four principal steps, which carry the two assessments and the design.
+
+| Phase | Step | Description | Fundamental question |
+|---|---|---|---|
+| Mapping needs assessment | **0: Data Acquisition** | Identify, retrieve and preserve source data | What evidence is available? |
+| Mapping needs assessment | **1: Data Preparation** | Standardize and integrate geographic datasets, and read the region through preliminary maps | How can the evidence be made usable? |
+| Data gap analysis | **2: Mapping Gap Analysis** | Identify and quantify potential gaps in OSM | What does the evidence tell us? |
+| Project design | **3: Mapping Project Design** | Apply operational and geographic decision rules (Steps A–I) | What mapping intervention is appropriate? |
+
+The needs assessment starts when the first news of an event arrives and continues through Steps 0 and 1. Its outcome is twofold:
+
+- **an understanding of the region**, expressed as a set of preliminary maps that read the territory for the decision ahead (nine in the Parkland application: governance, people, terrain, hydrology, land use, buildings and the OSM gap, access, floods and wildfire; see [Preliminary Regional Maps](../methodology/step-1/preliminary-maps.qmd));
+- **data ready for project design**, standardized, validated and stored in a single analytical database.
+
+Each step produces information required by subsequent steps.
+
+```text
+News of an event, a request or a known risk
+                  │
+                  ▼
+   ┌──── MAPPING NEEDS ASSESSMENT ────┐
+   │  STEP 0: ACQUISITION              │
+   │        Raw data and provenance    │
+   │  STEP 1: PREPARATION              │
+   │        Analysis-ready datasets    │
+   │        Preliminary regional maps  │
+   └───────────────────────────────────┘
+                  │
+                  ▼
+        STEP 2: DATA GAP ANALYSIS
+                  │
+        Mapping gap information
+                  │
+                  ▼
+        STEP 3: PROJECT DESIGN (A–I)
+                  │
+        Proposed mapping projects
+```
+
+## Evidence, Information and Decisions
+
+The methodology deliberately distinguishes between acquiring data, deriving information and making operational decisions.
+
+For example, determining that 80% of reference building footprints correspond to OSM buildings is an analytical result.
+
+Determining that an area with this level of estimated completeness should receive a Check Completeness project is an operational decision.
+
+Generating the geographic files for that project is a technical implementation of the decision.
+
+These operations should remain distinguishable throughout the workflow.
+
+## How Each Chapter Is Structured
+
+Every methodological step follows the same sequence of sections, so that the reader always knows which question a passage answers.
+
+| Section | Question it answers |
+|---|---|
+| Introduction | What problem are we addressing? |
+| Learning Objectives | What should the reader understand afterward? |
+| Conceptual Foundations | What geographic or technical concepts are necessary? |
+| Methodological Rationale | Why are we using this approach? |
+| Inputs | What information is required? |
+| Procedure | What operations are performed? |
+| Practical Example | How does this work in a real geographic context? |
+| Technical Implementation | How do we execute this using Python or GIS? |
+| Outputs | What files, layers and information are produced? |
+| Interpretation | What do the results actually mean? |
+| Validation | How do we know the operation worked correctly? |
+| Limitations | When might the method produce misleading results? |
+| Next Step | How does this result contribute to the next operation? |
+
+In Steps 0–2 the sections are spread over a chapter's pages: the introduction page states the problem, objectives, inputs and outputs; the topical pages carry the concepts, rationale and procedure; the Practical Tutorial carries the example, the implementation and the checks. Each of Steps A–I holds the full sequence on one page.
+
+## Three Levels of Explanation
+
+Each operation is explained at three levels, in this order. Python code appears only after the objective and the method are understood.
+
+| Level | Example from Step F |
+|---|---|
+| Conceptual | Volunteers should not spend unnecessary time inspecting empty land. |
+| Methodological | Identify contiguous areas located more than 1 km from buildings and 300 m from roads, subject to the applicable 5 km² minimum-area criterion. |
+| Technical | Generate proximity buffers, calculate geometric differences, identify connected polygon components and calculate their areas. |
+
+## General Methodology and Case Study
+
+The Dauphin and Parkland application is a continuous practical example, but the methodology is not specific to it. The methodology pages describe how to do something; the case study describes what was done there.
+
+| General methodology | Case study |
+|---|---|
+| How to identify candidate territorial units | Which municipalities were identified around Dauphin |
+| How to acquire footprints | Which Microsoft footprint files were acquired |
+| How to calculate completeness | Estimated completeness in Grandview and surrounding municipalities |
+| How to evaluate empty land | Which areas were removed in Parkland |
+| How to assess imagery | Which imagery captures were available around Dauphin |
+| How to divide projects | Why particular divisions were selected |
+
+## Reading Paths
+
+Readers interested primarily in humanitarian mapping methodology can focus on the conceptual and methodological levels.
+
+GIS analysts can additionally follow the procedures, the practical tutorials and the case study.
+
+Developers and system maintainers can consult the [Technical Reference](../reference/architecture.qmd) and [Developer Documentation](../developers/repository-structure.qmd).
+
+The methodology is intended to evolve as new geographic data, technical capabilities, operational experience and community requirements become available. Changes should be documented and versioned so that previous analyses and project-design decisions remain understandable and reproducible ([Changelog](../changelog.qmd)).

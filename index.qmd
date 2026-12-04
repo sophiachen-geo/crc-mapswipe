@@ -1,0 +1,49 @@
+---
+title: "Designing Humanitarian Mapping Projects in Canada"
+subtitle: "A Methodological and Technical Guide to Creating MapSwipe and HOT Tasking Manager Projects"
+toc: false
+---
+
+*Canadian Red Cross — Missing Maps*
+
+## Introduction
+
+Geographic information plays an important role in humanitarian preparedness, disaster response and recovery. Knowing where people live, how communities are connected and where buildings and infrastructure are located can support emergency planning, damage assessments, resource allocation and community resilience.
+
+However, the availability, quality and completeness of geographic information vary considerably across Canada. While some communities are comprehensively represented in OpenStreetMap (OSM), others contain substantial gaps in building footprints, transportation networks and other geographic features.
+
+Humanitarian mapping initiatives help address these gaps through collaborative mapping activities. Platforms such as MapSwipe and the Humanitarian OpenStreetMap Team (HOT) Tasking Manager make it possible to distribute geographic tasks among volunteers, allowing many individuals to contribute to a common mapping objective.
+
+The effectiveness of these initiatives depends not only on the number of volunteers participating, but also on the quality of the projects they are given.
+
+A poorly designed project may require volunteers to examine thousands of images containing no buildings, duplicate existing mapping efforts, work with unsuitable imagery or map areas that do not correspond to the intended humanitarian objectives.
+
+Project design is therefore an essential part of humanitarian mapping.
+
+This guide presents a structured methodology for transforming an initial geographic area into a set of relevant, efficient and technically appropriate humanitarian mapping projects.
+
+The methodology integrates geographic information systems (GIS), open geographic data, spatial analysis, humanitarian considerations and operational decision-making within a reproducible processing workflow.
+
+## How This Reference Is Organized
+
+The site separates four kinds of content that are easily confused: the general method, its application to one place, the software that implements it, and the conventions that keep it maintainable.
+
+| Part | What it answers | Start here |
+|---|---|---|
+| Getting Started | Why project design matters, what the platforms do, and where a project begins | [Introduction](getting-started/introduction.qmd) |
+| Methodology | How to move from the first news of an event to proposed projects, in four steps (0–3) and nine design decisions (A–I) | [Methodological Overview](getting-started/methodological-overview.qmd) |
+| Case Studies | How the method played out in a real place: the 2026 floods around Dauphin, Swan River and Lake Winnipegosis | [Manitoba: Dauphin and Parkland](case-studies/parkland/index.qmd) |
+| Technical Reference | Data sources, parameters, data dictionary and the algorithms behind each operation | [Algorithms](reference/algorithms.qmd) |
+| Developer Documentation | Repository structure, data contracts, dependencies and testing | [Repository Structure](developers/repository-structure.qmd) |
+
+The methodology is written to be general. Parkland is its continuous practical example, but every methodological page states the rule first and sends the reader to the case study for what happened there.
+
+## Publication Status
+
+This site is a draft for review.
+
+- It describes the intended methodology and tutorial structure, not a claim that the entire redesigned pipeline is already implemented.
+- Proposed methodological changes are not formally approved Canadian Red Cross requirements.
+- Pages that depend on the reference implementation, such as installation, command-line and data-contract pages, are marked as pending until a tested, integrated release exists.
+- Data attribution, licensing and organizational publication approval are to be addressed before public release.
+- The historical Dauphin implementation and the 2026 Parkland methodology are versioned separately where their results differ (see the [Changelog](changelog.qmd)).

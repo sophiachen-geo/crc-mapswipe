@@ -1,0 +1,41 @@
+---
+title: "R1: Event Record"
+subtitle: "Step A: Territorial Assessment"
+---
+
+::: {.levels}
+**Conceptual.** A response project maps places the event actually reached.
+
+**Methodological.** A unit passes R1 when a documented source records an impact in it during the event; an advisory or a forecast alone does not count.
+
+**Technical.** Join the event record to units by name or code, keep the source and date of each entry, and set the rule column to true where at least one qualifying entry exists.
+:::
+
+## Boundary Criterion
+
+A recent flood or wildfire record.
+
+## Test
+
+The unit appears in at least one qualifying record of the event. Qualifying records are set per application, in advance, and applied identically to every unit. Typical sources are:
+
+- a provincial recovery or disaster assistance program's list of affected communities;
+- official flood or fire warnings naming the unit or its river;
+- states of local emergency and evacuation orders;
+- news reports of damage in the unit.
+
+## What Happens Otherwise
+
+No record means the unit is out, except that reserves and community-governed units in the same hazard system are offered the project instead ([Step C](../c-community-consent.qmd)).
+
+## Parkland Application
+
+A unit passed when it was on Manitoba's Flood Recovery Program list, named in the July 3 flood warnings, or reported flooded in the news. A high-water advisory alone did not count. In Saskatchewan, which had no equivalent list, a state of local emergency reported in the news of June 30 to July 4 counted. Every unit in the final project area had a 2026 record.
+
+## Edge Cases
+
+- Records favour towns and places with local media; absence of a record is weaker evidence in remote and First Nation communities.
+- An earlier event, such as a past evacuation, does not satisfy R1 but can justify an offer.
+- Where provinces record events differently, the test must say what counts in each.
+
+Next: [R2: Data Gap](r2-data-gap.qmd).

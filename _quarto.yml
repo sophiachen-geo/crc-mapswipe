@@ -1,0 +1,160 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - "tutorials/*.ipynb"
+
+website:
+  title: "Designing Humanitarian Mapping Projects in Canada"
+  description: "A Canadian humanitarian mapping methodology reference: designing MapSwipe and HOT Tasking Manager projects from geographic evidence."
+  repo-url: https://github.com/sophiachen-geo/crc-mapswipe
+  repo-branch: main
+  repo-actions: [source, issue]
+  page-navigation: true
+  search: true
+  announcement:
+    icon: info-circle
+    dismissable: true
+    type: light
+    position: below-navbar
+    content: "**Draft for review.** This site describes the intended methodology and tutorial structure. It is not a statement of formally approved Canadian Red Cross requirements."
+  sidebar:
+    style: docked
+    collapse-level: 2
+    contents:
+      - text: "Home"
+        href: index.qmd
+
+      - section: "Getting Started"
+        contents:
+          - getting-started/introduction.qmd
+          - getting-started/mapswipe-and-tasking-manager.qmd
+          - getting-started/why-project-design-matters.qmd
+          - getting-started/methodological-overview.qmd
+          - getting-started/prerequisites.qmd
+          - getting-started/installation.qmd
+
+      - section: "Methodology"
+        contents:
+          - section: "Step 0: Data Acquisition"
+            contents:
+              - text: "Introduction and Objectives"
+                href: methodology/step-0/index.qmd
+              - methodology/step-0/acquisition-extent.qmd
+              - methodology/step-0/territorial-discovery.qmd
+              - methodology/step-0/canadian-data-sources.qmd
+              - methodology/step-0/data-retrieval.qmd
+              - methodology/step-0/data-provenance.qmd
+              - methodology/step-0/tutorial.qmd
+          - section: "Step 1: Data Preparation"
+            contents:
+              - text: "Introduction and Objectives"
+                href: methodology/step-1/index.qmd
+              - methodology/step-1/data-formats.qmd
+              - methodology/step-1/coordinate-reference-systems.qmd
+              - methodology/step-1/geometry-preparation.qmd
+              - methodology/step-1/geopackage-structure.qmd
+              - methodology/step-1/preliminary-maps.qmd
+              - methodology/step-1/tutorial.qmd
+          - section: "Step 2: Mapping Gap Analysis"
+            contents:
+              - text: "Introduction and Objectives"
+                href: methodology/step-2/index.qmd
+              - methodology/step-2/reference-footprints.qmd
+              - methodology/step-2/building-matching.qmd
+              - methodology/step-2/completeness-indicators.qmd
+              - methodology/step-2/analytical-limitations.qmd
+              - methodology/step-2/tutorial.qmd
+          - section: "Step 3: Mapping Project Design"
+            contents:
+              - text: "Introduction and Objectives"
+                href: methodology/step-3/index.qmd
+              - section: "A: Territorial Assessment"
+                contents:
+                  - text: "Overview"
+                    href: methodology/step-3/a/index.qmd
+                  - methodology/step-3/a/a1-list-governing-units.qmd
+                  - methodology/step-3/a/a2-measure-the-data-gap.qmd
+                  - methodology/step-3/a/a3-attach-the-evidence.qmd
+                  - methodology/step-3/a/a4-score-and-draw.qmd
+                  - methodology/step-3/a/r1-event-record.qmd
+                  - methodology/step-3/a/r2-data-gap.qmd
+                  - methodology/step-3/a/r3-settlement.qmd
+                  - methodology/step-3/a/r4-hazard-system.qmd
+              - text: "B: Direct Mapping"
+                href: methodology/step-3/b-direct-mapping.qmd
+              - text: "C: Community Consent"
+                href: methodology/step-3/c-community-consent.qmd
+              - text: "D: Land and Water"
+                href: methodology/step-3/d-land-and-water.qmd
+              - text: "E: Existing OSM Coverage"
+                href: methodology/step-3/e-existing-osm-coverage.qmd
+              - text: "F: Empty Land"
+                href: methodology/step-3/f-empty-land.qmd
+              - text: "G: Geometric Refinement"
+                href: methodology/step-3/g-geometric-refinement.qmd
+              - text: "H: Imagery Assessment"
+                href: methodology/step-3/h-imagery-assessment.qmd
+              - text: "I: Project Division"
+                href: methodology/step-3/i-project-division.qmd
+
+      - section: "Case Studies"
+        contents:
+          - section: "Manitoba: Dauphin and Parkland"
+            contents:
+              - text: "Overview and Timeline"
+                href: case-studies/parkland/index.qmd
+              - case-studies/parkland/region.qmd
+              - case-studies/parkland/data-gap.qmd
+              - case-studies/parkland/boundary.qmd
+              - case-studies/parkland/project-design.qmd
+              - case-studies/parkland/data.qmd
+          - case-studies/future-applications.qmd
+
+      - section: "Technical Reference"
+        contents:
+          - reference/architecture.qmd
+          - reference/data-sources.qmd
+          - reference/configuration.qmd
+          - reference/data-dictionary.qmd
+          - section: "Algorithms"
+            contents:
+              - text: "Overview"
+                href: reference/algorithms.qmd
+              - tutorials/01-tile-grid.ipynb
+              - tutorials/02-map-tiles.ipynb
+          - reference/cli.qmd
+          - reference/troubleshooting.qmd
+
+      - section: "Developer Documentation"
+        contents:
+          - developers/repository-structure.qmd
+          - developers/data-contracts.qmd
+          - developers/dependencies.qmd
+          - developers/testing.qmd
+          - developers/maintenance.qmd
+          - developers/contributing.qmd
+
+      - glossary.qmd
+      - references.qmd
+      - changelog.qmd
+
+run-buttons:
+  repo: sophiachen-geo/crc-mapswipe
+  branch: main
+
+filters:
+  - _filters/run-buttons.lua
+
+format:
+  html:
+    theme: [cosmo, styles.scss]
+    toc: true
+    toc-title: "On This Page"
+    code-copy: true
+    code-overflow: wrap
+    code-tools: false
+    highlight-style: github
+    link-external-newwindow: true
+    fig-cap-location: bottom
+    lightbox: true

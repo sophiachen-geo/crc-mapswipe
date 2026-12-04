@@ -1,0 +1,26 @@
+---
+title: "Dependency Management"
+---
+
+## Worked Examples
+
+The notebooks need the packages listed in `requirements.txt`. Binder installs them automatically; Colab has most of them and the notebooks install the rest in their first cells.
+
+| Package | Used for |
+|---|---|
+| geopandas ≥ 1.0, shapely ≥ 2.0 | Vector data and geometric operations (`union_all`, `make_valid`) |
+| pandas, matplotlib | Tables and static maps |
+| folium, mapclassify | Interactive maps |
+| jupyterlab | Running notebooks locally |
+
+Version floors are set where an API the examples use first appeared; geopandas 1.0, for example, introduced `union_all`.
+
+## The Site
+
+The site is built with [Quarto](https://quarto.org). The publish workflow installs Quarto and renders the saved notebook outputs without executing them, so the build needs no Python packages.
+
+## The Reference Implementation
+
+::: {.status-pending}
+Pinned dependencies, a lock file and supported Python versions will be documented with the first tested release.
+:::

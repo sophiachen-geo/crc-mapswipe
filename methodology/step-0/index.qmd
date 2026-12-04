@@ -1,0 +1,72 @@
+---
+title: "Step 0: Data Acquisition"
+subtitle: "Introduction and Objectives"
+---
+
+## Introduction
+
+A reliable geographic analysis depends on the quality, completeness and relevance of its source data.
+
+The objective of Step 0 is to acquire and preserve the evidence required to evaluate the geographic area and design appropriate mapping projects.
+
+Before any analysis can be performed, the system must establish both:
+
+1. **What information is required?**
+2. **For which geographic extent is that information required?**
+
+These questions are closely related.
+
+Downloading building footprints for an insufficient geographic extent, for example, may lead to incorrect conclusions about the completeness of an entire municipality.
+
+Step 0 opens the mapping needs assessment. It begins as soon as the first news of an event, a request or a known risk arrives, and it continues into [Step 1](../step-1/index.qmd), where the acquired evidence is prepared and read as a set of preliminary regional maps.
+
+::: {.callout-note}
+## Learning Objectives
+
+By the end of Step 0, you should understand how to:
+
+- Establish the geographic scope of data acquisition.
+- Identify appropriate Canadian geographic data sources.
+- Retrieve data from different distribution mechanisms and web services.
+- Preserve the original source datasets.
+- Document data provenance, coverage and acquisition limitations.
+:::
+
+## Inputs
+
+| Input | Source |
+|---|---|
+| Humanitarian objective and project context | [Prerequisites](../../getting-started/prerequisites.qmd#establish-the-project-context) |
+| Initial AOI | Operational or community request, existing project, impact assessment or drawn polygon |
+| Event record | News, emergency declarations, recovery programs, warnings |
+| Territorial boundary datasets | Statistics Canada, provincial and territorial governments, CIRNAC |
+
+## Chapter Map
+
+| Page | Sections covered |
+|---|---|
+| [Defining the Acquisition Extent](acquisition-extent.qmd) | Concepts and rationale: why the extent follows complete units |
+| [Territorial Discovery](territorial-discovery.qmd) | Procedure: from the initial AOI to candidate units |
+| [Canadian Data Sources](canadian-data-sources.qmd) | Inputs: which datasets answer which question |
+| [Data Retrieval](data-retrieval.qmd) | Procedure: files, web services and partitioned catalogues |
+| [Data Integrity and Provenance](data-provenance.qmd) | Validation: what must be recorded for every acquisition |
+| [Practical Tutorial](tutorial.qmd) | Example, implementation, outputs, interpretation, validation, limitations |
+
+## Outputs
+
+At the end of Step 0, the source datasets necessary for the analysis have been acquired and preserved, and their geographic coverage and limitations have been documented.
+
+| Output | Content |
+|---|---|
+| Candidate territorial units | Every governing unit that touches the initial AOI, kept whole |
+| Acquisition extent | The candidate units plus analytical margins |
+| Source datasets | Original files, unmodified |
+| Provenance record | Source, extent, retrieval date, version, parameters, checksum and known limitations for each acquisition |
+
+## Next Step
+
+The resulting data are not yet necessarily ready for spatial analysis.
+
+They may use different coordinate reference systems, file formats, attribute structures and geographic representations.
+
+These differences are addressed in [Step 1](../step-1/index.qmd).

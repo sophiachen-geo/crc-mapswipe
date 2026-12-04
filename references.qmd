@@ -1,0 +1,29 @@
+---
+title: "References"
+---
+
+Dataset and service links are listed in the [Data Sources Catalogue](reference/data-sources.qmd). This page lists the principles, guidelines and documentation the methodology draws on.
+
+## Indigenous Data Governance
+
+- First Nations Information Governance Centre. [The First Nations Principles of OCAP®](https://fnigc.ca/ocap-training/).
+- Global Indigenous Data Alliance. [CARE Principles for Indigenous Data Governance](https://www.gida-global.org/care).
+
+## OpenStreetMap Practice
+
+- OpenStreetMap Foundation. [Organised Editing Guidelines](https://osmfoundation.org/wiki/Organised_Editing_Guidelines).
+- OpenStreetMap Wiki. [Import Guidelines](https://wiki.openstreetmap.org/wiki/Import/Guidelines).
+- OpenStreetMap Foundation. [Licence Compatibility](https://osmfoundation.org/wiki/Licence/Licence_Compatibility).
+- [Open Database Licence (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+## Humanitarian Mapping
+
+- [Missing Maps](https://www.missingmaps.org/).
+- [MapSwipe documentation](https://docs.mapswipe.org/).
+- Humanitarian OpenStreetMap Team. [Tasking Manager](https://tasks.hotosm.org/).
+
+## Geospatial Methods
+
+- Statistics Canada. [Dictionary, Census of Population 2021](https://www12.statcan.gc.ca/census-recensement/2021/ref/dict/index-eng.cfm): definitions of census subdivisions, dissemination areas and designated places.
+- Open Geospatial Consortium. [GeoPackage Encoding Standard](https://www.geopackage.org/).
+- [GeoPandas documentation](https://geopandas.org/).
