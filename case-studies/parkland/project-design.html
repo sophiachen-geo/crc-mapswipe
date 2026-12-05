@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Project Design – Designing Humanitarian Mapping Projects in Canada</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../case-studies/parkland/data.html" rel="next">
+<link href="../../case-studies/parkland/boundary.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-2f42bebfdd1cfc14c2d3b42dabcfbba2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Case Studies</li><li class="breadcrumb-item"><a href="../../case-studies/parkland/index.html">Manitoba: Dauphin and Parkland</a></li><li class="breadcrumb-item"><a href="../../case-studies/parkland/project-design.html">Project Design</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+  <div id="quarto-announcement" data-announcement-id="950c50fe0ebb18285b0875474974f6d4" class="alert alert-light hidden"><i class="bi bi-info-circle quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>Draft for review.</strong> This site describes the intended methodology and tutorial structure. It is not a statement of formally approved Canadian Red Cross requirements.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Designing Humanitarian Mapping Projects in Canada</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Getting Started</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../getting-started/introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../getting-started/mapswipe-and-tasking-manager.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Understanding MapSwipe and HOT Tasking Manager</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../getting-started/why-project-design-matters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Why Project Design Matters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../getting-started/methodological-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Methodological Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../getting-started/prerequisites.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prerequisites</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../getting-started/installation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Installation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Methodology</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Step 0: Data Acquisition</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-0/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction and Objectives</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-0/acquisition-extent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Defining the Acquisition Extent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-0/territorial-discovery.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Territorial Discovery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-0/canadian-data-sources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Canadian Data Sources</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-0/data-retrieval.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Retrieval</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-0/data-provenance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Integrity and Provenance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-0/tutorial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Practical Tutorial</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Step 1: Data Preparation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-1/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction and Objectives</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-1/data-formats.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Formats</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-1/coordinate-reference-systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Coordinate Reference Systems</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-1/geometry-preparation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Geometry Preparation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-1/geopackage-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">GeoPackage Structure</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-1/preliminary-maps.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preliminary Regional Maps</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-1/tutorial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Practical Tutorial</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Step 2: Mapping Gap Analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-2/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction and Objectives</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-2/reference-footprints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference Building Footprints</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-2/building-matching.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Building Matching</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-2/completeness-indicators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Completeness Indicators</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-2/analytical-limitations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analytical Limitations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-2/tutorial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Practical Tutorial</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Step 3: Mapping Project Design</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction and Objectives</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">A: Territorial Assessment</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/a/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/a/a1-list-governing-units.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A1: List the Governing Units</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/a/a2-measure-the-data-gap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A2: Measure the Data Gap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/a/a3-attach-the-evidence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A3: Attach the Evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/a/a4-score-and-draw.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">A4: Score, Draw and Rescore</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/a/r1-event-record.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R1: Event Record</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/a/r2-data-gap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R2: Data Gap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/a/r3-settlement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R3: Settlement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/a/r4-hazard-system.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R4: Hazard System</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/b-direct-mapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">B: Direct Mapping</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/c-community-consent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">C: Community Consent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/d-land-and-water.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">D: Land and Water</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/e-existing-osm-coverage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">E: Existing OSM Coverage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/f-empty-land.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">F: Empty Land</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/g-geometric-refinement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">G: Geometric Refinement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/h-imagery-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">H: Imagery Assessment</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methodology/step-3/i-project-division.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">I: Project Division</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Case Studies</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Manitoba: Dauphin and Parkland</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../case-studies/parkland/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview and Timeline</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../case-studies/parkland/region.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The Region in Nine Maps</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../case-studies/parkland/data-gap.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Gap</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../case-studies/parkland/boundary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Boundary Decisions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../case-studies/parkland/project-design.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Project Design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../case-studies/parkland/data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Used</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../case-studies/future-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Future Canadian Applications</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Technical Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Software Architecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/data-sources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Sources Catalogue</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/configuration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Configuration Reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/data-dictionary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Dictionary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Algorithms</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/algorithms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../tutorials/01-tile-grid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example 1: From Coordinates to Map Tiles</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../tutorials/02-map-tiles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Example 2: Map the Tile Grid</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/cli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Command-Line Reference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../reference/troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Troubleshooting</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Developer Documentation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../developers/repository-structure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Repository Structure</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../developers/data-contracts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Contracts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../developers/dependencies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Dependency Management</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../developers/testing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Automated Testing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../developers/maintenance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Maintenance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../developers/contributing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contributing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Changelog</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On This Page</h2>
+   
+  <ul>
+  <li><a href="#townsites-first" id="toc-townsites-first" class="nav-link active" data-scroll-target="#townsites-first">Townsites First</a></li>
+  <li><a href="#three-kinds-of-coverage" id="toc-three-kinds-of-coverage" class="nav-link" data-scroll-target="#three-kinds-of-coverage">Three Kinds of Coverage</a></li>
+  <li><a href="#a-park-that-stayed-in" id="toc-a-park-that-stayed-in" class="nav-link" data-scroll-target="#a-park-that-stayed-in">A Park That Stayed In</a></li>
+  <li><a href="#where-the-work-is" id="toc-where-the-work-is" class="nav-link" data-scroll-target="#where-the-work-is">Where the Work Is</a></li>
+  <li><a href="#imagery-dates-by-area" id="toc-imagery-dates-by-area" class="nav-link" data-scroll-target="#imagery-dates-by-area">Imagery Dates by Area</a></li>
+  <li><a href="#regions-tasks-and-order" id="toc-regions-tasks-and-order" class="nav-link" data-scroll-target="#regions-tasks-and-order">Regions, Tasks and Order</a>
+  <ul class="collapse">
+  <li><a href="#regions" id="toc-regions" class="nav-link" data-scroll-target="#regions">Regions</a></li>
+  <li><a href="#order" id="toc-order" class="nav-link" data-scroll-target="#order">Order</a></li>
+  <li><a href="#existing-projects" id="toc-existing-projects" class="nav-link" data-scroll-target="#existing-projects">Existing Projects</a></li>
+  </ul></li>
+  <li><a href="#writing-the-plan" id="toc-writing-the-plan" class="nav-link" data-scroll-target="#writing-the-plan">Writing the Plan</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/sophiachen-geo/crc-mapswipe/blob/main/case-studies/parkland/project-design.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/sophiachen-geo/crc-mapswipe/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Case Studies</li><li class="breadcrumb-item"><a href="../../case-studies/parkland/index.html">Manitoba: Dauphin and Parkland</a></li><li class="breadcrumb-item"><a href="../../case-studies/parkland/project-design.html">Project Design</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Project Design</h1>
+<p class="subtitle lead">Manitoba: Dauphin and Parkland</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This page applies Steps <a href="../../methodology/step-3/b-direct-mapping.html">B</a> and <a href="../../methodology/step-3/d-land-and-water.html">D</a>–<a href="../../methodology/step-3/i-project-division.html">I</a> to the Parkland project area. The planning factors did not move the boundary; they decided how the work inside it is organized.</p>
+<ul>
+<li>Exposure to the hazard, and the needs of the people who live there, decide which tasks to map first.</li>
+<li>The number and spacing of farm buildings help design reasonable-sized tasks.</li>
+<li>Land use tells what volunteers will see on the imagery, such as grain bins on cropland that are easy to mistake for houses.</li>
+<li>The distance from homes to a hospital, and the number of roads that lead there, show which roads and crossings need attention.</li>
+<li>Hazard history, including wildfire, shows which areas the map must be ready for next time.</li>
+<li>The age of the imagery decides whether damage can be mapped now or only what stood before the disaster.</li>
+</ul>
+<p>To set the order of the work, every layer behind the <a href="../../case-studies/parkland/region.html">nine maps</a> was put into one table, with a row for each of the 27,608 buildings in the project area: its governing unit, the census rates of its dissemination area, its elevation, its distance to a river, to the 2026 flood water and to past burns, the land use around it, and its road route to the nearest hospital.</p>
+<section id="townsites-first" class="level2">
+<h2 class="anchored" data-anchor-id="townsites-first">Townsites First</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/townsites-and-farmland.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="What needs tracing: townsites and farmland. Each dot is a building missing from OSM; the bars compare buildings and people in each region by kind of place."><img src="images/townsites-and-farmland.webp" class="map-figure img-fluid figure-img" style="width:80.0%" alt="Map of missing buildings as small dots, clustered in towns and scattered over farmland, with bar charts below comparing towns, villages, farmyards and lone buildings by region."></a></p>
+<figcaption>What needs tracing: townsites and farmland. Each dot is a building missing from OSM; the bars compare buildings and people in each region by kind of place.</figcaption>
+</figure>
+</div>
+<p>The 12 units that need tracing, 11 municipalities and Duck Mountain Provincial Park, hold 17,535 missing buildings. About 3,750 of them stand in townsites, 1,588 in the Town of Swan River alone, and the other 13,800 or so are farmsteads and yards spread over farmland.</p>
+<p>Most of the tracing is on farmland, but many of the people live in towns. About 42% of the roughly 14,200 people who live in a building missing from OSM live in a townsite. Only 39% of town buildings are missing from OSM, against 72 to 74% of buildings in farmyards or standing alone.</p>
+<p>Townsites have clear boundaries, and the footprints show where their missing buildings are, so they can go straight to the Tasking Manager. They also hold far more people per building: about 150 people for every 100 buildings, against 44 to 64 on farmland, so an hour of tracing in town maps about 53 people, against 15 to 22 in the country. This is why the towns come first.</p>
+</section>
+<section id="three-kinds-of-coverage" class="level2">
+<h2 class="anchored" data-anchor-id="three-kinds-of-coverage">Three Kinds of Coverage</h2>
+<ul>
+<li><strong>The City of Dauphin</strong> is 90% mapped, so it needs only attributes and validation.</li>
+<li><strong>The Dauphin plain and the lake shore</strong> were covered by the 2010 import, but 9,473 OSM outlines there match no footprint, and 1,148 of them stand more than 300 m from any footprint. These old outlines need checking, with Validate Footprints, before volunteers trace beside them.</li>
+<li><strong>The Swan River valley</strong> was skipped by the import and is 6% mapped, with 9,486 buildings to trace.</li>
+</ul>
+<p>Coverage is also a matter of description. 97% of the buildings in OSM there are tagged only as buildings, with no type, and 1.9% have an address. Building use, civic addresses and flood damage cannot be seen on imagery, so they wait for field work and post-flood imagery.</p>
+</section>
+<section id="a-park-that-stayed-in" class="level2">
+<h2 class="anchored" data-anchor-id="a-park-that-stayed-in">A Park That Stayed In</h2>
+<p>Forest (36%) and wetland (16%) cover half of the project area, mostly on the uplands. Annual crops take 28% and hay and grassland 16%, while settlement and roads cover under 3% of the land.</p>
+<p>The starting polygon took in about 4,000 km² of provincial forest and Crown land holding only 123 buildings; the assessment removed it. Duck Mountain Provincial Park, by contrast, stayed in: it holds 276 buildings, 88% of them missing from OSM, and all four routes out washed out in 2026, stranding about 200 registered visitors. Its designation as a park did not make it empty.</p>
+</section>
+<section id="where-the-work-is" class="level2">
+<h2 class="anchored" data-anchor-id="where-the-work-is">Where the Work Is</h2>
+<p>All 17,535 buildings to trace stand on 9% of the project area, the land within 300 m of a missing building. The other 91% holds no building that needs tracing.</p>
+<p>A square grid of tasks over that farmland would leave most tasks empty, so tasks were cut by building count instead: splitting map tiles until each held 50 buildings or fewer gave <strong>997 tasks with a median of 16 buildings</strong>, so most can be finished in a single session.</p>
+</section>
+<section id="imagery-dates-by-area" class="level2">
+<h2 class="anchored" data-anchor-id="imagery-dates-by-area">Imagery Dates by Area</h2>
+<p>Newest Esri World Imagery for each area, from the Esri Wayback release of September 24, 2026. Every image predates the June 2026 floods, which suits a building baseline but rules out damage mapping until post-flood imagery is released.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>Latest image</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Swan River, Minitonas, rural Swan Valley West and Minitonas-Bowsman</td>
+<td>2024-09-24, 0.5 m</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Bowsman</td>
+<td>2024-09-24, 0.5 m</td>
+<td>A 2008 provincial orthophoto shows at the highest zoom, so trace at zoom 18</td>
+</tr>
+<tr class="odd">
+<td>Birch River</td>
+<td>2022-09-06, 0.46 m</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Benito</td>
+<td>2023-05-19</td>
+<td>Leaf-off</td>
+</tr>
+<tr class="odd">
+<td>Dauphin, rural RM of Dauphin</td>
+<td>2025-05-07, 0.34 m</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Grandview</td>
+<td>2025-07-25, 0.31 m</td>
+<td>Newest in the project area, with a 2008 orthophoto at the highest zoom</td>
+</tr>
+<tr class="odd">
+<td>Winnipegosis, Ste. Rose du Lac</td>
+<td>2023-07-13</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Ethelbert</td>
+<td>2021-09-23</td>
+<td>Oldest in the project area, so newer buildings are checked in the field</td>
+</tr>
+<tr class="odd">
+<td>Gilbert Plains</td>
+<td>2021-10-04</td>
+<td>Second oldest, so newer buildings are checked in the field</td>
+</tr>
+<tr class="even">
+<td>Camperville, Pine Creek, Duck Bay</td>
+<td>2024-05-09, 0.46 m</td>
+<td>A 2008 orthophoto at the highest zoom in Pine Creek and Duck Bay</td>
+</tr>
+<tr class="odd">
+<td>Roblin, Russell, Rossburn (separate project)</td>
+<td>2023-05-19, 2022-07-15, 2024-05-26</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="regions-tasks-and-order" class="level2">
+<h2 class="anchored" data-anchor-id="regions-tasks-and-order">Regions, Tasks and Order</h2>
+<section id="regions" class="level3">
+<h3 class="anchored" data-anchor-id="regions">Regions</h3>
+<p>Along its river systems, the project area splits into three tracing regions: the Swan River valley; the Valley, Vermilion and Wilson rivers; and the east and north shores of Dauphin Lake. The City of Dauphin, which needs attributes only, and the consent communities, which decide for themselves, are handled apart.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Region</th>
+<th style="text-align: right;">People</th>
+<th style="text-align: right;">Buildings</th>
+<th style="text-align: right;">In OSM</th>
+<th style="text-align: right;">Missing</th>
+<th style="text-align: right;">In population centres</th>
+<th>Crops / forest</th>
+<th>2026 radar flood water</th>
+<th>Burned since 2000</th>
+<th>Low income / major repairs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Swan River valley (Swan Valley West, Minitonas-Bowsman, Mountain, Town of Swan River)</td>
+<td style="text-align: right;">9,375</td>
+<td style="text-align: right;">10,042</td>
+<td style="text-align: right;">6%</td>
+<td style="text-align: right;">9,486</td>
+<td style="text-align: right;">39%</td>
+<td>42% / 40%</td>
+<td>90 km²</td>
+<td>361 km²</td>
+<td>19% / 8%</td>
+</tr>
+<tr class="even">
+<td>Valley, Vermilion and Wilson rivers (Grandview, Gilbert Plains, RM of Dauphin)</td>
+<td style="text-align: right;">4,975</td>
+<td style="text-align: right;">7,354</td>
+<td style="text-align: right;">36%</td>
+<td style="text-align: right;">4,705</td>
+<td style="text-align: right;">0%</td>
+<td>59% / 31%</td>
+<td>82 km²</td>
+<td>3 km²</td>
+<td>17% / 7%</td>
+</tr>
+<tr class="odd">
+<td>Dauphin Lake east and north (Lakeshore, Ste. Rose, Mossey River, Ethelbert, Duck Mountain PP)</td>
+<td style="text-align: right;">4,875</td>
+<td style="text-align: right;">6,961</td>
+<td style="text-align: right;">52%</td>
+<td style="text-align: right;">3,345</td>
+<td style="text-align: right;">0%</td>
+<td>25% / 52%</td>
+<td>28 km²</td>
+<td>122 km²</td>
+<td>26% / 11%</td>
+</tr>
+<tr class="even">
+<td>City of Dauphin</td>
+<td style="text-align: right;">8,368</td>
+<td style="text-align: right;">2,990</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">306</td>
+<td style="text-align: right;">94%</td>
+<td>28% / 9%</td>
+<td>under 1 km²</td>
+<td>0</td>
+<td>18% / 8%</td>
+</tr>
+<tr class="odd">
+<td>Consent communities (3)</td>
+<td style="text-align: right;">193</td>
+<td style="text-align: right;">262</td>
+<td style="text-align: right;">88%</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0%</td>
+<td>2% / 50%</td>
+<td>under 1 km²</td>
+<td>8 km²</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>Offered communities (8)</td>
+<td style="text-align: right;">2,392</td>
+<td style="text-align: right;">761</td>
+<td style="text-align: right;">76%</td>
+<td style="text-align: right;">182</td>
+<td style="text-align: right;">0%</td>
+<td>12% / 53%</td>
+<td>7 km²</td>
+<td>62 km²</td>
+<td>34% / 50%</td>
+</tr>
+<tr class="odd">
+<td>Assiniboine follow-on</td>
+<td style="text-align: right;">9,509</td>
+<td style="text-align: right;">10,419</td>
+<td style="text-align: right;">13%</td>
+<td style="text-align: right;">9,077</td>
+<td style="text-align: right;">33%</td>
+<td>58% / 24%</td>
+<td>22 km²</td>
+<td>1 km²</td>
+<td>24% / 10%</td>
+</tr>
+</tbody>
+</table>
+<p>People come from the 2021 census. “In population centres” is the share of residents who live in one. Low income is the LIM-AT rate, and major repairs the share of dwellings that need them. Northern Affairs communities report only population and dwelling counts, so the consent row has no rates.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/size-of-work.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Size of the work, region by region: buildings to trace and untagged crossings, with the existing MapSwipe projects and the candidate units."><img src="images/size-of-work.webp" class="map-figure img-fluid figure-img" style="width:80.0%" alt="Map of the project area divided into coloured regions (blue Swan River valley, green Dauphin Lake east and north, yellow Valley, Vermilion and Wilson, dark grey City of Dauphin), each labelled with its buildings to trace and crossings."></a></p>
+<figcaption>Size of the work, region by region: buildings to trace and untagged crossings, with the existing MapSwipe projects and the candidate units.</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Region</th>
+<th style="text-align: right;">Buildings to trace</th>
+<th style="text-align: right;">Old outlines with no footprint</th>
+<th style="text-align: right;">Untagged road–stream crossings</th>
+<th style="text-align: right;">Mapper-hours at 25–50 buildings an hour</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Swan River valley</td>
+<td style="text-align: right;">9,486</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">852</td>
+<td style="text-align: right;">190–379</td>
+</tr>
+<tr class="even">
+<td>Valley, Vermilion and Wilson rivers</td>
+<td style="text-align: right;">4,705</td>
+<td style="text-align: right;">3,909</td>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">94–188</td>
+</tr>
+<tr class="odd">
+<td>Dauphin Lake east and north</td>
+<td style="text-align: right;">3,345</td>
+<td style="text-align: right;">3,762</td>
+<td style="text-align: right;">354</td>
+<td style="text-align: right;">67–134</td>
+</tr>
+<tr class="even">
+<td>City of Dauphin</td>
+<td style="text-align: right;">306</td>
+<td style="text-align: right;">1,564</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6–12</td>
+</tr>
+<tr class="odd">
+<td><strong>Project area, counted once</strong></td>
+<td style="text-align: right;"><strong>17,872</strong></td>
+<td style="text-align: right;"><strong>9,379</strong></td>
+<td style="text-align: right;"><strong>1,766</strong></td>
+<td style="text-align: right;"><strong>351–701</strong> for the 17,535 in the units that need tracing</td>
+</tr>
+<tr class="even">
+<td>Assiniboine follow-on</td>
+<td style="text-align: right;">9,077</td>
+<td style="text-align: right;">334</td>
+<td style="text-align: right;">447</td>
+<td style="text-align: right;">182–363</td>
+</tr>
+<tr class="odd">
+<td>Candidates, Swan River headwaters (SK)</td>
+<td style="text-align: right;">1,776</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">257</td>
+<td style="text-align: right;">36–71</td>
+</tr>
+<tr class="even">
+<td>Candidates, Assiniboine side</td>
+<td style="text-align: right;">6,928</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">385</td>
+<td style="text-align: right;">139–277</td>
+</tr>
+</tbody>
+</table>
+<p>Region rows count each region on its own, and the project area row counts each building once inside the boundary, so the rows differ from it by one. Reviewing every task would add up to a third more time. The rate of 25 to 50 buildings an hour is an assumption to check at the first mapathon.</p>
+</section>
+<section id="order" class="level3">
+<h3 class="anchored" data-anchor-id="order">Order</h3>
+<p>The first finding was that the gap follows the 2010 import, not need or exposure (<a href="../../case-studies/parkland/data-gap.html#the-pattern-of-the-gap">Data Gap</a>). Ordering the work by completeness alone would neither favour nor neglect the households most at risk, so exposure and need were written into the task order on purpose.</p>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/exposure-need-gap.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Where flood exposure, need and the building gap meet. Exposed means within 250 m of the 2026 flood water or 200 m of a river; high need means the top quarter of residents by low income or by homes needing major repairs. Outlined: the 28 of 139 tasks holding the first half of the 751 exposed, high-need missing buildings."><img src="images/exposure-need-gap.webp" class="map-figure img-fluid figure-img" alt="Map with blue flood water, purple high-need areas and dark points for missing buildings where the two overlap, with outlined priority tasks."></a></p>
+<figcaption>Where flood exposure, need and the building gap meet. Exposed means within 250 m of the 2026 flood water or 200 m of a river; high need means the top quarter of residents by low income or by homes needing major repairs. Outlined: the 28 of 139 tasks holding the first half of the 751 exposed, high-need missing buildings.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/crossings-priority.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Road–stream crossings in priority order. Tier 1 holds the 100 crossings whose loss would cost the most access, measured as the extra route length from every building to the nearest hospital, with a building cut off counted as 50 km. Crossings on reserve and Northern Affairs land are not shown."><img src="images/crossings-priority.webp" class="map-figure img-fluid figure-img" alt="Map of road–stream crossings as red and orange points ranked by priority, densest in the Swan River valley."></a></p>
+<figcaption>Road–stream crossings in priority order. Tier 1 holds the 100 crossings whose loss would cost the most access, measured as the extra route length from every building to the nearest hospital, with a building cut off counted as 50 km. Crossings on reserve and Northern Affairs land are not shown.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Exposure and need.</strong> 751 missing buildings, home to about 450 people, stand both near the 2026 flood water or a river and in an area of high need, mostly in Gilbert Plains, Mossey River, Minitonas-Bowsman, Swan Valley West and the RM of Dauphin. Half of them fall in 28 tasks, which become priority areas in the Tasking Manager.</li>
+<li><strong>Crossings.</strong> Every untagged crossing was ranked by the access its loss would cost: the shortest route from every building to the nearest hospital was computed with and without it. The first 100 come first, then the next 200 together with crossings on numbered highways or within 250 m of the 2026 flood water.</li>
+<li><strong>Isolation.</strong> About 1,900 buildings stand more than 50 km by road from the nearest hospital, and 82% of them are missing from OSM. Another 580, home to about 300 people, would be cut off entirely if a single crossing failed. Off the map and at the end of one road, these households are the ones responders would find last, so the first rural tasks and the first crossings start there.</li>
+<li><strong>Yield.</strong> Townsites come early, because an hour of tracing in town maps about 53 people, against 15 to 22 in the country.</li>
+<li><strong>Size.</strong> The Swan River valley holds more than half of the work, with 9,486 buildings to trace and 852 untagged crossings, so it leads.</li>
+</ul>
+</section>
+<section id="existing-projects" class="level3">
+<h3 class="anchored" data-anchor-id="existing-projects">Existing Projects</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/mapswipe-projects-and-plan.webp" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Published and paused MapSwipe projects and the plan: the outlines of existing projects are removed from any new MapSwipe design."><img src="images/mapswipe-projects-and-plan.webp" class="map-figure img-fluid figure-img" style="width:80.0%" alt="Map of the project regions with the outlines of existing MapSwipe projects in magenta: one over the Swan River valley, published, and one around Dauphin, paused."></a></p>
+<figcaption>Published and paused MapSwipe projects and the plan: the outlines of existing projects are removed from any new MapSwipe design.</figcaption>
+</figure>
+</div>
+<p>Two MapSwipe Find Features projects already cover parts of the project area: one over the Swan River valley (3334, with 3234 on the same outline; 2,497 km², 54% done by October 29, 2026) and one around Dauphin (3253; 4,844 km², paused). Both outlines are removed from any new MapSwipe design. No Canadian Red Cross Tasking Manager project has covered the project area.</p>
+</section>
+</section>
+<section id="writing-the-plan" class="level2">
+<h2 class="anchored" data-anchor-id="writing-the-plan">Writing the Plan</h2>
+<p>The analysis above is the evidence; the plan is a set of choices made from it. How to divide the territory is creative work, and there is very probably more than one good solution. A good plan can justify each choice against what the methodology cares about: the need, the data gap, consent, one workflow per region, the volunteers’ experience and the imagery. The <a href="../../methodology/step-3/i-project-division.html#project-plan-checklist">Project Plan Checklist</a> lists the questions a plan should answer before review.</p>
+<p>Next: <a href="../../case-studies/parkland/data.html">Data Used</a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../case-studies/parkland/boundary.html" class="pagination-link" aria-label="Boundary Decisions">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Boundary Decisions</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../case-studies/parkland/data.html" class="pagination-link" aria-label="Data Used">
+        <span class="nav-page-text">Data Used</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/sophiachen-geo/crc-mapswipe/blob/main/case-studies/parkland/project-design.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/sophiachen-geo/crc-mapswipe/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
